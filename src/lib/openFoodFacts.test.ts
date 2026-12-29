@@ -267,6 +267,17 @@ describe('searchSnacks never rejects and always explains its mode', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it('skips the network when the browser reports offline', async () => {
+    const fetchMock = vi.fn(stubResponse({ products: [sampleProduct] }));
+    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal('navigator', { onLine: false });
+    const result = await searchSnacks('biscuits');
+    expect(result.mode).toBe('fallback');
+    expect(result.reason).toBe('network');
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(result.snacks.length).toBeGreaterThan(0);
+  });
+
   it('handles weird characters without throwing or dropping the fallback', async () => {
     const fetchMock = vi.fn(stubResponse({}, false, 400));
     vi.stubGlobal('fetch', fetchMock);

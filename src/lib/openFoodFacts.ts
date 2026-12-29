@@ -231,6 +231,10 @@ function fallbackResult(query: string, reason: SnackSearchReason | null): SnackS
 export async function searchSnacks(query: string): Promise<SnackSearchResult> {
   const cleaned = typeof query === 'string' ? query.trim() : '';
   if (cleaned === '') return fallbackResult('', 'empty_query');
+  // Browsers report offline immediately; skip a doomed 5 second request.
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return fallbackResult(cleaned, 'network');
+  }
 
   try {
     const live = await fetchLiveSnacks(cleaned);

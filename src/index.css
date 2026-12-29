@@ -114,7 +114,8 @@
   }
 
   html,
-  body {
+  body,
+  #top {
     background: #ffffff !important;
     color: #000000 !important;
   }
