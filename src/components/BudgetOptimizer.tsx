@@ -211,11 +211,17 @@ export function BudgetOptimizer({
         <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4">
           <SummaryTile
             label={t(lang, 'budgetAbsorbedLabel')}
-            value={`${formatMg(plan.totalEstAbsorbedMidMg)} mg`}
+            value={`${formatMg(plan.totalEstAbsorbedMidMg)} ${t(lang, 'resultMgUnit')}`}
             highlight
           />
-          <SummaryTile label={t(lang, 'budgetRawLabel')} value={`${formatMg(plan.totalRawIronMg)} mg`} />
-          <SummaryTile label={t(lang, 'budgetProteinLabel')} value={`${formatG(plan.totalProteinG)} g`} />
+          <SummaryTile
+            label={t(lang, 'budgetRawLabel')}
+            value={`${formatMg(plan.totalRawIronMg)} ${t(lang, 'resultMgUnit')}`}
+          />
+          <SummaryTile
+            label={t(lang, 'budgetProteinLabel')}
+            value={`${formatG(plan.totalProteinG)} ${t(lang, 'resultGUnit')}`}
+          />
           <SummaryTile label={t(lang, 'budgetPlanCostLabel')} value={`₹${formatInr(plan.totalCostInr)}`} />
         </div>
 
@@ -273,7 +279,9 @@ export function BudgetOptimizer({
                   return (
                     <li key={foodId} className="flex items-start justify-between gap-2">
                       <span className="break-anywhere">{food.name[lang]}</span>
-                      <span className="shrink-0 tabular-nums">{formatMg(food.ironMg, 1)} mg</span>
+                      <span className="shrink-0 tabular-nums">
+                        {formatMg(food.ironMg, 1)} {t(lang, 'resultMgUnit')}
+                      </span>
                     </li>
                   );
                 })}
@@ -283,7 +291,7 @@ export function BudgetOptimizer({
                 <div>
                   <p className="text-[11px] text-ink-muted break-anywhere">{t(lang, 'budgetMealAbsorbed')}</p>
                   <p className="text-sm font-semibold text-leaf tabular-nums">
-                    {formatMg(planMeal.analysis.estAbsorbedMidMg)} mg
+                    {formatMg(planMeal.analysis.estAbsorbedMidMg)} {t(lang, 'resultMgUnit')}
                   </p>
                 </div>
                 <div>

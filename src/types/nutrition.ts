@@ -101,6 +101,9 @@ export interface PackagedSnack {
   code: string;
   productName: string;
   brands: string;
+  /** Optional Hindi display strings for curated offline samples. Live API text stays as returned. */
+  productNameHi?: string;
+  brandsHi?: string;
   novaGroup: 1 | 2 | 3 | 4 | null;
   nutriScore: 'a' | 'b' | 'c' | 'd' | 'e' | null;
   ironPer100gMg: number | null;

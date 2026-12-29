@@ -39,7 +39,7 @@
 3. 0:50 to 1:08: Scroll up to the builder. Click **Soaked or sprouted**. In the food chips, tap **Fresh Lemon Squeeze** and **Amla / Indian Gooseberry**. Each tap updates the result live: 0.27 mg, then 0.40 mg, then 0.63 mg. Keep the final state visible: **0.63 mg**, "High absorption", range "0.45 to 0.81 mg", "Plate cost ₹24", "Per 0.5 mg absorbed iron ₹19", and "Effective absorption 14.0%".
 4. 1:08 to 1:20: Scroll to the top hero row. Point at the yellow banner: "12.1x the estimated absorbed iron" and "Saves ₹2 vs Before". Also flash the After card: "Load this plate" has become "Open in Meal Lab", and the hero numbers for the After plate are 0.63 mg and ₹24.
 5. 1:20 to 1:30: Scroll to the chart "Raw iron vs estimated absorbed iron". Trace the raw bar (4.50 mg), the absorbed bar (0.63 mg), and the range band.
-6. 1:30 to 1:40: Click **Load this plate** on the After card once to show the one-click state, then click **Open in Meal Lab** on the Before card to reset to the default plate for the next section. Small overlay at 1:33: "Conservative, literature-derived directional estimates. Not a blood test or diagnosis."
+6. 1:30 to 1:40: The After card now shows **Open in Meal Lab** because the lab already matches it. Click **Open in Meal Lab** on the After card once to show the one-click state, then click **Load this plate** on the Before card to reset the lab to the default Before plate for the next section. Small overlay at 1:33: "Conservative, literature-derived directional estimates. Not a blood test or diagnosis."
 
 **Narration:**
 
@@ -68,8 +68,8 @@ Use quick jump cuts between tabs so all four highlights fit. Let each state sett
 
 **On screen:**
 
-1. 2:15 to 2:27: Click **Evidence and method** in the header. The drawer opens. Scroll slowly past the seven numbered sources ("7 verified sources") and the "Method notes" list. Pause on the red-tinted "Medical disclaimer" card at the bottom so the line "not a medical device, does not diagnose anemia..." is readable. Close with the X button (or Escape).
-2. 2:27 to 2:36: Click the **Share and Print** tab. Show the plain-text preview, click **Copy** once so the "Copied" status appears. Hover or click **Share on WhatsApp** and show the button; then click **Print** once and show the black-on-white print preview (with the sources and disclaimer) for a beat, then cancel the print dialog.
+1. 2:15 to 2:27: Click **Evidence and method** in the header. The drawer opens. Scroll slowly past the **Verified sources (7)** list and the **Plain-math absorption rules** list, then the Method notes. Pause on the red-tinted **Medical disclaimer** card at the bottom so the line "not a medical device, does not diagnose anemia..." is readable. Close with the X button (or Escape).
+2. 2:27 to 2:36: Click the **Share and Print** tab. Show the plain-text preview, click **Copy for WhatsApp or SMS** once so the **Copied** status appears. Hover or click **Open in WhatsApp** and show the button; then click **Print plan** once and show the black-on-white print preview (with the sources and disclaimer) for a beat, then cancel the print dialog.
 3. 2:36 to 2:50: Return to the Meal Lab hero or keep the print preview visible. Overlay end card: "BioThali | Don't Just Count Iron. Unlock It. | biothali.vercel.app | github.com/akihikopeace102-jpg/biothali". Optional second line: "Next: a school nutrition-club kit for offline classroom use."
 
 **Narration:**

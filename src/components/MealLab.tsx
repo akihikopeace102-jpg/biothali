@@ -13,6 +13,7 @@ import type {
   MealInput,
 } from '../types/nutrition';
 import { analyzeMeal, getMealItems, resolvePrice } from '../lib/bioavailability';
+import { sanitizePriceDigits } from '../lib/priceInput';
 import { IronComparisonChart } from './IronComparisonChart';
 
 type PlateFilter = 'all' | 'vegetarian' | 'eggetarian' | 'mixed';
@@ -245,7 +246,7 @@ export function MealLab({ lang, meal, onChange }: MealLabProps) {
   };
 
   const setPriceDigits = (id: string, raw: string) => {
-    const digits = raw.replace(/\D/g, '').slice(0, 5);
+    const digits = sanitizePriceDigits(raw);
     setPriceDrafts((prev) => ({ ...prev, [id]: digits }));
     const nextOverrides: Record<string, number> = { ...(meal.priceOverrides ?? {}) };
     if (digits === '') {
@@ -452,12 +453,12 @@ export function MealLab({ lang, meal, onChange }: MealLabProps) {
                           inputMode="numeric"
                           pattern="[0-9]*"
                           autoComplete="off"
-                          maxLength={5}
+                          maxLength={6}
                           value={inputValue}
                           onChange={(event) => setPriceDigits(food.id, event.target.value)}
                           onBlur={() => clearPriceDraft(food.id)}
                           aria-label={t(lang, 'priceAria', { food: food.name[lang] })}
-                          className="w-16 rounded-lg border border-hairline bg-surface px-2 py-1 text-right text-sm font-semibold text-ink tabular-nums"
+                          className="w-20 rounded-lg border border-hairline bg-surface px-2 py-1 text-right text-sm font-semibold text-ink tabular-nums"
                         />
                         {isOverridden ? (
                           <button

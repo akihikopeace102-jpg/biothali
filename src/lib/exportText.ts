@@ -1,5 +1,5 @@
 import { getFood } from '../data/foods';
-import { formatInr, formatMg, formatPct, t } from '../data/i18n';
+import { formatG, formatInr, formatMg, formatPct, t } from '../data/i18n';
 import type { DailyPlan, Language, MealAnalysis, MealInput, MealSlot } from '../types/nutrition';
 import { getMealItems, resolvePrice } from './bioavailability';
 
@@ -30,8 +30,9 @@ export function formatMealShareText(lang: Language, input: MealInput, analysis: 
     lines.push(`- ${t(lang, 'exportEmptyPlate')}`);
   } else {
     for (const item of plateItems) {
+      // Food names already include the serving size, so it is not repeated here.
       lines.push(
-        `- ${item.name[lang]} (${item.servingLabel[lang]}): ${formatMg(item.ironMg)} mg iron, ${inr(resolvePrice(item, input.priceOverrides))}`,
+        `- ${item.name[lang]}: ${t(lang, 'exportIronLine', { iron: formatMg(item.ironMg) })}, ${inr(resolvePrice(item, input.priceOverrides))}`,
       );
     }
   }
@@ -43,9 +44,12 @@ export function formatMealShareText(lang: Language, input: MealInput, analysis: 
   lines.push('');
 
   lines.push(
-    `${t(lang, 'exportEstAbsorbed')}: ${formatMg(analysis.estAbsorbedMidMg)} mg (${t(lang, 'exportRange')}: ${formatMg(analysis.estAbsorbedMinMg)} to ${formatMg(analysis.estAbsorbedMaxMg)} mg)`,
+    `${t(lang, 'exportEstAbsorbed')}: ${formatMg(analysis.estAbsorbedMidMg)} ${t(lang, 'resultMgUnit')} (${t(lang, 'exportRange')}: ${t(lang, 'resultRangeValue', {
+      min: formatMg(analysis.estAbsorbedMinMg),
+      max: formatMg(analysis.estAbsorbedMaxMg),
+    })})`,
   );
-  lines.push(`${t(lang, 'exportRawIron')}: ${formatMg(analysis.totalRawIronMg)} mg`);
+  lines.push(`${t(lang, 'exportRawIron')}: ${formatMg(analysis.totalRawIronMg)} ${t(lang, 'resultMgUnit')}`);
   lines.push(`${t(lang, 'exportEffective')}: ${formatPct(analysis.effectivePctMid)}`);
   lines.push(`${t(lang, 'exportCost')}: ${inr(analysis.totalCostInr)}`);
   lines.push(
@@ -82,9 +86,9 @@ export function formatPlanShareText(lang: Language, plan: DailyPlan, profileLabe
     ? t(lang, 'exportPlanStatusWithin')
     : t(lang, 'exportPlanStatusOver', { gap: formatInr(Math.max(0, plan.totalCostInr - plan.budgetInr)) });
   lines.push(`${t(lang, 'exportPlanCost')}: ${inr(plan.totalCostInr)} (${status})`);
-  lines.push(`${t(lang, 'exportPlanAbsorbed')}: ${formatMg(plan.totalEstAbsorbedMidMg)} mg`);
-  lines.push(`${t(lang, 'exportPlanRaw')}: ${formatMg(plan.totalRawIronMg)} mg`);
-  lines.push(`${t(lang, 'exportPlanProtein')}: ${plan.totalProteinG.toFixed(1)} g`);
+  lines.push(`${t(lang, 'exportPlanAbsorbed')}: ${formatMg(plan.totalEstAbsorbedMidMg)} ${t(lang, 'resultMgUnit')}`);
+  lines.push(`${t(lang, 'exportPlanRaw')}: ${formatMg(plan.totalRawIronMg)} ${t(lang, 'resultMgUnit')}`);
+  lines.push(`${t(lang, 'exportPlanProtein')}: ${formatG(plan.totalProteinG)} ${t(lang, 'resultGUnit')}`);
   lines.push('');
 
   for (const meal of plan.meals) {
@@ -92,11 +96,11 @@ export function formatPlanShareText(lang: Language, plan: DailyPlan, profileLabe
     for (const foodId of meal.foodIds) {
       const food = getFood(foodId);
       if (!food) continue;
-      lines.push(`- ${food.name[lang]} (${food.servingLabel[lang]}): ${formatMg(food.ironMg)} mg iron`);
+      lines.push(`- ${food.name[lang]}: ${t(lang, 'exportIronLine', { iron: formatMg(food.ironMg) })}`);
     }
     const prepNote = meal.prepMethod === 'soaked_sprouted' ? ` | ${t(lang, 'budgetPrepBadge')}` : '';
     lines.push(
-      `${t(lang, 'budgetMealAbsorbed')}: ${formatMg(meal.analysis.estAbsorbedMidMg)} mg | ${t(lang, 'budgetMealCost')}: ${inr(meal.analysis.totalCostInr)}${prepNote}`,
+      `${t(lang, 'budgetMealAbsorbed')}: ${formatMg(meal.analysis.estAbsorbedMidMg)} ${t(lang, 'resultMgUnit')} | ${t(lang, 'budgetMealCost')}: ${inr(meal.analysis.totalCostInr)}${prepNote}`,
     );
     lines.push('');
   }

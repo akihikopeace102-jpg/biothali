@@ -168,7 +168,7 @@ Header button / footer link -> App.setEvidenceOpen(true)
 - **`src/data/foods.ts`**: 22 `FoodItem` records with bilingual names, serving labels, notes, iron (mg per serving), iron type (`heme`, `non_heme`, `mixed_heme`, `none`), Vitamin C, protein, calcium, phytate level, price, category, diet tags, and `canSproutOrSoak`. Helpers: `getFood`, `FOOD_BY_ID`, `PLATE_FOODS` (excludes beverages), `BEVERAGE_FOOD_IDS`.
 - **`src/data/presets.ts`**: 4 profile presets with bilingual labels, context notes, and illustrative absorbed-iron planning benchmarks (adolescent girl 1.8 mg, adolescent boy 2.0 mg, child 1.2 mg, adult woman 1.8 mg). These are explicitly labelled educational lenses, not RDAs. Also 2 Before/After meal presets.
 - **`src/data/sources.ts`**: the 7 verified sources from the project brief, each with a number, title, publisher, date, bilingual key findings, URL, and short label. No other citations are used in the product.
-- **`src/data/fallbackSnacks.ts`**: 6 clearly labelled demo packaged snacks and 6 example search queries.
+- **`src/data/fallbackSnacks.ts`**: 6 clearly labelled demo packaged snacks (with optional Hindi display names for the samples; live Open Food Facts text stays as returned) and 6 example search queries.
 - **`src/data/i18n.ts`**: one English dictionary (`as const`) and one Hindi dictionary typed as `Record<TranslationKey, string>`, so a missing Hindi key fails type checking. It also exports formatters: `formatMg`, `formatG`, `formatPct`, `formatInr`, `formatClock`, `formatDuration`, and `t(lang, key, vars)`.
 
 ---
@@ -180,7 +180,7 @@ Header button / footer link -> App.setEvidenceOpen(true)
 **Inputs:** `MealInput` (food IDs, beverage, prep method, optional price overrides).
 
 **Step 1: Resolve the plate.**
-`getMealItems` walks `foodIds`, skips non-strings, unknown IDs, duplicates, and any food with `category === 'beverage'`. It then appends `chai`, `coffee`, or `milk` if selected as the beverage, unless that ID is already present. Beverages therefore cannot be double-counted. Prices come from `resolvePrice`: a finite override of 0 or more is used, capped at ₹100,000; anything else falls back to the default price.
+`getMealItems` walks `foodIds`, skips non-strings, unknown IDs, duplicates, and any food with `category === 'beverage'`. It then appends `chai`, `coffee`, or `milk` if selected as the beverage, unless that ID is already present. Beverages therefore cannot be double-counted. Prices come from `resolvePrice`: a finite override of 0 or more is used, capped at ₹100,000; anything else falls back to the default price. The Meal Lab price input runs `sanitizePriceDigits` from `src/lib/priceInput.ts` first: digits only, at most six digits, clamped to `PRICE_OVERRIDE_CAP_INR` (100000), with an empty draft allowed while editing.
 
 **Step 2: Split heme and non-heme iron.**
 
@@ -229,11 +229,11 @@ estAbsorbedMax = hemeMax + nonHemeMax
 - Effective absorption % = `estAbsorbedMid / totalRawIronMg * 100`, or 0 when raw iron is 0.
 - Tier: Low under 5%, Moderate from 5% to under 10%, High at 10% or more.
 - Cost per 0.5 mg absorbed = `totalCostInr / (estAbsorbedMid / 0.5)` when `estAbsorbedMid >= 0.05`, otherwise `null` and shown as "N/A". This prevents misleading values like ₹NaN or huge costs on near-zero absorption.
-- Active blockers are listed in fixed order: tea, coffee, calcium, phytate. Boosters: Vitamin C, sprouted, heme.
+- Active blockers are listed in fixed order: tea, coffee, calcium, phytate. Boosters: Vitamin C, sprouted, heme. Both lists are empty when the plate has zero raw iron, because there is no iron for a blocker to block or an enhancer to unlock.
 
 **Step 6: Smartest next move.** With raw iron above zero, the engine builds candidate fixes:
 
-- Remove chai (if selected). `costAddedInr = -price`, so it is a saving.
+- Remove chai (if selected). `costAddedInr = -price` when the price is above zero, so it is a saving; at ₹0 the cost change is `0` and the message omits the savings clause.
 - Remove coffee (if selected). Same.
 - Add each missing Vitamin C booster in fixed order: lemon, amla, tomato salad, guava. `costAddedInr = price`.
 
@@ -348,7 +348,7 @@ Each template is analysed with the same bioavailability engine. The diet filter 
 - `npm run build` runs `tsc --noEmit` first, then `vite build`. A type error fails the build.
 - Vitest runs pure logic tests in a Node environment, plus React server-render smoke tests (`src/App.test.ts`) that exercise all five tabs, the print summary, and source rendering.
 - The static bundle uses a relative base, so `dist/` can be dropped on Vercel, Netlify, GitHub Pages, or any static file host.
-- The included GitHub Actions workflow builds with Node 20 and deploys to GitHub Pages when Pages is enabled for the repository. Vercel production deployment is one command (`vercel --prod`).
+- The included GitHub Actions workflow runs the tests and typecheck-and-build steps with Node 20, then deploys to GitHub Pages when Pages is enabled for the repository. Vercel production deployment is one command (`vercel --prod`).
 
 ---
 

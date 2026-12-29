@@ -207,20 +207,23 @@ export function SnackChecker({ lang, onTrySwap }: SnackCheckerProps) {
           aria-busy={loading}
           aria-label={t(lang, 'snackResultsAria')}
         >
-          {result.snacks.map((snack) => {
+          {result.snacks.map((snack, index) => {
             const swapFood = getFood(snack.swapSuggestionId);
             const nova = snack.novaGroup;
+            const displayName =
+              lang === 'hi' && snack.productNameHi ? snack.productNameHi : snack.productName;
+            const displayBrands = lang === 'hi' && snack.brandsHi ? snack.brandsHi : snack.brands;
             return (
               <article
-                key={`${snack.code}-${snack.productName}`}
+                key={`${snack.code}-${snack.productName}-${index}`}
                 className="flex flex-col rounded-xl border border-hairline bg-surface p-4"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0 flex-1 basis-40">
                     <h4 className="text-base font-semibold leading-snug text-ink break-anywhere">
-                      {snack.productName}
+                      {displayName}
                     </h4>
-                    <p className="text-xs text-ink-muted break-anywhere">{snack.brands}</p>
+                    <p className="text-xs text-ink-muted break-anywhere">{displayBrands}</p>
                   </div>
                   <span
                     className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
@@ -262,7 +265,7 @@ export function SnackChecker({ lang, onTrySwap }: SnackCheckerProps) {
                     </p>
                     <p className="mt-0.5 text-sm font-semibold text-ink tabular-nums break-anywhere">
                       {snack.ironPer100gMg !== null
-                        ? `${formatMg(snack.ironPer100gMg, 1)} mg`
+                        ? `${formatMg(snack.ironPer100gMg, 1)} ${t(lang, 'resultMgUnit')}`
                         : t(lang, 'snackNotListed')}
                     </p>
                   </div>
@@ -272,7 +275,7 @@ export function SnackChecker({ lang, onTrySwap }: SnackCheckerProps) {
                     </p>
                     <p className="mt-0.5 text-sm font-semibold text-ink tabular-nums break-anywhere">
                       {snack.sugarPer100gG !== null
-                        ? `${formatG(snack.sugarPer100gG, 1)} g`
+                        ? `${formatG(snack.sugarPer100gG, 1)} ${t(lang, 'resultGUnit')}`
                         : t(lang, 'snackNotListed')}
                     </p>
                   </div>
@@ -282,7 +285,7 @@ export function SnackChecker({ lang, onTrySwap }: SnackCheckerProps) {
                     </p>
                     <p className="mt-0.5 text-sm font-semibold text-ink tabular-nums break-anywhere">
                       {snack.sodiumPer100gMg !== null
-                        ? `${Math.round(snack.sodiumPer100gMg)} mg`
+                        ? `${Math.round(snack.sodiumPer100gMg)} ${t(lang, 'resultMgUnit')}`
                         : t(lang, 'snackNotListed')}
                     </p>
                   </div>

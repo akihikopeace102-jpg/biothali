@@ -24,6 +24,28 @@ const MEAL_FIELDS: Array<{ slot: MealSlot; labelKey: TranslationKey; id: string 
 const TIMELINE_TICKS = [DAY_START_MIN, 10 * 60, 14 * 60, 18 * 60, DAY_END_MIN];
 const DOT = '\u00B7';
 
+type MarkerEdge = 'start' | 'mid' | 'end';
+
+/** Markers at the active-day boundaries anchor inward so the dot is never clipped. */
+function markerEdge(minutes: number): MarkerEdge {
+  if (minutes <= DAY_START_MIN) return 'start';
+  if (minutes >= DAY_END_MIN) return 'end';
+  return 'mid';
+}
+
+function markerTranslate(edge: MarkerEdge): string {
+  if (edge === 'start') return 'none';
+  if (edge === 'end') return 'translateX(-100%)';
+  return 'translateX(-50%)';
+}
+
+function markerDotClass(edge: MarkerEdge): string {
+  const base = 'absolute bottom-1 h-2.5 w-2.5 rounded-full border-2 border-white';
+  if (edge === 'start') return `${base} left-0`;
+  if (edge === 'end') return `${base} right-0`;
+  return `${base} left-1/2 -translate-x-1/2`;
+}
+
 function tickLabel(minutes: number): string {
   const h = Math.floor(minutes / 60);
   const m = minutes % 60;
@@ -181,31 +203,39 @@ export function TimingScheduler({ lang }: TimingSchedulerProps) {
               />
             ))}
 
-            {markers.map((marker) => (
-              <div
-                key={`marker-${marker.slot}`}
-                className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-leaf-dark"
-                style={{ left: `${pct(marker.minutes)}%` }}
-                title={t(lang, 'timingMealAt', {
-                  meal: t(lang, marker.labelKey),
-                  time: formatClock(marker.minutes, lang),
-                })}
-                aria-hidden="true"
-              >
-                <span className="absolute bottom-1 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full border-2 border-white bg-leaf-dark" />
-              </div>
-            ))}
+            {markers.map((marker) => {
+              const edge = markerEdge(marker.minutes);
+              return (
+                <div
+                  key={`marker-${marker.slot}`}
+                  className="absolute inset-y-0 w-0.5 bg-leaf-dark"
+                  style={{ left: `${pct(marker.minutes)}%`, transform: markerTranslate(edge) }}
+                  title={t(lang, 'timingMealAt', {
+                    meal: t(lang, marker.labelKey),
+                    time: formatClock(marker.minutes, lang),
+                  })}
+                  aria-hidden="true"
+                >
+                  <span className={`${markerDotClass(edge)} bg-leaf-dark`} />
+                </div>
+              );
+            })}
 
-            {ifaEnabled ? (
-              <div
-                className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-turmeric"
-                style={{ left: `${pct(ifaMin)}%` }}
-                title={t(lang, 'timingIfaAt', { time: formatClock(ifaMin, lang) })}
-                aria-hidden="true"
-              >
-                <span className="absolute bottom-1 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full border-2 border-white bg-turmeric" />
-              </div>
-            ) : null}
+            {ifaEnabled
+              ? (() => {
+                  const edge = markerEdge(ifaMin);
+                  return (
+                    <div
+                      className="absolute inset-y-0 w-0.5 bg-turmeric"
+                      style={{ left: `${pct(ifaMin)}%`, transform: markerTranslate(edge) }}
+                      title={t(lang, 'timingIfaAt', { time: formatClock(ifaMin, lang) })}
+                      aria-hidden="true"
+                    >
+                      <span className={`${markerDotClass(edge)} bg-turmeric`} />
+                    </div>
+                  );
+                })()
+              : null}
           </div>
 
           <div className="relative mt-1 h-4 text-[10px] text-ink-muted tabular-nums" aria-hidden="true">

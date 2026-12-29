@@ -75,7 +75,7 @@ export function IronComparisonChart({ lang, analysis }: IronComparisonChartProps
           textAnchor="end"
           fill="var(--text-primary)"
         >
-          {`${formatMg(raw)} mg`}
+          {`${formatMg(raw)} ${t(lang, 'resultMgUnit')}`}
         </text>
         <rect x={PLOT_X} y={28} width={PLOT_W} height={16} rx={6} fill="var(--bg-subtle)" />
         <rect x={PLOT_X} y={28} width={Math.max(2, rawEnd - PLOT_X)} height={16} rx={6} fill="var(--text-secondary)" />
@@ -92,7 +92,7 @@ export function IronComparisonChart({ lang, analysis }: IronComparisonChartProps
           textAnchor="end"
           fill="var(--text-primary)"
         >
-          {`${formatMg(mid)} mg`}
+          {`${formatMg(mid)} ${t(lang, 'resultMgUnit')}`}
         </text>
         <rect
           x={PLOT_X}

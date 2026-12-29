@@ -46,12 +46,17 @@ export function PrintSummary({ lang, meal, analysis, plan, profileId }: PrintSum
       <section>
         <h2>{t(lang, 'resultTitle')}</h2>
         <p>
-          <strong>{t(lang, 'exportEstAbsorbed')}:</strong> {formatMg(analysis.estAbsorbedMidMg)} mg (
-          {t(lang, 'exportRange')}: {formatMg(analysis.estAbsorbedMinMg)} to{' '}
-          {formatMg(analysis.estAbsorbedMaxMg)} mg)
+          <strong>{t(lang, 'exportEstAbsorbed')}:</strong> {formatMg(analysis.estAbsorbedMidMg)}{' '}
+          {t(lang, 'resultMgUnit')} ({t(lang, 'exportRange')}:{' '}
+          {t(lang, 'resultRangeValue', {
+            min: formatMg(analysis.estAbsorbedMinMg),
+            max: formatMg(analysis.estAbsorbedMaxMg),
+          })}
+          )
         </p>
         <p>
-          <strong>{t(lang, 'exportRawIron')}:</strong> {formatMg(analysis.totalRawIronMg)} mg |{' '}
+          <strong>{t(lang, 'exportRawIron')}:</strong> {formatMg(analysis.totalRawIronMg)}{' '}
+          {t(lang, 'resultMgUnit')} |{' '}
           <strong>{t(lang, 'exportEffective')}:</strong> {formatPct(analysis.effectivePctMid)} |{' '}
           <strong>{t(lang, 'exportCost')}:</strong> {inr(analysis.totalCostInr)} |{' '}
           <strong>{t(lang, 'exportPerHalf')}:</strong>{' '}
@@ -60,9 +65,12 @@ export function PrintSummary({ lang, meal, analysis, plan, profileId }: PrintSum
             : inr(analysis.costPerHalfMgAbsorbedInr)}
         </p>
         <p>
-          <strong>{t(lang, 'resultProteinLabel')}:</strong> {formatG(analysis.totalProteinG)} g |{' '}
-          <strong>{t(lang, 'resultVitCLabel')}:</strong> {formatMg(analysis.totalVitaminCMg)} mg |{' '}
-          <strong>{t(lang, 'resultCalciumLabel')}:</strong> {formatMg(analysis.totalCalciumMg)} mg
+          <strong>{t(lang, 'resultProteinLabel')}:</strong> {formatG(analysis.totalProteinG)}{' '}
+          {t(lang, 'resultGUnit')} |{' '}
+          <strong>{t(lang, 'resultVitCLabel')}:</strong> {formatMg(analysis.totalVitaminCMg)}{' '}
+          {t(lang, 'resultMgUnit')} |{' '}
+          <strong>{t(lang, 'resultCalciumLabel')}:</strong> {formatMg(analysis.totalCalciumMg)}{' '}
+          {t(lang, 'resultMgUnit')}
         </p>
         <p>
           <strong>{t(lang, 'exportDrink')}:</strong> {drink} |{' '}
@@ -78,7 +86,7 @@ export function PrintSummary({ lang, meal, analysis, plan, profileId }: PrintSum
           ) : (
             plateFoods.map((food) => (
               <li key={food.id}>
-                {food.name[lang]} ({food.servingLabel[lang]}): {formatMg(food.ironMg)} mg iron,{' '}
+                {food.name[lang]}: {t(lang, 'exportIronLine', { iron: formatMg(food.ironMg) })},{' '}
                 {inr(resolvePrice(food, meal.priceOverrides))}
               </li>
             ))
@@ -107,9 +115,12 @@ export function PrintSummary({ lang, meal, analysis, plan, profileId }: PrintSum
           )
         </p>
         <p>
-          <strong>{t(lang, 'exportPlanAbsorbed')}:</strong> {formatMg(plan.totalEstAbsorbedMidMg)} mg |{' '}
-          <strong>{t(lang, 'exportPlanRaw')}:</strong> {formatMg(plan.totalRawIronMg)} mg |{' '}
-          <strong>{t(lang, 'exportPlanProtein')}:</strong> {formatG(plan.totalProteinG)} g
+          <strong>{t(lang, 'exportPlanAbsorbed')}:</strong> {formatMg(plan.totalEstAbsorbedMidMg)}{' '}
+          {t(lang, 'resultMgUnit')} |{' '}
+          <strong>{t(lang, 'exportPlanRaw')}:</strong> {formatMg(plan.totalRawIronMg)}{' '}
+          {t(lang, 'resultMgUnit')} |{' '}
+          <strong>{t(lang, 'exportPlanProtein')}:</strong> {formatG(plan.totalProteinG)}{' '}
+          {t(lang, 'resultGUnit')}
         </p>
         {plan.meals.map((planMeal) => (
           <div key={planMeal.slot} className="print-break-avoid">
@@ -118,8 +129,9 @@ export function PrintSummary({ lang, meal, analysis, plan, profileId }: PrintSum
             </h3>
             <p>{planMeal.foodIds.map((foodId) => getFood(foodId)?.name[lang] ?? foodId).join(', ')}</p>
             <p>
-              {t(lang, 'budgetMealAbsorbed')}: {formatMg(planMeal.analysis.estAbsorbedMidMg)} mg |{' '}
-              {t(lang, 'budgetMealCost')}: {inr(planMeal.analysis.totalCostInr)}
+              {t(lang, 'budgetMealAbsorbed')}: {formatMg(planMeal.analysis.estAbsorbedMidMg)}{' '}
+              {t(lang, 'resultMgUnit')} | {t(lang, 'budgetMealCost')}:{' '}
+              {inr(planMeal.analysis.totalCostInr)}
               {planMeal.prepMethod === 'soaked_sprouted' ? ` | ${t(lang, 'budgetPrepBadge')}` : ''}
             </p>
           </div>

@@ -211,21 +211,23 @@ function computeCore(input: MealInput): CoreAnalysis {
   const costPerHalfMgAbsorbedInr =
     estAbsorbedMidMg >= 0.05 ? totalCostInr / (estAbsorbedMidMg / 0.5) : null;
 
-  // Fixed display order keeps UI output and tests deterministic.
+  // Fixed display order keeps UI output and tests deterministic. A plate with no
+  // iron cannot have an active blocker or booster, so none are listed for it.
+  const hasIron = totalRawIronMg > 0;
   const activeBlockers: Blocker[] = [];
-  if (teaActive) activeBlockers.push({ code: 'tea', label: { en: 'Tea polyphenols', hi: 'चाय के पॉलीफेनॉल' } });
-  if (coffeeActive) {
+  if (hasIron && teaActive) activeBlockers.push({ code: 'tea', label: { en: 'Tea polyphenols', hi: 'चाय के पॉलीफेनॉल' } });
+  if (hasIron && coffeeActive) {
     activeBlockers.push({ code: 'coffee', label: { en: 'Coffee polyphenols', hi: 'कॉफी के पॉलीफेनॉल' } });
   }
-  if (calciumActive) {
+  if (hasIron && calciumActive) {
     activeBlockers.push({ code: 'calcium', label: { en: 'Calcium competition', hi: 'कैल्शियम का मुकाबला' } });
   }
-  if (phytateActive) activeBlockers.push({ code: 'phytate', label: { en: 'Phytate load', hi: 'फाइटेट का बोझ' } });
+  if (hasIron && phytateActive) activeBlockers.push({ code: 'phytate', label: { en: 'Phytate load', hi: 'फाइटेट का बोझ' } });
 
   const activeBoosters: Booster[] = [];
-  if (vitaminCActive) activeBoosters.push({ code: 'vit_c', label: { en: 'Vitamin C pairing', hi: 'विटामिन C की जोड़ी' } });
-  if (sproutedActive) activeBoosters.push({ code: 'sprouted', label: { en: 'Soaked or sprouted', hi: 'भिगोया या अंकुरित' } });
-  if (hemeActive) activeBoosters.push({ code: 'heme', label: { en: 'Heme iron in meal', hi: 'भोजन में हीम आयरन' } });
+  if (hasIron && vitaminCActive) activeBoosters.push({ code: 'vit_c', label: { en: 'Vitamin C pairing', hi: 'विटामिन C की जोड़ी' } });
+  if (hasIron && sproutedActive) activeBoosters.push({ code: 'sprouted', label: { en: 'Soaked or sprouted', hi: 'भिगोया या अंकुरित' } });
+  if (hasIron && hemeActive) activeBoosters.push({ code: 'heme', label: { en: 'Heme iron in meal', hi: 'भोजन में हीम आयरन' } });
 
   return {
     totalRawIronMg,
@@ -280,14 +282,16 @@ function findCheapestUpgrade(input: MealInput, base: CoreAnalysis): Upgrade | nu
   if (input.beverage === 'chai' && chai) {
     const gain = gainFrom(withBeverage(input, 'none'));
     const saving = resolvePrice(chai, input.priceOverrides);
+    const savingEn = saving > 0 ? ` and saves ₹${formatInr(saving)}` : '';
+    const savingHi = saving > 0 ? ` और ₹${formatInr(saving)} बचेंगे` : '';
     candidates.push({
       foodId: 'chai',
-      costAddedInr: -saving,
+      costAddedInr: saving > 0 ? -saving : 0,
       gainMg: gain,
-      ratio: gain / Math.max(1, -saving),
+      ratio: gain / Math.max(1, saving),
       message: {
-        en: `Skip chai with this meal: it frees up about +${formatMg(gain)} mg of absorbed iron and saves ₹${formatInr(saving)}.`,
-        hi: `इस भोजन के साथ चाय छोड़ें: इससे लगभग +${formatMg(gain)} मि.ग्रा. आयरन अवशोषित होगा और ₹${formatInr(saving)} बचेंगे।`,
+        en: `Skip chai with this meal: it frees up about +${formatMg(gain)} mg of absorbed iron${savingEn}.`,
+        hi: `इस भोजन के साथ चाय छोड़ें: इससे लगभग +${formatMg(gain)} मि.ग्रा. आयरन अवशोषित होगा${savingHi}।`,
       },
     });
   }
@@ -296,14 +300,16 @@ function findCheapestUpgrade(input: MealInput, base: CoreAnalysis): Upgrade | nu
   if (input.beverage === 'coffee' && coffee) {
     const gain = gainFrom(withBeverage(input, 'none'));
     const saving = resolvePrice(coffee, input.priceOverrides);
+    const savingEn = saving > 0 ? ` and saves ₹${formatInr(saving)}` : '';
+    const savingHi = saving > 0 ? ` और ₹${formatInr(saving)} बचेंगे` : '';
     candidates.push({
       foodId: 'coffee',
-      costAddedInr: -saving,
+      costAddedInr: saving > 0 ? -saving : 0,
       gainMg: gain,
-      ratio: gain / Math.max(1, -saving),
+      ratio: gain / Math.max(1, saving),
       message: {
-        en: `Skip coffee with this meal: it frees up about +${formatMg(gain)} mg of absorbed iron and saves ₹${formatInr(saving)}.`,
-        hi: `इस भोजन के साथ कॉफी छोड़ें: इससे लगभग +${formatMg(gain)} मि.ग्रा. आयरन अवशोषित होगा और ₹${formatInr(saving)} बचेंगे।`,
+        en: `Skip coffee with this meal: it frees up about +${formatMg(gain)} mg of absorbed iron${savingEn}.`,
+        hi: `इस भोजन के साथ कॉफी छोड़ें: इससे लगभग +${formatMg(gain)} मि.ग्रा. आयरन अवशोषित होगा${savingHi}।`,
       },
     });
   }

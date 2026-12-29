@@ -246,7 +246,16 @@ describe('bioavailability: empty plate and edge cases', () => {
     const milkOnly = analyzeMeal({ foodIds: [], beverage: 'milk', prepMethod: 'regular' });
     expect(milkOnly.estAbsorbedMidMg).toBe(0);
     expect(milkOnly.costPerHalfMgAbsorbedInr).toBeNull();
-    expect(milkOnly.activeBlockers.map((b) => b.code)).toContain('calcium');
+    expect(milkOnly.activeBlockers).toEqual([]);
+  });
+
+  it('lists no blockers or boosters on a zero-iron plate, even with chai', () => {
+    const chaiOnly = analyzeMeal({ foodIds: [], beverage: 'chai', prepMethod: 'regular' });
+    expect(chaiOnly.totalRawIronMg).toBe(0);
+    expect(chaiOnly.estAbsorbedMidMg).toBe(0);
+    expect(chaiOnly.activeBlockers).toEqual([]);
+    expect(chaiOnly.activeBoosters).toEqual([]);
+    expect(chaiOnly.cheapestUpgrade).toBeNull();
   });
 
   it('classifies efficiency tiers at 5% and 10% boundaries', () => {
@@ -299,6 +308,24 @@ describe('bioavailability: smartest next move', () => {
 
     const applied = analyzeMeal(meal({ foodIds: ['toor_dal', 'roti_wheat', upgrade.foodId] }));
     expect(applied.estAbsorbedMidMg).toBeGreaterThan(base.estAbsorbedMidMg);
+  });
+
+  it('never reports a negative zero or a saving when chai is priced at ₹0', () => {
+    const freeChai = analyzeMeal(
+      meal({
+        beverage: 'chai',
+        priceOverrides: { chai: 0 },
+      }),
+    );
+    const upgrade = freeChai.cheapestUpgrade;
+    expect(upgrade).not.toBeNull();
+    if (!upgrade) return;
+    expect(upgrade.foodId).toBe('chai');
+    expect(upgrade.costAddedInr).toBe(0);
+    expect(Object.is(upgrade.costAddedInr, -0)).toBe(false);
+    expect(upgrade.message.en).not.toContain('saves');
+    expect(upgrade.message.hi).not.toContain('बचेंगे');
+    expect(upgrade.message.en).toContain('0.16');
   });
 
   it('does not suggest an enhancer that is already on the plate', () => {

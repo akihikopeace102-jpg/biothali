@@ -9,7 +9,9 @@ export const FALLBACK_SNACKS: PackagedSnack[] = [
   {
     code: 'demo-001',
     productName: 'Glucose Biscuits',
+    productNameHi: 'ग्लूकोज़ बिस्किट',
     brands: 'Illustrative sample (not a live product record)',
+    brandsHi: 'दिखाने के लिए बनाया नमूना (लाइव उत्पाद रिकॉर्ड नहीं)',
     novaGroup: 4,
     nutriScore: 'e',
     ironPer100gMg: 1.2,
@@ -21,7 +23,9 @@ export const FALLBACK_SNACKS: PackagedSnack[] = [
   {
     code: 'demo-002',
     productName: 'Instant Masala Noodles',
+    productNameHi: 'इंस्टेंट मसाला नूडल्स',
     brands: 'Illustrative sample (not a live product record)',
+    brandsHi: 'दिखाने के लिए बनाया नमूना (लाइव उत्पाद रिकॉर्ड नहीं)',
     novaGroup: 4,
     nutriScore: 'd',
     ironPer100gMg: 2.0,
@@ -33,7 +37,9 @@ export const FALLBACK_SNACKS: PackagedSnack[] = [
   {
     code: 'demo-003',
     productName: 'Sugary Fruit Drink',
+    productNameHi: 'मीठा फ्रूट ड्रिंक',
     brands: 'Illustrative sample (not a live product record)',
+    brandsHi: 'दिखाने के लिए बनाया नमूना (लाइव उत्पाद रिकॉर्ड नहीं)',
     novaGroup: 4,
     nutriScore: 'e',
     ironPer100gMg: 0,
@@ -45,7 +51,9 @@ export const FALLBACK_SNACKS: PackagedSnack[] = [
   {
     code: 'demo-004',
     productName: 'Fortified Corn Flakes',
+    productNameHi: 'फ़ोर्टिफ़ाइड कॉर्न फ़्लेक्स',
     brands: 'Illustrative sample (not a live product record)',
+    brandsHi: 'दिखाने के लिए बनाया नमूना (लाइव उत्पाद रिकॉर्ड नहीं)',
     novaGroup: 3,
     nutriScore: 'b',
     ironPer100gMg: 8.0,
@@ -57,7 +65,9 @@ export const FALLBACK_SNACKS: PackagedSnack[] = [
   {
     code: 'demo-005',
     productName: 'Salted Potato Chips',
+    productNameHi: 'नमकीन आलू चिप्स',
     brands: 'Illustrative sample (not a live product record)',
+    brandsHi: 'दिखाने के लिए बनाया नमूना (लाइव उत्पाद रिकॉर्ड नहीं)',
     novaGroup: 4,
     nutriScore: 'd',
     ironPer100gMg: 1.4,
@@ -69,7 +79,9 @@ export const FALLBACK_SNACKS: PackagedSnack[] = [
   {
     code: 'demo-006',
     productName: 'Flavoured Milk Drink',
+    productNameHi: 'फ़्लेवर्ड दूध वाला ड्रिंक',
     brands: 'Illustrative sample (not a live product record)',
+    brandsHi: 'दिखाने के लिए बनाया नमूना (लाइव उत्पाद रिकॉर्ड नहीं)',
     novaGroup: 4,
     nutriScore: 'd',
     ironPer100gMg: 0.1,

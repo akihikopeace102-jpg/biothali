@@ -137,7 +137,7 @@ Because BioThali must never imply that someone should take an IFA tablet. It is 
 The egg and chicken options are filtered out in the Vegetarian filter, and the optimizer offers a vegetarian plan. The default Before vs After plates are vegetarian. The app notes that vegetarian diets need roughly 1.8x standard mixed-diet iron intake recommendations according to the NIH ODS summary cited in source 6, while avoiding any individual prescription.
 
 **How do I verify your claims quickly?**
-Open the Evidence drawer in the app. In the repo, check `src/data/sources.ts` for the exact 7 sources, `src/lib/bioavailability.ts` for every constant, `docs/architecture.md` for the math and data flow, and run `npx vitest run` for the 69 tests. No claim in the UI should exist without one of those.
+Open the Evidence drawer in the app. In the repo, check `src/data/sources.ts` for the exact 7 sources, `src/lib/bioavailability.ts` for every constant, `docs/architecture.md` for the math and data flow, and run `npx vitest run` for the 79 tests. No claim in the UI should exist without one of those.
 
 **What if Open Food Facts gives wrong or missing data?**
 Missing fields show "Not listed" instead of a guess. Out-of-range values are rejected by the parser. Results show the product code so users can check the source. Open Food Facts is crowd-sourced and may be incomplete; we label it as approximate and not a medical rating, and we always offer a whole-food swap rather than declaring a product "good" or "bad".

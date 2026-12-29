@@ -24,9 +24,9 @@ export function Header({ lang, onChangeLang, onOpenEvidence }: HeaderProps) {
             <Leaf className="h-5 w-5" />
           </span>
           <span className="min-w-0">
-            <span className="block font-display text-2xl font-semibold leading-none text-leaf">
+            <h1 className="m-0 block font-display text-2xl font-semibold leading-none text-leaf">
               {t(lang, 'appName')}
-            </span>
+            </h1>
             <span className="mt-1 block text-xs leading-snug text-ink-muted">
               {t(lang, 'headerSubline')}
             </span>

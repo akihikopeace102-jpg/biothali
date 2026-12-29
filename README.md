@@ -35,9 +35,9 @@ BioThali turns those facts into a plate-level, rupee-aware learning tool. It is 
 ### 1. Meal Lab (one-click aha moment)
 
 - **Before vs After hero:** two built-in thalis are analysed live. The default "Before" plate (toor dal, roti, chai, regular prep) shows **0.05 mg estimated absorbed iron from 4.00 mg raw iron at ₹26**. The default "After" plate (dal, roti, lemon, amla, soaked) shows **0.63 mg estimated absorbed iron from 4.50 mg raw iron at ₹24**, about **12x** the estimated absorbed iron while costing ₹2 less. Both plates load into the lab with one click.
-- **Plate builder:** 22 everyday Indian foods across grains and millets, dals and legumes, greens, Vitamin C boosters, egg and chicken, plus one smart snack. Filter pills for All, Vegetarian, Veg plus egg, and Non-veg. Every chip shows iron and price.
+- **Plate builder:** 19 everyday Indian foods across grains and millets, dals and legumes, greens, Vitamin C boosters, egg and chicken, plus one smart snack. The full 22-item food list also includes three drinks (chai, coffee, milk), which are chosen with the drink toggle rather than as plate chips. Filter pills for All, Vegetarian, Veg plus egg, and Non-veg. Every chip shows iron and price.
 - **Editable prices:** type a local market price for any food on your plate (₹0 is allowed, non-digits are stripped, values are capped at ₹100,000, defaults can be restored in one click). Edited prices also flow into the Budget Thali optimizer.
-- **Drink and prep toggles:** chai, coffee, milk or curd, or none; regular cooking versus soaked or sprouted. Soaking only applies when a sproutable food is on the plate, and the UI says so.
+- **Drink and prep toggles:** chai, coffee, milk or curd, or none; regular cooking versus soaked or sprouted. The milk or curd option uses one conservative milk profile (0 mg iron, 220 mg calcium, ₹15) for both. Soaking only applies when a sproutable food is on the plate, and the UI says so.
 - **Live estimate card:** estimated absorbed iron with a conservative range, efficiency tier, raw iron, effective absorption %, plate cost, cost per 0.5 mg absorbed iron, protein, Vitamin C, calcium, heme and non-heme iron, active enhancers and blockers, and the single **smartest next move** (for example skip chai, or add lemon) with its projected gain and cost change. One click applies the fix.
 - **Accessible SVG chart:** raw iron versus estimated absorbed iron, with the midpoint bar and range band.
 
@@ -122,7 +122,7 @@ Or connect the repository in Netlify with build command `npm run build` and publ
 
 ### GitHub Pages
 
-The repository includes a workflow at `.github/workflows/deploy-pages.yml` that builds the app and deploys it with GitHub Actions.
+The repository includes a workflow at `.github/workflows/deploy-pages.yml` that runs the test suite, typechecks and builds the app, and deploys it with GitHub Actions.
 
 1. Push to `main`.
 2. In the repository, open **Settings > Pages** and set **Source** to **GitHub Actions**.
@@ -158,7 +158,7 @@ All logic lives in pure TypeScript modules under `src/lib/` with no randomness a
 
 **Budget optimizer (`src/lib/optimizer.ts`)**
 
-- Defines fixed, culturally familiar breakfast, lunch, and dinner templates built from the same 22 foods.
+- Defines fixed, culturally familiar breakfast, lunch, and dinner templates built from the same 22-item food database (plate foods only; drinks are not part of optimizer meals).
 - Tries every breakfast, lunch, and dinner triple. Scoring: `absorbed mid mg x 10 + min(protein g, 55) x 0.25 + variety bonus` (up to 1.5 points when grain or legume mains do not repeat).
 - Respects the budget with a small floating-point tolerance. If nothing fits, returns the cheapest triple with `withinBudget: false` and a warning quoting cost, gap, and budget.
 - Adds a second warning when the plan is below the selected profile's educational absorbed-iron benchmark. The benchmarks are illustrative planning lenses, not dietary reference intakes.
@@ -169,7 +169,7 @@ All logic lives in pure TypeScript modules under `src/lib/` with no randomness a
 
 **Open Food Facts client (`src/lib/openFoodFacts.ts`)**
 
-- Searches the public Open Food Facts v2 search endpoint over HTTPS with a 5-second `AbortController` timeout, requesting only needed fields, and parses every field defensively.
+- Searches the public Open Food Facts search API (`https://world.openfoodfacts.org/cgi/search.pl`) over HTTPS with a 5-second `AbortController` timeout, requesting only needed fields, and parses every field defensively.
 - Accepts iron in grams or milligrams, sodium in grams, sugar in grams, NOVA groups 1 to 4, and Nutri-Score A to E. Products without a usable name are dropped.
 - Errors are classified as timeout, network, HTTP, invalid, no results, or empty query. The wrapper never throws to the UI; the checker shows a labelled fallback with the reason.
 
@@ -189,13 +189,17 @@ npx vitest run
 npm run build
 ```
 
-The Vitest suite covers 69 tests across 5 files:
+The Vitest suite covers 79 tests across 7 files:
 
-- `src/lib/bioavailability.test.ts` (22 tests): empty plate, duplicate foods, ignored unknown IDs, beverage double-count guards, price override validation and caps, egg as non-heme, chai/coffee/calcium/phytate modifiers, Vitamin C tiers, soaking relief, range ordering, tier boundaries, N/A cost efficiency, upgrade selection and ties, and determinism.
+- `src/lib/bioavailability.test.ts` (24 tests): empty plate, duplicate foods, ignored unknown IDs, beverage double-count guards, price override validation and caps, egg as non-heme, chai/coffee/calcium/phytate modifiers, Vitamin C tiers, soaking relief, range ordering, tier boundaries, N/A cost efficiency, zero-iron plates with no false blockers, ₹0 chai with no negative zero or phantom savings, upgrade selection and ties, and determinism.
 - `src/lib/optimizer.test.ts` (11 tests): budget limits, diet and profile handling, within-budget discipline, cheapest fallback, benchmark warnings, determinism, and price overrides.
 - `src/lib/scheduler.test.ts` (13 tests): time parsing, midnight and boundary clamping, ring merging, safe window minimums, non-overlap property across many schedules, and IFA handling.
 - `src/lib/openFoodFacts.test.ts` (21 tests): URL building, unit conversions, defensive parsing, NOVA and Nutri-Score handling, swap rules, timeout, network failure, HTTP errors, invalid JSON, offline skip, empty and weird queries, and the never-throw guarantee.
-- `src/App.test.ts` (2 tests): server-render smoke tests that exercise every tab and component, check for `NaN` or `undefined` in output, and verify the print-only summary includes all 7 source URLs.
+- `src/lib/priceInput.test.ts` (4 tests): digit sanitising, empty drafts, the ₹100,000 price-override cap, and leading zeros.
+- `src/lib/exportText.test.ts` (3 tests): English and Hindi WhatsApp/SMS share text, no repeated serving labels, localised units, and no `NaN` or `undefined`.
+- `src/App.test.ts` (3 tests): server-render smoke tests that exercise every tab and component, check for `NaN` or `undefined` in output, verify the print-only summary includes all 7 source URLs, and check the Hindi sample snack labels and units.
+
+The adversarial Red-Team audit, including every finding and fix, is logged in [docs/red_team_audit.md](docs/red_team_audit.md).
 
 ---
 
@@ -223,7 +227,8 @@ biothali/
 │   │   ├── optimizer.ts (+ test)
 │   │   ├── scheduler.ts (+ test)
 │   │   ├── openFoodFacts.ts (+ test)
-│   │   └── exportText.ts
+│   │   ├── priceInput.ts (+ test)
+│   │   └── exportText.ts (+ test)
 │   └── components/
 │       ├── Header.tsx
 │       ├── ImpactBanner.tsx
@@ -239,7 +244,8 @@ biothali/
 │   ├── architecture.md
 │   ├── devpost_submission.md
 │   ├── demo_video_script.md
-│   └── faq_and_objections.md
+│   ├── faq_and_objections.md
+│   └── red_team_audit.md
 └── README.md
 ```
 
