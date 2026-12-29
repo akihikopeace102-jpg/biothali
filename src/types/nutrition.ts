@@ -104,6 +104,8 @@ export interface PackagedSnack {
   /** Optional Hindi display strings for curated offline samples. Live API text stays as returned. */
   productNameHi?: string;
   brandsHi?: string;
+  /** Safe remote thumbnail URL from Open Food Facts (`image_small_url`) when listed. */
+  imageUrl?: string;
   novaGroup: 1 | 2 | 3 | 4 | null;
   nutriScore: 'a' | 'b' | 'c' | 'd' | 'e' | null;
   ironPer100gMg: number | null;

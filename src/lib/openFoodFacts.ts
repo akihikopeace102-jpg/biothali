@@ -13,7 +13,7 @@ import type { PackagedSnack, SnackSearchReason, SnackSearchResult } from '../typ
 export const OFF_SEARCH_ENDPOINT = 'https://world.openfoodfacts.org/cgi/search.pl';
 export const OFF_TIMEOUT_MS = 5000;
 export const OFF_PAGE_SIZE = 6;
-export const OFF_FIELDS = 'code,product_name,brands,nova_group,nutriscore_grade,nutriments';
+export const OFF_FIELDS = 'code,product_name,brands,nova_group,nutriscore_grade,nutriments,image_small_url';
 
 const MAX_SUGAR_G = 100;
 const MAX_SODIUM_G_PER_100G = 25;
@@ -83,6 +83,15 @@ export function parseSugarG(raw: unknown): number | null {
   return roundTo(value, 1);
 }
 
+/** Accept only a plausible http(s) thumbnail URL from the API; otherwise omit it. */
+export function parseImageUrl(raw: unknown): string | undefined {
+  if (typeof raw !== 'string') return undefined;
+  const trimmed = raw.trim();
+  if (trimmed === '' || trimmed.length > 500) return undefined;
+  if (!/^https?:\/\//i.test(trimmed)) return undefined;
+  return trimmed;
+}
+
 /** Pick a whole-food swap from the curated foods list using simple keyword rules. */
 export function pickSwapSuggestion(productName: string, brands = ''): string {
   const text = `${productName} ${brands}`.toLowerCase();
@@ -116,11 +125,13 @@ export function parseOffProduct(raw: unknown): PackagedSnack | null {
         : 'unknown';
 
   const nutriments = asRecord(product.nutriments);
+  const imageUrl = parseImageUrl(product.image_small_url);
 
   return {
     code,
     productName,
     brands,
+    ...(imageUrl ? { imageUrl } : {}),
     novaGroup: parseNovaGroup(product.nova_group),
     nutriScore: parseNutriScore(product.nutriscore_grade),
     ironPer100gMg: parseIronMg(nutriments.iron_100g),

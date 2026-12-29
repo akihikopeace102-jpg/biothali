@@ -12,7 +12,7 @@ BioThali is a static, client-only React application. There is no server, databas
 4. **Offline-first.** After the page is loaded, every feature except live snack search works with no network. The snack checker falls back automatically and tells the user why.
 5. **Honest by design.** Every result is labelled as a conservative, literature-derived directional estimate for educational meal planning, with a persistent medical disclaimer and a clear line between food guidance and anemia diagnosis or treatment.
 6. **Bilingual from the data layer up.** English and Hindi strings live in one typed dictionary. The language state lives in `App` and is passed down; switching language never resets app state.
-7. **Accessible and printable by default.** Semantic buttons, `aria-pressed` chips, live regions, focus management, keyboard tabs, reduced-motion support, and a print-only summary with sources and disclaimer.
+7. **Accessible and printable by default.** Semantic buttons, `aria-pressed` toggles, live regions, focus management, anchor navigation, reduced-motion support, and a print-only summary with sources and disclaimer.
 
 ---
 
@@ -37,8 +37,8 @@ flowchart TD
     end
 
     subgraph UI["src/components + App.tsx"]
-        A[App: lang, tab, meal, budget, diet, profile, drawer state]
-        ML[MealLab + Hero + IronComparisonChart]
+        A[App: lang, meal, budget, diet, profile, drawer state]
+        ML[MealLab + Hero + FoodVisual + IronComparisonChart]
         BO[BudgetOptimizer]
         TS[TimingScheduler]
         SC[SnackChecker]
@@ -90,7 +90,7 @@ flowchart TD
     PS --> PR
 ```
 
-Google Fonts are loaded from `index.html` with system font fallbacks; they are the only other external request besides the optional Open Food Facts search.
+Google Fonts (Inter and Noto Sans Devanagari) are loaded from `index.html` with system font fallbacks; they and optional Open Food Facts live product thumbnails are the only external requests besides the snack search. All food and sample-snack art is inline SVG in `FoodVisual.tsx`.
 
 The production build is a set of static files in `dist/` (`index.html`, one CSS file, one JS file, `favicon.svg`). It can be hosted on any static host, at the domain root or under a subpath, because Vite is configured with `base: './'`.
 
@@ -103,59 +103,58 @@ The production build is a set of static files in `dist/` (`index.html`, one CSS 
 | State | Type | Default | Purpose |
 | --- | --- | --- | --- |
 | `lang` | `'en' \| 'hi'` | `'en'` | All labels, formats, share text, print summary. Mirrored to `<html lang>` in an effect. |
-| `activeTab` | `'lab' \| 'budget' \| 'timing' \| 'snacks' \| 'share'` | `'lab'` | Visible tab panel. All five panels stay mounted and are hidden with the `hidden` attribute, so switching tabs preserves local state. |
 | `meal` | `MealInput` | Before preset | `foodIds`, `beverage`, `prepMethod`, optional `priceOverrides`. |
 | `budget` | number (₹ per day) | `90` | Daily food budget for the optimizer. |
-| `diet` | `'vegetarian' \| 'eggetarian' \| 'mixed'` | `'vegetarian'` | Diet filter for the optimizer. |
+| `diet` | `'vegetarian' \| 'eggetarian' \| 'mixed'` | `'vegetarian'` | Diet preference for the optimizer. |
 | `profileId` | `ProfileId` | `'adolescent_girl'` | Planning lens and benchmark. |
-| `evidenceOpen` | boolean | `false` | Evidence drawer visibility. |
+| `evidenceOpen` | boolean | `false` | Sources and method sheet visibility. |
 
 Derived values are memoised:
 
-- `analysis = analyzeMeal(meal)` feeds the Meal Lab result card, the comparison chart, the share preview, and the print summary.
-- `plan = optimizeDailyPlan(budget, diet, profileId, meal.priceOverrides)` feeds the Budget tab, share preview, and print summary. Meal Lab price edits therefore update the optimizer immediately.
+- `analysis = analyzeMeal(meal)` feeds the Your Plate result panel, the comparison bar, the share preview, and the print summary.
+- `plan = optimizeDailyPlan(budget, diet, profileId, meal.priceOverrides)` feeds Daily Meals, the share preview, and the print summary. Your Plate price edits therefore update the optimizer immediately.
 - `overrideCount` counts valid price overrides that differ from the default for the "edited prices are active" notice.
 
 Local, non-shared state:
 
-- `MealLab`: food category filter, per-food price text drafts.
+- `MealLab`: per-food price text drafts.
 - `TimingScheduler`: breakfast, lunch, dinner times, IFA enabled flag, IFA time.
-- `SnackChecker`: query, current result, loading, empty-query error, request sequence counter.
-- `ShareCard`: meal or plan mode, copy status.
+- `SnackChecker`: query, current result, loading, empty-query error, request sequence counter, failed thumbnail URLs.
+- `ShareCard`: meal or plan mode, copy status, preview disclosure ref.
 - `EvidenceDrawer`: no local state; focus and body scroll are managed in an effect.
 
 Nothing is written to `localStorage`, `sessionStorage`, cookies, or IndexedDB. Refreshing the page resets the app.
 
-### Flow: Meal Lab
+### Flow: Your Plate
 
 ```text
-user taps a food / changes drink / changes prep / edits price
+user taps a food tile / changes drink / changes prep / edits price
   -> App.setMeal(...)
   -> analyzeMeal(meal) -> MealAnalysis
-  -> result card, SVG chart, smartest next move, share preview, print summary
-  -> optimizeDailyPlan(..., meal.priceOverrides) -> daily plan updates too
+  -> result panel, comparison bar, One easy change, share preview, print summary
+  -> optimizeDailyPlan(..., meal.priceOverrides) -> Daily Meals plan updates too
 ```
 
-### Flow: Budget Thali to Meal Lab
+### Flow: Daily Meals to Your Plate
 
 ```text
-BudgetOptimizer "Open in Meal Lab" on a meal card
+BudgetOptimizer "Open in Your Plate" on a meal row
   -> onOpenMeal({ foodIds, beverage: 'none', prepMethod })
-  -> App copies the meal (keeping existing price overrides), switches to the Meal Lab tab, scrolls to top
+  -> App copies the meal (keeping existing price overrides) and scrolls to #plate
 ```
 
-### Flow: Snack Checker to Meal Lab
+### Flow: Packaged Snacks to Your Plate
 
 ```text
-SnackChecker "Try this swap in Meal Lab"
+SnackChecker "Try in Your Plate"
   -> onTrySwap(foodId)
-  -> App replaces the plate with that food, sets a matching prep method, clears the drink, switches to Meal Lab
+  -> App replaces the plate with that food, sets a matching prep method, clears the drink, scrolls to #plate
 ```
 
-### Flow: Evidence drawer
+### Flow: Sources sheet
 
 ```text
-Header button / footer link -> App.setEvidenceOpen(true)
+Header "Sources" button / footer "Sources and method" button -> App.setEvidenceOpen(true)
   -> EvidenceDrawer mounts as role="dialog" aria-modal="true"
   -> focus moves to the close button, body scroll locks, Tab is trapped, Escape or backdrop closes
   -> cleanup restores body scroll and returns focus to the opener
@@ -168,7 +167,7 @@ Header button / footer link -> App.setEvidenceOpen(true)
 - **`src/data/foods.ts`**: 22 `FoodItem` records with bilingual names, serving labels, notes, iron (mg per serving), iron type (`heme`, `non_heme`, `mixed_heme`, `none`), Vitamin C, protein, calcium, phytate level, price, category, diet tags, and `canSproutOrSoak`. Helpers: `getFood`, `FOOD_BY_ID`, `PLATE_FOODS` (excludes beverages), `BEVERAGE_FOOD_IDS`.
 - **`src/data/presets.ts`**: 4 profile presets with bilingual labels, context notes, and illustrative absorbed-iron planning benchmarks (adolescent girl 1.8 mg, adolescent boy 2.0 mg, child 1.2 mg, adult woman 1.8 mg). These are explicitly labelled educational lenses, not RDAs. Also 2 Before/After meal presets.
 - **`src/data/sources.ts`**: the 7 verified sources from the project brief, each with a number, title, publisher, date, bilingual key findings, URL, and short label. No other citations are used in the product.
-- **`src/data/fallbackSnacks.ts`**: 6 clearly labelled demo packaged snacks (with optional Hindi display names for the samples; live Open Food Facts text stays as returned) and 6 example search queries.
+- **`src/data/fallbackSnacks.ts`**: 6 clearly labelled sample packaged snacks (with optional Hindi display names for the samples; live Open Food Facts text stays as returned) and 6 example search queries. `PackagedSnack` also has an optional `imageUrl` for the live Open Food Facts thumbnail.
 - **`src/data/i18n.ts`**: one English dictionary (`as const`) and one Hindi dictionary typed as `Record<TranslationKey, string>`, so a missing Hindi key fails type checking. It also exports formatters: `formatMg`, `formatG`, `formatPct`, `formatInr`, `formatClock`, `formatDuration`, and `t(lang, key, vars)`.
 
 ---
@@ -180,7 +179,7 @@ Header button / footer link -> App.setEvidenceOpen(true)
 **Inputs:** `MealInput` (food IDs, beverage, prep method, optional price overrides).
 
 **Step 1: Resolve the plate.**
-`getMealItems` walks `foodIds`, skips non-strings, unknown IDs, duplicates, and any food with `category === 'beverage'`. It then appends `chai`, `coffee`, or `milk` if selected as the beverage, unless that ID is already present. Beverages therefore cannot be double-counted. Prices come from `resolvePrice`: a finite override of 0 or more is used, capped at ₹100,000; anything else falls back to the default price. The Meal Lab price input runs `sanitizePriceDigits` from `src/lib/priceInput.ts` first: digits only, at most six digits, clamped to `PRICE_OVERRIDE_CAP_INR` (100000), with an empty draft allowed while editing.
+`getMealItems` walks `foodIds`, skips non-strings, unknown IDs, duplicates, and any food with `category === 'beverage'`. It then appends `chai`, `coffee`, or `milk` if selected as the beverage, unless that ID is already present. Beverages therefore cannot be double-counted. Prices come from `resolvePrice`: a finite override of 0 or more is used, capped at ₹100,000; anything else falls back to the default price. The Your Plate price input runs `sanitizePriceDigits` from `src/lib/priceInput.ts` first: digits only, at most six digits, clamped to `PRICE_OVERRIDE_CAP_INR` (100000), with an empty draft allowed while editing.
 
 **Step 2: Split heme and non-heme iron.**
 
@@ -229,9 +228,9 @@ estAbsorbedMax = hemeMax + nonHemeMax
 - Effective absorption % = `estAbsorbedMid / totalRawIronMg * 100`, or 0 when raw iron is 0.
 - Tier: Low under 5%, Moderate from 5% to under 10%, High at 10% or more.
 - Cost per 0.5 mg absorbed = `totalCostInr / (estAbsorbedMid / 0.5)` when `estAbsorbedMid >= 0.05`, otherwise `null` and shown as "N/A". This prevents misleading values like ₹NaN or huge costs on near-zero absorption.
-- Active blockers are listed in fixed order: tea, coffee, calcium, phytate. Boosters: Vitamin C, sprouted, heme. Both lists are empty when the plate has zero raw iron, because there is no iron for a blocker to block or an enhancer to unlock.
+- Active blockers are listed in fixed order: tea, coffee, calcium, phytate. Boosters: Vitamin C, sprouted, heme. Both lists are empty when the plate has zero raw iron, because there is no iron for a blocker to block or an enhancer to help with.
 
-**Step 6: Smartest next move.** With raw iron above zero, the engine builds candidate fixes:
+**Step 6: One easy change (engine field `cheapestUpgrade`).** With raw iron above zero, the engine builds candidate fixes:
 
 - Remove chai (if selected). `costAddedInr = -price` when the price is above zero, so it is a saving; at ₹0 the cost change is `0` and the message omits the savings clause.
 - Remove coffee (if selected). Same.
@@ -270,7 +269,7 @@ Each template is analysed with the same bioavailability engine. The diet filter 
 
 ### 5.4 Open Food Facts client (`src/lib/openFoodFacts.ts`)
 
-**Endpoint:** `https://world.openfoodfacts.org/cgi/search.pl` with `search_terms=<query>`, `search_simple=1`, `action=process`, `json=1`, `page_size=6`, and a restricted `fields` list (`code,product_name,brands,nova_group,nutriscore_grade,nutriments`), built by `buildOffSearchUrl(query)`.
+**Endpoint:** `https://world.openfoodfacts.org/cgi/search.pl` with `search_terms=<query>`, `search_simple=1`, `action=process`, `json=1`, `page_size=6`, and a restricted `fields` list (`code,product_name,brands,nova_group,nutriscore_grade,nutriments,image_small_url`), built by `buildOffSearchUrl(query)`.
 
 **Request guard:** a 5-second `AbortController` timer (`OFF_TIMEOUT_MS = 5000`). When the timer fires, the request is aborted and classified as `timeout`. If `navigator.onLine === false`, the client skips the request entirely and returns `network`. After the fetch, non-OK HTTP status becomes `http`; unreadable JSON becomes `invalid`.
 
@@ -281,6 +280,7 @@ Each template is analysed with the same bioavailability engine. The diet filter 
 - Iron is read from `iron_100g` in grams per 100 g, accepted only between 0 and under 0.5, and converted to mg rounded to 2 decimals. Out-of-range or unreadable values become `null` rather than a guess.
 - Sodium is read from `sodium_100g` in grams per 100 g, accepted between 0 and 25, and converted to mg. Sugar is read from `sugars_100g` (or `sugar_100g` as a fallback), accepted between 0 and 100 g. Out-of-range or unreadable values become `null`.
 - NOVA group must be 1 to 4, accepting numeric strings. Nutri-Score must be a single letter a to e, case-insensitive. Anything else becomes `null` and the UI says "not listed".
+- `parseImageUrl` accepts only a trimmed `http://` or `https://` URL of 500 characters or fewer and returns `undefined` otherwise. The UI shows the thumbnail when present and falls back to a local `FoodVisual` when missing or on image error.
 - Missing `nutriments` or missing fields never throw.
 
 **Swap suggestion (`pickSwapSuggestion`):** word-boundary keyword matching on the product name and brands. Milk, shake, lassi, curd, yogurt, yoghurt, or dahi maps to milk. Juice, drink, soda, cola, beverage, squash, syrup, or soft drink maps to guava. Chips, crisps, kurkure, namkeen, bhujia, papad, or mixture maps to kala chana. Noodles, pasta, maggi, ramen, or vermicelli maps to moong dal. Biscuits, cookies, cake, rusk, wafer, chocolate, candy, sweets, or bakery maps to peanut-jaggery chikki. Cornflakes, cereal, oats, muesli, granola, or corn flake maps to kala chana. Everything else maps to peanut-jaggery chikki. Fixed order makes the output deterministic.
@@ -301,9 +301,9 @@ Each template is analysed with the same bioavailability engine. The diet filter 
 | Scenario | Behaviour |
 | --- | --- |
 | Cold load with no network | The static host cannot be reached, so the page cannot load. No service worker is registered in this version. This is a deliberate scope choice to keep the build simple and auditable. |
-| Loaded once, then offline | Meal Lab, Budget Thali, Timing, Share, Print, and Evidence work fully. Google Fonts may fail to refresh, and system serif/sans fallbacks are declared in CSS. |
-| Online, snack search fails | Snack Checker shows the curated sample list with a banner naming the reason (timeout, network, HTTP error, unreadable response, or no matches). |
-| Browser reports offline | Snack Checker skips the request and shows the fallback immediately. |
+| Loaded once, then offline | Your Plate, Daily Meals, Chai Time, Share, Print, and Sources work fully. Google Fonts may fail to refresh, and system sans fallbacks are declared in CSS. Food and sample-snack art is inline SVG, so no local image requests are needed. |
+| Online, snack search fails | Packaged Snacks shows the curated sample list with a status line naming the reason (timeout, network, HTTP error, unreadable response, or no matches). |
+| Browser reports offline | Packaged Snacks skips the request and shows the fallback immediately. Live thumbnails are not requested. |
 | Clipboard API unavailable or denied | Copy falls back to selecting the preview textarea and calling `document.execCommand('copy')`; if that fails too, a visible error message appears. |
 | Invalid price input | Non-digits are stripped on entry, values are capped, empty input restores the default, and the engine validates again. |
 | Invalid time input | Falls back to the previous valid time. |
@@ -322,14 +322,14 @@ Each template is analysed with the same bioavailability engine. The diet filter 
 ## 8. Accessibility and print
 
 - Every interactive control is a real `<button type="button">`, `<a>`, `<input>`, `<select>`, or `<textarea>`.
-- Toggle chips expose `aria-pressed`; the tab bar follows the WAI-ARIA tabs pattern with arrow, Home, and End keys and roving `tabIndex`.
-- Icon-only buttons (remove food, reset price, close drawer) have descriptive `aria-label` text.
-- The live result card uses `aria-live="polite"`; the snack result banner and copy status also announce changes.
-- The comparison chart is an inline SVG with `role="img"`, `<title>`, and `<desc>` built from the actual values.
-- The timing timeline is exposed as an image with an `aria-label` summary, and the same information is repeated in text lists below it.
-- Focus styles use `:focus-visible` with a 2px leaf-green outline. The Evidence drawer traps focus and restores it to the opener.
+- Food tiles, drink/prep controls, share mode buttons, and example query buttons expose `aria-pressed` or button semantics; the sticky header uses real anchor links and all sections stay mounted on one page.
+- Icon-only buttons (close Sources sheet) have descriptive `aria-label` text; other actions use visible text labels, and the price Reset button also names the food and default price.
+- The live result panel uses `aria-live="polite"`; snack status, results, and copy status also announce changes.
+- The comparison bar uses `role="img"` with an `aria-labelledby` pointing at the visible heading and a visually hidden description built from the actual values; the values are also printed in text.
+- The timing bar is exposed as an image with an `aria-label` summary, and the same information is repeated in text lists below it.
+- Focus styles use `:focus-visible` with a 2px leaf-green outline. The Sources sheet traps focus and restores it to the opener.
 - `prefers-reduced-motion` disables animations and smooth scrolling.
-- In print, navigation, tabs, controls, and decorative chrome are hidden; only the black-on-white summary with sources and disclaimer remains.
+- In print, the header, main page sections, footer, controls, and drawer are inside `.no-print`; only the black-on-white summary with sources and disclaimer remains.
 
 ---
 
@@ -346,7 +346,7 @@ Each template is analysed with the same bioavailability engine. The diet filter 
 ## 10. Build, test, and deployment
 
 - `npm run build` runs `tsc --noEmit` first, then `vite build`. A type error fails the build.
-- Vitest runs pure logic tests in a Node environment, plus React server-render smoke tests (`src/App.test.ts`) that exercise all five tabs, the print summary, and source rendering.
+- Vitest runs pure logic tests in a Node environment, plus React server-render smoke tests (`src/App.test.ts`) that exercise the single-page English shell, the print summary and all seven source URLs, Hindi snack labels and units, one processing label per snack card, and FoodVisual mapping and SVG safety (83 tests total).
 - The static bundle uses a relative base, so `dist/` can be dropped on Vercel, Netlify, GitHub Pages, or any static file host.
 - The included GitHub Actions workflow runs the tests and typecheck-and-build steps with Node 20, then deploys to GitHub Pages when Pages is enabled for the repository. Vercel production deployment is one command (`vercel --prod`).
 

@@ -4,6 +4,8 @@ After the six milestone commits, the build was attacked by six adversarial criti
 
 Line numbers refer to the pre-fix code where a line is quoted; symbols and flows are given so each finding stays findable after the fix.
 
+Historical note: this audit was written against the earlier tabbed interface. Names it quotes such as Meal Lab, Budget Thali, Timing, Snack Check, and Evidence drawer refer to those screens at the time of the audit; the later UI redesign renamed them to Your Plate, Daily Meals, When to Have Chai, Packaged Snacks, and the Sources and method sheet, and the current test count is listed in README.
+
 ---
 
 ## 1. Ruthless Clinical and Public-Health Skeptic

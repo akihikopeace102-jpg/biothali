@@ -1,7 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { Clock, Search, Share2, UtensilsCrossed, Wallet } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Header } from './components/Header';
-import { ImpactBanner } from './components/ImpactBanner';
 import { MealLab } from './components/MealLab';
 import { BudgetOptimizer } from './components/BudgetOptimizer';
 import { TimingScheduler } from './components/TimingScheduler';
@@ -10,21 +8,11 @@ import { ShareCard } from './components/ShareCard';
 import { EvidenceDrawer } from './components/EvidenceDrawer';
 import { PrintSummary } from './components/PrintSummary';
 import { getFood } from './data/foods';
-import { t, type TranslationKey } from './data/i18n';
+import { t } from './data/i18n';
 import { BEFORE_AFTER_PRESETS } from './data/presets';
 import { PRICE_OVERRIDE_CAP_INR, analyzeMeal } from './lib/bioavailability';
 import { DEFAULT_BUDGET_INR, optimizeDailyPlan } from './lib/optimizer';
 import type { DietType, Language, MealInput, ProfileId } from './types/nutrition';
-
-type TabId = 'lab' | 'budget' | 'timing' | 'snacks' | 'share';
-
-const TABS: Array<{ id: TabId; labelKey: TranslationKey; icon: typeof UtensilsCrossed }> = [
-  { id: 'lab', labelKey: 'tabMealLab', icon: UtensilsCrossed },
-  { id: 'budget', labelKey: 'tabBudget', icon: Wallet },
-  { id: 'timing', labelKey: 'tabTiming', icon: Clock },
-  { id: 'snacks', labelKey: 'tabSnacks', icon: Search },
-  { id: 'share', labelKey: 'tabShare', icon: Share2 },
-];
 
 function createInitialMeal(): MealInput {
   const before = BEFORE_AFTER_PRESETS[0].meal;
@@ -47,15 +35,19 @@ function effectiveOverrideCount(overrides: Record<string, number> | undefined): 
   return count;
 }
 
+function scrollToPlate() {
+  if (typeof document === 'undefined') return;
+  const target = document.getElementById('plate');
+  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 export default function App() {
   const [lang, setLang] = useState<Language>('en');
-  const [activeTab, setActiveTab] = useState<TabId>('lab');
   const [meal, setMeal] = useState<MealInput>(createInitialMeal);
   const [budget, setBudget] = useState<number>(DEFAULT_BUDGET_INR);
   const [diet, setDiet] = useState<DietType>('vegetarian');
   const [profileId, setProfileId] = useState<ProfileId>('adolescent_girl');
   const [evidenceOpen, setEvidenceOpen] = useState(false);
-  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -79,8 +71,7 @@ export default function App() {
       prepMethod: next.prepMethod,
       ...(prev.priceOverrides ? { priceOverrides: { ...prev.priceOverrides } } : {}),
     }));
-    setActiveTab('lab');
-    window.scrollTo(0, 0);
+    scrollToPlate();
   }, []);
 
   const handleTrySwap = useCallback((foodId: string) => {
@@ -98,123 +89,45 @@ export default function App() {
         ...keepOverrides,
       };
     });
-    setActiveTab('lab');
-    window.scrollTo(0, 0);
+    scrollToPlate();
   }, []);
-
-  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
-    let nextIndex: number | null = null;
-    if (event.key === 'ArrowRight') nextIndex = (index + 1) % TABS.length;
-    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + TABS.length) % TABS.length;
-    else if (event.key === 'Home') nextIndex = 0;
-    else if (event.key === 'End') nextIndex = TABS.length - 1;
-    if (nextIndex === null) return;
-    event.preventDefault();
-    setActiveTab(TABS[nextIndex].id);
-    tabRefs.current[nextIndex]?.focus();
-  };
 
   return (
     <div id="top" className="min-h-screen bg-canvas">
       <div className="no-print">
         <Header lang={lang} onChangeLang={setLang} onOpenEvidence={openEvidence} />
 
-        <main className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-6">
-          <ImpactBanner lang={lang} />
-
-          <div className="mt-5 flex flex-wrap gap-2" role="tablist" aria-label={t(lang, 'navLabel')}>
-            {TABS.map((tab, index) => {
-              const Icon = tab.icon;
-              const selected = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  ref={(node) => {
-                    tabRefs.current[index] = node;
-                  }}
-                  type="button"
-                  role="tab"
-                  id={`tab-${tab.id}`}
-                  aria-selected={selected}
-                  aria-controls={`panel-${tab.id}`}
-                  tabIndex={selected ? 0 : -1}
-                  onClick={() => setActiveTab(tab.id)}
-                  onKeyDown={(event) => handleTabKeyDown(event, index)}
-                  className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-semibold transition-colors ${
-                    selected
-                      ? 'border-leaf bg-leaf text-white hover:bg-leaf-dark'
-                      : 'border-hairline bg-surface text-ink hover:bg-subtle'
-                  }`}
-                >
-                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{t(lang, tab.labelKey)}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="mt-5">
-            <div id="panel-lab" role="tabpanel" aria-labelledby="tab-lab" hidden={activeTab !== 'lab'} tabIndex={0}>
-              <MealLab lang={lang} meal={meal} onChange={setMeal} />
-            </div>
-            <div
-              id="panel-budget"
-              role="tabpanel"
-              aria-labelledby="tab-budget"
-              hidden={activeTab !== 'budget'}
-              tabIndex={0}
-            >
-              <BudgetOptimizer
-                lang={lang}
-                budget={budget}
-                onBudgetChange={setBudget}
-                diet={diet}
-                onDietChange={setDiet}
-                profileId={profileId}
-                onProfileChange={setProfileId}
-                plan={plan}
-                overrideCount={overrideCount}
-                onOpenMeal={handleOpenPlanMeal}
-              />
-            </div>
-            <div
-              id="panel-timing"
-              role="tabpanel"
-              aria-labelledby="tab-timing"
-              hidden={activeTab !== 'timing'}
-              tabIndex={0}
-            >
-              <TimingScheduler lang={lang} />
-            </div>
-            <div
-              id="panel-snacks"
-              role="tabpanel"
-              aria-labelledby="tab-snacks"
-              hidden={activeTab !== 'snacks'}
-              tabIndex={0}
-            >
-              <SnackChecker lang={lang} onTrySwap={handleTrySwap} />
-            </div>
-            <div
-              id="panel-share"
-              role="tabpanel"
-              aria-labelledby="tab-share"
-              hidden={activeTab !== 'share'}
-              tabIndex={0}
-            >
-              <ShareCard lang={lang} meal={meal} analysis={analysis} plan={plan} profileId={profileId} />
-            </div>
-          </div>
+        <main>
+          <MealLab lang={lang} meal={meal} onChange={setMeal} />
+          <BudgetOptimizer
+            lang={lang}
+            budget={budget}
+            onBudgetChange={setBudget}
+            diet={diet}
+            onDietChange={setDiet}
+            profileId={profileId}
+            onProfileChange={setProfileId}
+            plan={plan}
+            overrideCount={overrideCount}
+            onOpenMeal={handleOpenPlanMeal}
+          />
+          <TimingScheduler lang={lang} />
+          <SnackChecker lang={lang} onTrySwap={handleTrySwap} />
+          <ShareCard lang={lang} meal={meal} analysis={analysis} plan={plan} profileId={profileId} />
         </main>
 
-        <footer className="mt-6 border-t border-hairline bg-surface">
-          <div className="mx-auto max-w-6xl space-y-3 px-4 py-6 text-xs leading-relaxed text-ink-muted sm:px-6">
-            <p className="font-semibold text-ink break-anywhere">{t(lang, 'footerMedicalShort')}</p>
-            <p className="break-anywhere">{t(lang, 'footerPrivacy')}</p>
-            <p className="break-anywhere">{t(lang, 'footerCredits')}</p>
-            <div className="flex flex-wrap items-center justify-between gap-3">
+        <footer className="border-t border-black/[0.08] bg-canvas">
+          <div className="mx-auto max-w-6xl px-5 py-10 sm:px-6">
+            <p className="max-w-[56ch] text-sm font-medium leading-relaxed text-ink break-anywhere">
+              {t(lang, 'footerMedicalShort')}
+            </p>
+            <div className="mt-4 grid gap-3 text-xs leading-relaxed text-ink-muted sm:grid-cols-2 sm:gap-8">
+              <p className="break-anywhere">{t(lang, 'footerPrivacy')}</p>
+              <p className="break-anywhere">{t(lang, 'footerCredits')}</p>
+            </div>
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.08] pt-5 text-xs text-ink-muted">
               <p className="break-anywhere">{t(lang, 'footerHackathon')}</p>
-              <button type="button" className="link inline-flex items-center gap-1 text-xs" onClick={openEvidence}>
+              <button type="button" className="link text-xs" onClick={openEvidence}>
                 {t(lang, 'footerSourcesCta')}
               </button>
             </div>

@@ -10,13 +10,13 @@ Eight honest answers to the hardest questions an asynchronous Devpost judge, cli
 
 **Longer answer:**
 
-- Every constant is anchored to the 7 verified sources in the Evidence drawer. Heme iron uses 15% to 30% (midpoint 23%) inside the 15% to 35% range from NIH StatPearls. Non-heme iron starts at 8% with modifiers, and the final rate is clamped to 1% to 20%, inside the typical non-heme range of 2% to 20% summarized in the Hurrell and Egli review summary. Every result is shown as a midpoint with a conservative -28% to +28% band.
+- Every constant is anchored to the 7 verified sources in the Sources and method sheet. Heme iron uses 15% to 30% (midpoint 23%) inside the 15% to 35% range from NIH StatPearls. Non-heme iron starts at 8% with modifiers, and the final rate is clamped to 1% to 20%, inside the typical non-heme range of 2% to 20% summarized in the Hurrell and Egli review summary. Every result is shown as a midpoint with a conservative -28% to +28% band.
 - Real absorption is highly individual. The Hurrell and Egli summary notes overall bioavailability of 14% to 18% for mixed diets versus 5% to 12% for vegetarian diets in people with depleted iron stores. A person's iron status, gut health, medications, and the full meal matrix all matter. A deterministic plate-level model cannot capture that.
-- BioThali never converts its estimate into hemoglobin, ferritin, or a diagnosis. It never doses supplements. It shows ranges, labels the estimate as directional in every result, and publishes the exact rules in the app's Evidence drawer, README, and `docs/architecture.md`.
+- BioThali never converts its estimate into hemoglobin, ferritin, or a diagnosis. It never doses supplements. It shows ranges, labels the estimate as directional in every result, and publishes the exact rules in the app's Sources and method sheet, README, and `docs/architecture.md`.
 - The strongest estimate we make in the demo is "about 12x more estimated absorbed iron" between two built-in plates. That is a comparison of two model runs, not a clinical trial result, and the demo script states this. The gap is driven by three visible, conservative rules: removing chai, adding Vitamin C, and soaking.
 - What would make the model stronger: a prospective study comparing estimates with measured absorption or iron-status biomarkers, plus review by nutritionists and public health researchers. That needs ethics approval and expert oversight, and it is explicitly future work, not a current claim.
 
-**Try it yourself:** Load the Before plate in the Meal Lab and watch the "Helpers active" and "Blockers active" chips explain every multiplier applied to that plate.
+**Try it yourself:** Load the Before plate in Your Plate and check the active helpers and blockers listed under the result, which explain every multiplier applied to that plate.
 
 ---
 
@@ -29,7 +29,7 @@ Eight honest answers to the hardest questions an asynchronous Devpost judge, cli
 | Need | General chatbot | BioThali |
 | --- | --- | --- |
 | Same input gives the same number | Varies between sessions and phrasings | Fixed pure functions; ties keep a fixed order; covered by tests |
-| Source traceability | Can misstate or invent studies | Only 7 verified sources with exact URLs; visible in the Evidence drawer |
+| Source traceability | Can misstate or invent studies | Only 7 verified sources with exact URLs; visible in the Sources and method sheet |
 | Rupee-budget optimization over real meal combinations | Improvised suggestion | Exhaustive search over curated breakfast, lunch, and dinner templates with a published score |
 | Show every multiplier | Hidden in prose | Active blockers and boosters on screen; method notes in the app |
 | Works on a weak connection | Usually needs a server and model access | Static bundle; everything except live snack search works offline after load |
@@ -37,7 +37,7 @@ Eight honest answers to the hardest questions an asynchronous Devpost judge, cli
 | Safety framing | Inconsistent unless prompted carefully | Persistent disclaimers, IFA warning, and non-nutritional anemia note built into every surface |
 | Cost and login | Account or API key, usage costs | Free, no login, no API key, no backend |
 
-Could a chatbot use BioThali as a tool later? Sure. But the trustworthy part has to be a deterministic engine with visible rules and tests, which is what we built. We also deliberately avoided adding an AI recipe chat, because a plausible-sounding recipe does not answer "what is the cheapest change that unlocks more absorbed iron for this family today?".
+Could a chatbot use BioThali as a tool later? Sure. But the trustworthy part has to be a deterministic engine with visible rules and tests, which is what we built. We also deliberately avoided adding an AI recipe chat, because a plausible-sounding recipe does not answer "what is the cheapest change that helps this family absorb more iron today?".
 
 ---
 
@@ -47,16 +47,16 @@ Could a chatbot use BioThali as a tool later? Sure. But the trustworthy part has
 
 **Longer answer:**
 
-- The full medical disclaimer in the Evidence drawer, the printed summary, the README, and the Devpost story states: "Anemia can also have non-nutritional causes such as malaria, inherited blood disorders (for example thalassemia or sickle cell disease), and fluorosis; food pairing alone cannot fix these."
+- The full medical disclaimer in the Sources and method sheet, the printed summary, the README, and the Devpost story states: "Anemia can also have non-nutritional causes such as malaria, inherited blood disorders (for example thalassemia or sickle cell disease), and fluorosis; food pairing alone cannot fix these."
 - The PIB April 2025 source explains that Anemia Mukt Bharat's 6x6x6 strategy covers prophylactic IFA supplementation, deworming, behavior change communication, digital test-and-treat, fortified foods, and non-nutritional causes. BioThali sits only in the behaviour-change and meal-planning corner of that picture, and it points users toward doctors and health workers for everything else.
-- The Timing tab tells users to follow their doctor or health worker for IFA tablets and only helps them plan tea, coffee, and meals around a prescribed tablet. The IFA toggle is off by default, and the app never recommends a dose, a brand, or starting or stopping supplementation.
+- The When to Have Chai section tells users to follow their doctor or health worker for IFA tablets and only helps them plan tea, coffee, and meals around a prescribed tablet. The IFA toggle is off by default, and the app never recommends a dose, a brand, or starting or stopping supplementation.
 - If a user feels persistently tired, breathless, dizzy, or pale, or is pregnant, the disclaimer tells them to consult a doctor or health worker. A meal planner should never be the reason someone delays a diagnosis.
 
 ---
 
 ## 4. Prices vary hugely across India. How realistic are your ₹ figures?
 
-**Short answer:** Default prices are illustrative national examples, not a price index, and every single price can be edited in the Meal Lab. Edited prices flow into both the plate analysis and the Budget Thali optimizer.
+**Short answer:** Default prices are illustrative national examples, not a price index, and every single price can be edited in Your Plate under "Edit local prices". Edited prices flow into both the plate analysis and the Daily Meals optimizer.
 
 **Longer answer:**
 
@@ -70,14 +70,14 @@ Could a chatbot use BioThali as a tool later? Sure. But the trustworthy part has
 
 ## 5. Does it really work offline? What happens on a weak connection?
 
-**Short answer:** After the page loads once, Meal Lab, Budget Thali, Timing, Share, and Print work with zero network. The Snack Checker is the only feature that calls the internet, and it always falls back to a labelled sample list with a plain-language reason.
+**Short answer:** After the page loads once, Your Plate, Daily Meals, Chai Time, Share, Print, and Sources work with zero network. Packaged Snacks is the only feature that calls the internet, and it always falls back to a labelled sample list with a plain-language reason.
 
 **Longer answer:**
 
-- The app is a static bundle with no backend. Live network use is limited to loading the page itself, Google Fonts (with system fallbacks if they fail), and an Open Food Facts search when the user presses **Check snack** or a **Try** chip.
-- Snack searches have a 5-second `AbortController` timeout. If the browser reports offline, the request is skipped. Timeouts, network errors, HTTP errors, unreadable responses, and empty results are each classified and shown in a banner. The function never throws to the UI, and every path is covered by tests.
-- The fallback list has 6 curated demo snacks that are clearly marked "Demo sample", not live Open Food Facts records. We never silently pass demo data off as live.
-- Honest limits: there is no service worker, so a cold load needs a network connection, and Google Fonts may not render offline (system fonts keep the layout readable). Bundle size is about 94 kB gzipped for JavaScript. An optional installable offline shell is on the roadmap, not in this build.
+- The app is a static bundle with no backend. Live network use is limited to loading the page itself, Google Fonts (with system fallbacks if they fail), and an Open Food Facts search (plus any product thumbnails Open Food Facts returns) when the user presses **Check** or one of the example queries. All other food and sample-snack art is inline SVG, so no local images are fetched.
+- Snack searches have a 5-second `AbortController` timeout. If the browser reports offline, the request is skipped. Timeouts, network errors, HTTP errors, unreadable responses, and empty results are each classified and shown in a status line. The function never throws to the UI, and every path is covered by tests.
+- The fallback list has 6 curated sample snacks that are clearly marked "Illustrative sample (not a live product record)", not live Open Food Facts records. We never silently pass sample data off as live.
+- Honest limits: there is no service worker, so a cold load needs a network connection, and Google Fonts may not render offline (system fonts keep the layout readable). Bundle size is about 95 kB gzipped for JavaScript. An optional installable offline shell is on the roadmap, not in this build.
 
 ---
 
@@ -87,7 +87,7 @@ Could a chatbot use BioThali as a tool later? Sure. But the trustworthy part has
 
 **Longer answer:**
 
-- There is no server code and no database. No cookies, `localStorage`, `sessionStorage`, IndexedDB, or fingerprinting are used. The language, plate, budget, and tab reset on refresh by design.
+- There is no server code and no database. No cookies, `localStorage`, `sessionStorage`, IndexedDB, or fingerprinting are used. The language, plate, budget, and plan reset on refresh by design.
 - The only third-party data flow from user action is the snack search term, sent over HTTPS to Open Food Facts when the user explicitly submits it. Nothing about the plate, budget, diet, or profile is sent.
 - Loading the page fetches static files from the host and font CSS from Google Fonts. Like any website, the hosting provider (for example Vercel or GitHub Pages) may keep standard request logs under its own policies. The application itself adds no tracking.
 - The repository contains no secrets, tokens, API keys, or personal emails. External links use `target="_blank"` with `rel="noopener noreferrer"`. All user-visible data, including Open Food Facts responses, is rendered as React text, never with `dangerouslySetInnerHTML`, and no API value is turned into a link or script.
@@ -100,7 +100,7 @@ Could a chatbot use BioThali as a tool later? Sure. But the trustworthy part has
 
 **Longer answer:**
 
-- A teacher can project the live app, load the Before plate, apply "Skip chai", and let students watch the absorbed-iron estimate and cost change in real time. Students can then build their own thali on a shared phone and print or copy the summary.
+- A teacher can project the live app, load the Before plate, apply the "One easy change" suggestion (skip chai with this meal), and let students watch the absorbed-iron estimate and cost change in real time. Students can then build their own thali on a shared phone and print or copy the summary.
 - Hindi and English are both first-class. Labels are plain language. The print summary works on paper for schools with limited devices.
 - After the page loads, no internet is needed, which matters for classrooms with weak connectivity.
 - Anemia Mukt Bharat already emphasizes behaviour change communication alongside IFA supplementation, deworming, fortification, and testing. A classroom tool that makes one concrete behaviour (pair Vitamin C, soak dal, separate chai) visible fits that agenda. It does not replace the school health programme or IFA distribution.
@@ -134,10 +134,10 @@ It is the ratio between two specific model runs for the built-in Before and Afte
 Because BioThali must never imply that someone should take an IFA tablet. It is an optional planning ring for a tablet the user's doctor or health worker has already prescribed, with a note to follow their guidance.
 
 **What if I am vegan?**
-The egg and chicken options are filtered out in the Vegetarian filter, and the optimizer offers a vegetarian plan. The default Before vs After plates are vegetarian. The app notes that vegetarian diets need roughly 1.8x standard mixed-diet iron intake recommendations according to the NIH ODS summary cited in source 6, while avoiding any individual prescription.
+Choose the Vegetarian food preference in Daily Meals and the optimizer plans only plant-based meals, leaving out egg and chicken. The default Before vs After plates are vegetarian. The app notes that vegetarian diets need roughly 1.8x standard mixed-diet iron intake recommendations according to the NIH ODS summary cited in source 6, while avoiding any individual prescription.
 
 **How do I verify your claims quickly?**
-Open the Evidence drawer in the app. In the repo, check `src/data/sources.ts` for the exact 7 sources, `src/lib/bioavailability.ts` for every constant, `docs/architecture.md` for the math and data flow, and run `npx vitest run` for the 79 tests. No claim in the UI should exist without one of those.
+Open Sources in the app. In the repo, check `src/data/sources.ts` for the exact 7 sources, `src/lib/bioavailability.ts` for every constant, `docs/architecture.md` for the math and data flow, and run `npx vitest run` for the 83 tests. No claim in the UI should exist without one of those.
 
 **What if Open Food Facts gives wrong or missing data?**
 Missing fields show "Not listed" instead of a guess. Out-of-range values are rejected by the parser. Results show the product code so users can check the source. Open Food Facts is crowd-sourced and may be incomplete; we label it as approximate and not a medical rating, and we always offer a whole-food swap rather than declaring a product "good" or "bad".

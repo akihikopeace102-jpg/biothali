@@ -6,6 +6,7 @@ import {
   buildOffSearchUrl,
   fallbackSnacksFor,
   fetchLiveSnacks,
+  parseImageUrl,
   parseIronMg,
   parseOffProduct,
   parseSodiumMg,
@@ -68,6 +69,34 @@ describe('Open Food Facts parsing', () => {
       sodiumPer100gMg: null,
       source: 'open_food_facts',
     });
+  });
+
+  it('keeps only plausible http(s) thumbnail URLs and omits them otherwise', () => {
+    expect(parseImageUrl(' https://images.openfoodfacts.org/front.jpg ')).toBe(
+      'https://images.openfoodfacts.org/front.jpg',
+    );
+    expect(parseImageUrl('http://images.openfoodfacts.org/front.jpg')).toBe(
+      'http://images.openfoodfacts.org/front.jpg',
+    );
+    expect(parseImageUrl('javascript:alert(1)')).toBeUndefined();
+    expect(parseImageUrl('data:image/png;base64,abc')).toBeUndefined();
+    expect(parseImageUrl('ftp://example.com/a.jpg')).toBeUndefined();
+    expect(parseImageUrl('')).toBeUndefined();
+    expect(parseImageUrl('   ')).toBeUndefined();
+    expect(parseImageUrl(null)).toBeUndefined();
+    expect(parseImageUrl(42)).toBeUndefined();
+    expect(parseImageUrl(`https://images.openfoodfacts.org/${'a'.repeat(500)}`)).toBeUndefined();
+
+    const withImage = parseOffProduct({
+      product_name: 'Test Biscuit',
+      image_small_url: ' https://images.openfoodfacts.org/front.jpg ',
+    });
+    expect(withImage?.imageUrl).toBe('https://images.openfoodfacts.org/front.jpg');
+
+    const withoutImage = parseOffProduct({ product_name: 'Test Biscuit', image_small_url: 'not-a-url' });
+    expect(withoutImage).not.toBeNull();
+    expect(withoutImage?.imageUrl).toBeUndefined();
+    expect('imageUrl' in (withoutImage as object)).toBe(false);
   });
 
   it('returns null for products without a usable name', () => {
@@ -152,7 +181,9 @@ describe('Open Food Facts URL and fallback matching', () => {
     expect(url).toContain('action=process');
     expect(url).toContain('json=1');
     expect(url).toContain('page_size=6');
-    expect(url).toContain('fields=code%2Cproduct_name%2Cbrands%2Cnova_group%2Cnutriscore_grade%2Cnutriments');
+    expect(url).toContain(
+      'fields=code%2Cproduct_name%2Cbrands%2Cnova_group%2Cnutriscore_grade%2Cnutriments%2Cimage_small_url',
+    );
   });
 
   it('filters fallback samples by query and falls back to all six when nothing matches', () => {

@@ -4,30 +4,40 @@ export default {
   theme: {
     extend: {
       colors: {
-        canvas: 'var(--bg-canvas)',
-        surface: 'var(--bg-surface)',
-        subtle: 'var(--bg-subtle)',
+        canvas: '#FFFFFF',
+        surface: '#FFFFFF',
+        subtle: '#F5F5F7',
         ink: {
-          DEFAULT: 'var(--text-primary)',
-          muted: 'var(--text-secondary)',
+          DEFAULT: '#1D1D1F',
+          muted: '#6E6E73',
         },
         leaf: {
-          DEFAULT: 'var(--accent-green)',
-          dark: 'var(--accent-green-dark)',
-          soft: 'var(--accent-green-soft)',
+          DEFAULT: '#1B6B4F',
+          dark: '#14523D',
+          soft: '#E8F2EE',
         },
         turmeric: {
-          DEFAULT: 'var(--accent-amber)',
-          soft: 'var(--accent-amber-soft)',
+          DEFAULT: '#B45309',
+          soft: '#FBF1E5',
         },
         alert: {
-          DEFAULT: 'var(--accent-alert)',
-          soft: 'var(--accent-alert-soft)',
+          DEFAULT: '#B91C1C',
+          soft: '#FBEAEA',
         },
-        hairline: 'var(--border)',
+        hairline: 'rgba(0,0,0,0.08)',
       },
       fontFamily: {
-        display: ['Fraunces', 'Iowan Old Style', 'Georgia', 'Times New Roman', 'Noto Serif Devanagari', 'serif'],
+        display: [
+          'Inter',
+          'ui-sans-serif',
+          'system-ui',
+          '-apple-system',
+          'Segoe UI',
+          'Roboto',
+          'Noto Sans',
+          'Noto Sans Devanagari',
+          'sans-serif',
+        ],
         sans: [
           'Inter',
           'ui-sans-serif',
@@ -41,10 +51,12 @@ export default {
         ],
       },
       boxShadow: {
-        soft: '0 1px 2px rgba(31, 41, 55, 0.04), 0 8px 24px -18px rgba(31, 41, 55, 0.25)',
+        soft: '0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 30px -22px rgba(0, 0, 0, 0.28)',
+        lift: '0 2px 6px rgba(0, 0, 0, 0.04), 0 18px 40px -24px rgba(0, 0, 0, 0.3)',
       },
       borderRadius: {
         '2xl': '1rem',
+        '3xl': '1.5rem',
       },
     },
   },

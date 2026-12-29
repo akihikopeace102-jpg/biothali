@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { ShieldCheck } from 'lucide-react';
 import { formatClock, formatDuration, formatPct, t, type TranslationKey } from '../data/i18n';
 import {
   DAY_END_MIN,
@@ -53,8 +52,9 @@ function tickLabel(minutes: number): string {
 }
 
 /**
- * Chai, coffee, calcium and prescribed-IFA timing planner.
- * Pure scheduling logic lives in lib/scheduler.ts; this component owns the inputs.
+ * When to Have Chai: a rounded 24-hour bar with quiet green safe windows,
+ * meals and an optional prescribed IFA tablet, plus minimal time pickers.
+ * Scheduling logic lives in lib/scheduler.ts; this component owns the inputs.
  */
 export function TimingScheduler({ lang }: TimingSchedulerProps) {
   const [times, setTimes] = useState<Record<MealSlot, number>>({
@@ -109,25 +109,32 @@ export function TimingScheduler({ lang }: TimingSchedulerProps) {
   ].join(` ${DOT} `);
 
   const ifaInputId = 'timing-ifa';
+  const conflictPct = formatPct(schedule.conflictFreePct);
 
   return (
-    <div>
-      <p className="eyebrow">{t(lang, 'timingEyebrow')}</p>
-      <h2 className="mt-1 font-display text-2xl font-semibold text-ink sm:text-3xl">
-        {t(lang, 'timingTitle')}
-      </h2>
-      <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-muted break-anywhere">
-        {t(lang, 'timingBody')}
-      </p>
+    <section id="timing" className="scroll-mt-28 bg-subtle md:scroll-mt-20" aria-labelledby="timing-title">
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-6 sm:py-28">
+        <div className="max-w-2xl">
+          <h2
+            id="timing-title"
+            className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl lg:text-5xl"
+          >
+            {t(lang, 'timingTitle')}
+          </h2>
+          <p className="mt-3 max-w-[56ch] text-base leading-relaxed text-ink-muted sm:text-lg">
+            {t(lang, 'timingBody')}
+          </p>
+        </div>
 
-      <section className="card mt-4 p-5">
-        <h3 className="font-display text-lg font-semibold text-ink">{t(lang, 'timingMealsTitle')}</h3>
+        <div className="mt-10 rounded-3xl bg-white p-5 sm:p-8">
+          <h3 className="text-lg font-semibold tracking-tight text-ink sm:text-xl">
+            {t(lang, 'timingMealsTitle')}
+          </h3>
 
-        <div className="mt-3 rounded-xl bg-subtle p-4">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {MEAL_FIELDS.map((field) => (
               <div key={field.slot} className="min-w-0">
-                <label htmlFor={field.id} className="field-label">
+                <label htmlFor={field.id} className="text-xs font-medium text-ink-muted">
                   {t(lang, field.labelKey)}
                 </label>
                 <input
@@ -135,12 +142,12 @@ export function TimingScheduler({ lang }: TimingSchedulerProps) {
                   type="time"
                   value={minutesToTimeInput(times[field.slot])}
                   onChange={(event) => setMealTime(field.slot, event.target.value)}
-                  className="w-full min-w-0 rounded-xl border border-hairline bg-surface px-3 py-2 text-base tabular-nums text-ink sm:text-sm"
+                  className="mt-1.5 w-full min-w-0 rounded-xl bg-subtle px-3 py-2.5 text-base tabular-nums text-ink sm:text-sm"
                 />
               </div>
             ))}
             <div className="min-w-0">
-              <label htmlFor={ifaInputId} className="field-label">
+              <label htmlFor={ifaInputId} className="text-xs font-medium text-ink-muted">
                 {t(lang, 'timingIfaTime')}
               </label>
               <input
@@ -152,208 +159,202 @@ export function TimingScheduler({ lang }: TimingSchedulerProps) {
                   const parsed = parseTimeInput(event.target.value, ifaMin);
                   setIfaMin(parsed);
                 }}
-                className="w-full min-w-0 rounded-xl border border-hairline bg-surface px-3 py-2 text-base tabular-nums text-ink disabled:bg-subtle disabled:text-ink-muted sm:text-sm"
+                className="mt-1.5 w-full min-w-0 rounded-xl bg-subtle px-3 py-2.5 text-base tabular-nums text-ink disabled:text-ink-muted/60 sm:text-sm"
               />
             </div>
           </div>
 
-          <label className="mt-4 flex cursor-pointer items-start gap-2 text-sm font-semibold text-ink">
+          <label className="mt-4 flex cursor-pointer items-start gap-2.5 text-sm font-medium text-ink">
             <input
               type="checkbox"
               checked={ifaEnabled}
               onChange={(event) => setIfaEnabled(event.target.checked)}
-              className="mt-1 h-4 w-4 shrink-0 cursor-pointer"
+              className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer"
               style={{ accentColor: 'var(--accent-green)' }}
             />
             <span className="break-anywhere">{t(lang, 'timingIfaToggle')}</span>
           </label>
-          <p className="mt-1.5 text-xs leading-relaxed text-ink-muted break-anywhere">
+          <p className="mt-1.5 max-w-[56ch] text-xs leading-relaxed text-ink-muted break-anywhere">
             {t(lang, 'timingIfaNote')}
           </p>
-        </div>
 
-        <h3 className="mt-5 font-display text-lg font-semibold text-ink">{t(lang, 'timingTimelineTitle')}</h3>
+          <div className="mt-8">
+            <h3 className="text-lg font-semibold tracking-tight text-ink sm:text-xl">
+              {t(lang, 'timingTimelineTitle')}
+            </h3>
 
-        <div className="mt-3">
-          <div
-            className="relative h-20 w-full overflow-hidden rounded-xl border border-hairline bg-surface"
-            role="img"
-            aria-label={timelineSummary}
-          >
-            {schedule.safeWindows.map((window) => (
+            <div className="mt-4">
               <div
-                key={`safe-${window.start}`}
-                className="absolute inset-y-0 bg-leaf-soft"
-                style={{
-                  left: `${pct(window.start)}%`,
-                  width: `${((window.end - window.start) / activeSpan) * 100}%`,
-                }}
-                aria-hidden="true"
-              />
-            ))}
-            {schedule.mergedBlocked.map((blocked) => (
-              <div
-                key={`blocked-${blocked.start}`}
-                className="absolute inset-y-0 bg-alert-soft"
-                style={{
-                  left: `${pct(blocked.start)}%`,
-                  width: `${((blocked.end - blocked.start) / activeSpan) * 100}%`,
-                }}
-                aria-hidden="true"
-              />
-            ))}
+                className="relative h-16 w-full overflow-hidden rounded-2xl bg-subtle sm:h-20"
+                role="img"
+                aria-label={timelineSummary}
+              >
+                {schedule.safeWindows.map((window) => (
+                  <div
+                    key={`safe-${window.start}`}
+                    className="absolute inset-y-0 bg-leaf-soft"
+                    style={{
+                      left: `${pct(window.start)}%`,
+                      width: `${((window.end - window.start) / activeSpan) * 100}%`,
+                    }}
+                    aria-hidden="true"
+                  />
+                ))}
+                {schedule.mergedBlocked.map((blocked) => (
+                  <div
+                    key={`blocked-${blocked.start}`}
+                    className="absolute inset-y-0 bg-alert-soft"
+                    style={{
+                      left: `${pct(blocked.start)}%`,
+                      width: `${((blocked.end - blocked.start) / activeSpan) * 100}%`,
+                    }}
+                    aria-hidden="true"
+                  />
+                ))}
 
-            {markers.map((marker) => {
-              const edge = markerEdge(marker.minutes);
-              return (
-                <div
-                  key={`marker-${marker.slot}`}
-                  className="absolute inset-y-0 w-0.5 bg-leaf-dark"
-                  style={{ left: `${pct(marker.minutes)}%`, transform: markerTranslate(edge) }}
-                  title={t(lang, 'timingMealAt', {
-                    meal: t(lang, marker.labelKey),
-                    time: formatClock(marker.minutes, lang),
-                  })}
-                  aria-hidden="true"
-                >
-                  <span className={`${markerDotClass(edge)} bg-leaf-dark`} />
-                </div>
-              );
-            })}
-
-            {ifaEnabled
-              ? (() => {
-                  const edge = markerEdge(ifaMin);
+                {markers.map((marker) => {
+                  const edge = markerEdge(marker.minutes);
                   return (
                     <div
-                      className="absolute inset-y-0 w-0.5 bg-turmeric"
-                      style={{ left: `${pct(ifaMin)}%`, transform: markerTranslate(edge) }}
-                      title={t(lang, 'timingIfaAt', { time: formatClock(ifaMin, lang) })}
+                      key={`marker-${marker.slot}`}
+                      className="absolute inset-y-0 w-0.5 bg-leaf-dark"
+                      style={{ left: `${pct(marker.minutes)}%`, transform: markerTranslate(edge) }}
+                      title={t(lang, 'timingMealAt', {
+                        meal: t(lang, marker.labelKey),
+                        time: formatClock(marker.minutes, lang),
+                      })}
                       aria-hidden="true"
                     >
-                      <span className={`${markerDotClass(edge)} bg-turmeric`} />
+                      <span className={`${markerDotClass(edge)} bg-leaf-dark`} />
                     </div>
                   );
-                })()
-              : null}
-          </div>
+                })}
 
-          <div className="relative mt-1 h-4 text-[10px] text-ink-muted tabular-nums" aria-hidden="true">
-            {TIMELINE_TICKS.map((tick, index) => {
-              const position = pct(tick);
-              const isFirst = index === 0;
-              const isLast = index === TIMELINE_TICKS.length - 1;
-              return (
-                <span
-                  key={tick}
-                  className="absolute top-0"
-                  style={{
-                    left: `${position}%`,
-                    transform: isFirst ? 'none' : isLast ? 'translateX(-100%)' : 'translateX(-50%)',
-                  }}
-                >
-                  {tickLabel(tick)}
-                </span>
-              );
-            })}
-          </div>
+                {ifaEnabled
+                  ? (() => {
+                      const edge = markerEdge(ifaMin);
+                      return (
+                        <div
+                          className="absolute inset-y-0 w-0.5 bg-turmeric"
+                          style={{ left: `${pct(ifaMin)}%`, transform: markerTranslate(edge) }}
+                          title={t(lang, 'timingIfaAt', { time: formatClock(ifaMin, lang) })}
+                          aria-hidden="true"
+                        >
+                          <span className={`${markerDotClass(edge)} bg-turmeric`} />
+                        </div>
+                      );
+                    })()
+                  : null}
+              </div>
 
-          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-ink-muted">
-            <li className="flex items-center gap-1.5">
-              <span className="inline-block h-3 w-3 rounded-sm border border-hairline bg-alert-soft" aria-hidden="true" />
-              <span>{t(lang, 'timingLegendBlocked')}</span>
-            </li>
-            <li className="flex items-center gap-1.5">
-              <span className="inline-block h-3 w-3 rounded-sm border border-hairline bg-leaf-soft" aria-hidden="true" />
-              <span>{t(lang, 'timingLegendSafe')}</span>
-            </li>
-            <li className="flex items-center gap-1.5">
-              <span className="inline-block h-3 w-1 rounded-sm bg-leaf-dark" aria-hidden="true" />
-              <span>{t(lang, 'timingLegendMeal')}</span>
-            </li>
-            <li className="flex items-center gap-1.5">
-              <span className="inline-block h-3 w-1 rounded-sm bg-turmeric" aria-hidden="true" />
-              <span>{t(lang, 'timingLegendIfa')}</span>
-            </li>
-          </ul>
+              <div className="relative mt-1.5 h-4 text-[10px] text-ink-muted tabular-nums" aria-hidden="true">
+                {TIMELINE_TICKS.map((tick, index) => {
+                  const position = pct(tick);
+                  const isFirst = index === 0;
+                  const isLast = index === TIMELINE_TICKS.length - 1;
+                  return (
+                    <span
+                      key={tick}
+                      className="absolute top-0"
+                      style={{
+                        left: `${position}%`,
+                        transform: isFirst ? 'none' : isLast ? 'translateX(-100%)' : 'translateX(-50%)',
+                      }}
+                    >
+                      {tickLabel(tick)}
+                    </span>
+                  );
+                })}
+              </div>
 
-          <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs font-medium text-ink-muted">
-            {markers.map((marker) => (
-              <li key={`label-${marker.slot}`} className="inline-flex items-center gap-1.5 tabular-nums">
-                <span className="h-2 w-2 rounded-full bg-leaf-dark" aria-hidden="true" />
-                <span>
-                  {t(lang, 'timingMealAt', {
-                    meal: t(lang, marker.labelKey),
-                    time: formatClock(marker.minutes, lang),
-                  })}
-                </span>
-              </li>
-            ))}
-            <li className="inline-flex items-center gap-1.5 tabular-nums">
-              <span className="h-2 w-2 rounded-full bg-turmeric" aria-hidden="true" />
-              <span>
+              <ul className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-ink-muted">
+                <li className="flex items-center gap-1.5">
+                  <span className="inline-block h-3 w-0.5 rounded-full bg-leaf-dark" aria-hidden="true" />
+                  <span>{t(lang, 'timingLegendMeal')}</span>
+                </li>
+                <li className="flex items-center gap-1.5">
+                  <span className="inline-block h-3 w-0.5 rounded-full bg-turmeric" aria-hidden="true" />
+                  <span>{t(lang, 'timingLegendIfa')}</span>
+                </li>
+                <li className="flex items-center gap-1.5">
+                  <span className="inline-block h-3 w-4 rounded-sm bg-leaf-soft" aria-hidden="true" />
+                  <span>{t(lang, 'timingLegendSafe')}</span>
+                </li>
+                <li className="flex items-center gap-1.5">
+                  <span className="inline-block h-3 w-4 rounded-sm bg-alert-soft" aria-hidden="true" />
+                  <span>{t(lang, 'timingLegendBlocked')}</span>
+                </li>
+              </ul>
+
+              <p className="mt-2 text-xs leading-relaxed text-ink-muted tabular-nums break-anywhere">
+                {markers
+                  .map((marker) =>
+                    t(lang, 'timingMealAt', {
+                      meal: t(lang, marker.labelKey),
+                      time: formatClock(marker.minutes, lang),
+                    }),
+                  )
+                  .join(` ${DOT} `)}
+                {` ${DOT} `}
                 {ifaEnabled
                   ? t(lang, 'timingIfaAt', { time: formatClock(ifaMin, lang) })
                   : t(lang, 'timingNoIfa')}
-              </span>
-            </li>
-          </ul>
-        </div>
-
-        <div className="mt-5 grid gap-4 md:grid-cols-2">
-          <div className="rounded-xl bg-leaf-soft p-4">
-            <div className="flex items-start gap-2">
-              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-leaf" aria-hidden="true" />
-              <p className="text-sm font-semibold leading-snug text-ink tabular-nums break-anywhere">
-                {t(lang, 'timingConflictFree', { pct: formatPct(schedule.conflictFreePct) })}
               </p>
             </div>
-            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-muted tabular-nums">
-              <span>
+          </div>
+
+          <div className="mt-8 grid gap-6 border-t border-black/[0.08] pt-6 md:grid-cols-2">
+            <div>
+              <p className="text-2xl font-semibold leading-snug tracking-tight text-leaf sm:text-3xl">
+                {t(lang, 'timingConflictFree', { pct: conflictPct })}
+              </p>
+              <p className="mt-2 text-sm text-ink-muted tabular-nums break-anywhere">
                 {t(lang, 'timingBlockedLabel')}: {formatDuration(schedule.blockedMinutes, lang)}
-              </span>
-              <span>
+                {' · '}
                 {t(lang, 'timingFreeLabel')}: {formatDuration(schedule.conflictFreeMinutes, lang)}
-              </span>
+              </p>
+            </div>
+
+            <div>
+              <h4 className="text-sm font-semibold text-ink">{t(lang, 'timingSafeTitle')}</h4>
+              {schedule.safeWindows.length === 0 ? (
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-muted break-anywhere">
+                  {t(lang, 'timingSafeEmpty')}
+                </p>
+              ) : (
+                <ul className="mt-2 space-y-1.5 text-sm text-ink tabular-nums">
+                  {schedule.safeWindows.map((window) => (
+                    <li key={`safe-item-${window.start}`} className="flex items-start gap-2">
+                      <span
+                        className="mt-1.5 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-leaf"
+                        aria-hidden="true"
+                      />
+                      <span className="break-anywhere">
+                        {t(lang, 'timingSafeItem', {
+                          start: formatClock(window.start, lang),
+                          end: formatClock(window.end, lang),
+                          duration: formatDuration(window.durationMin, lang),
+                        })}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </div>
 
-          <div>
-            <h4 className="text-sm font-semibold text-ink">{t(lang, 'timingSafeTitle')}</h4>
-            {schedule.safeWindows.length === 0 ? (
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-muted break-anywhere">
-                {t(lang, 'timingSafeEmpty')}
-              </p>
-            ) : (
-              <ul className="mt-2 flex flex-wrap gap-1.5">
-                {schedule.safeWindows.map((window) => (
-                  <li
-                    key={`safe-item-${window.start}`}
-                    className="rounded-full bg-leaf-soft px-3 py-1 text-xs font-semibold text-leaf tabular-nums break-anywhere"
-                  >
-                    {t(lang, 'timingSafeItem', {
-                      start: formatClock(window.start, lang),
-                      end: formatClock(window.end, lang),
-                      duration: formatDuration(window.durationMin, lang),
-                    })}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </div>
+          <details className="mt-6 border-t border-black/[0.08] pt-4">
+            <summary className="text-sm font-medium text-ink">{t(lang, 'timingRulesTitle')}</summary>
+            <p className="mt-2 max-w-[56ch] text-xs leading-relaxed text-ink-muted break-anywhere">
+              {t(lang, 'timingRulesBody')}
+            </p>
+          </details>
 
-        <div className="mt-5 rounded-xl bg-subtle p-4">
-          <h4 className="text-sm font-semibold text-ink">{t(lang, 'timingRulesTitle')}</h4>
-          <p className="mt-1.5 text-xs leading-relaxed text-ink-muted break-anywhere">
-            {t(lang, 'timingRulesBody')}
+          <p className="mt-4 text-xs leading-relaxed text-ink-muted break-anywhere">
+            {t(lang, 'timingDisclaimer')}
           </p>
         </div>
-
-        <p className="mt-4 text-xs leading-relaxed text-ink-muted break-anywhere">
-          {t(lang, 'timingDisclaimer')}
-        </p>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }

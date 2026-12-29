@@ -1,14 +1,14 @@
 # BioThali
 
-**Don't Just Count Iron. Unlock It.**
+**Eat the same food. Absorb more iron.**
 
-**सिर्फ आयरन मत गिनो, उसे शरीर तक पहुँचाओ।**
+**वही खाना, शरीर को ज़्यादा आयरन।**
 
 **Live app:** [https://biothali.vercel.app](https://biothali.vercel.app)  
 **Repository:** [https://github.com/akihikopeace102-jpg/biothali](https://github.com/akihikopeace102-jpg/biothali)  
 **Hackathon:** Hack The Cure 2026, Nutrition and Food Security track
 
-BioThali is an offline-first, bilingual (English and Hindi) iron bioavailability and rupee-budget meal optimizer for Indian households. It does not stop at "how many mg of iron are on this plate?". It asks a more useful question: how much iron can the body actually absorb, what does that cost per half-milligram absorbed, and what zero-cost pairing or timing change unlocks more? No login, no API key, no backend, and no tracking.
+BioThali is an offline-first, bilingual (English and Hindi) iron bioavailability and rupee-budget meal optimizer for Indian households. It does not stop at "how many mg of iron are on this plate?". It asks a more useful question: how much iron can the body actually absorb, what does that cost per half-milligram absorbed, and what small pairing or timing change helps the body absorb more? No login, no API key, no backend, and no tracking.
 
 ---
 
@@ -32,49 +32,54 @@ BioThali turns those facts into a plate-level, rupee-aware learning tool. It is 
 
 ## What it does
 
-### 1. Meal Lab (one-click aha moment)
+### 1. Your Plate (one-click aha moment)
 
-- **Before vs After hero:** two built-in thalis are analysed live. The default "Before" plate (toor dal, roti, chai, regular prep) shows **0.05 mg estimated absorbed iron from 4.00 mg raw iron at ₹26**. The default "After" plate (dal, roti, lemon, amla, soaked) shows **0.63 mg estimated absorbed iron from 4.50 mg raw iron at ₹24**, about **12x** the estimated absorbed iron while costing ₹2 less. Both plates load into the lab with one click.
-- **Plate builder:** 19 everyday Indian foods across grains and millets, dals and legumes, greens, Vitamin C boosters, egg and chicken, plus one smart snack. The full 22-item food list also includes three drinks (chai, coffee, milk), which are chosen with the drink toggle rather than as plate chips. Filter pills for All, Vegetarian, Veg plus egg, and Non-veg. Every chip shows iron and price.
-- **Editable prices:** type a local market price for any food on your plate (₹0 is allowed, non-digits are stripped, values are capped at ₹100,000, defaults can be restored in one click). Edited prices also flow into the Budget Thali optimizer.
-- **Drink and prep toggles:** chai, coffee, milk or curd, or none; regular cooking versus soaked or sprouted. The milk or curd option uses one conservative milk profile (0 mg iron, 220 mg calcium, ₹15) for both. Soaking only applies when a sproutable food is on the plate, and the UI says so.
-- **Live estimate card:** estimated absorbed iron with a conservative range, efficiency tier, raw iron, effective absorption %, plate cost, cost per 0.5 mg absorbed iron, protein, Vitamin C, calcium, heme and non-heme iron, active enhancers and blockers, and the single **smartest next move** (for example skip chai, or add lemon) with its projected gain and cost change. One click applies the fix.
-- **Accessible SVG chart:** raw iron versus estimated absorbed iron, with the midpoint bar and range band.
+- **Before vs After hero:** two built-in thalis are analysed live. The default "Before" plate (toor dal, roti, chai, regular prep) shows **0.05 mg estimated absorbed iron from 4.00 mg raw iron at ₹26**. The "After" plate (dal, roti, lemon, amla, soaked) shows **0.63 mg estimated absorbed iron from 4.50 mg raw iron at ₹24**, about **12x** the estimated absorbed iron while costing ₹2 less. Both plates load into Your Plate with one click. The hero line states "12.1x more absorbed iron" and "₹2 less than Before".
+- **Plate builder:** 19 everyday Indian foods across grains and millets, dals and legumes, greens, Vitamin C boosters, egg and chicken, plus one smart snack, shown as a visual tile grid. Each tile has its own flat illustration, a check ring when selected, and iron and price. The full 22-item food list also includes three drinks (chai, coffee, milk), chosen with the drink toggle rather than as plate tiles.
+- **Editable prices:** open "Edit local prices" in the plate summary to type a local market price (₹0 is allowed, non-digits are stripped, values are capped at ₹100,000, and defaults can be restored with Reset). Edited prices also flow into Daily Meals.
+- **Drink and prep controls:** chai, coffee, milk or curd, or none; regular cooking versus soaked or sprouted. The milk or curd option uses one conservative milk profile (0 mg iron, 220 mg calcium, ₹15) for both. Soaking only applies when a sproutable food is on the plate, and the UI says so.
+- **Live estimate card:** estimated absorbed iron with a conservative range, efficiency tier, active helpers and blockers, plate cost, cost per 0.5 mg absorbed iron, one comparison bar (raw iron versus absorbed iron with the range band), and a single plain-language **One easy change** (for example skip chai, or add lemon) with its projected gain and cost change. One click applies the change.
+- **Original food illustrations:** all 22 foods and 6 fallback snacks share one minimal flat illustration style in `src/components/FoodVisual.tsx`. No external photos, no broken image paths, and no raw emojis.
 
-### 2. Budget Thali optimizer
+### 2. Daily Meals (heading shows Daily Meals Under ₹___)
 
-- Daily food budget slider from **₹40 to ₹250** (step ₹5) with quick chips at ₹60, ₹90, and ₹150.
+- Daily food budget slider from **₹40 to ₹250** (step ₹5).
 - Vegetarian, vegetarian plus egg, or mixed (includes chicken) plans, and four planning lenses: adolescent girl (13 to 19), adolescent boy (13 to 19), child (6 to 12), and adult woman (20 to 49).
 - Deterministic search over every valid breakfast, lunch, and dinner template that fits the budget. Plans are scored by estimated absorbed iron, protein up to 55 g, and a small variety bonus for rotating grains and legumes. The same inputs always produce the same plan.
+- Three horizontal meal rows show mini food thumbnails, dishes, absorbed iron, cost, and a link to open that meal in Your Plate.
 - If the budget is too low for any three-meal combination, BioThali shows the cheapest plan honestly with an "over budget by ₹X" warning and the exact gap. When the plan is below the profile's educational planning benchmark, it says that plainly. The benchmark is an illustrative lens, not an RDA or prescription.
-- Any meal can be opened in the Meal Lab with one click.
 
-### 3. Timing planner
+### 3. When to Have Chai (timing planner)
 
-- An active-day timeline from **06:00 to 22:30** showing meal rings, an optional prescribed IFA tablet ring, merged blocked windows, and safer windows.
-- Meal ring: **1 hour before to 2 hours after** a meal. IFA ring: **2 hours before to 2 hours after** a tablet. Overlapping rings merge. Gaps of **20 minutes or more** are shown as safer windows for chai, coffee, or calcium.
-- Changing a meal time updates the conflict-free percentage, blocked time, free time, and safe windows instantly. The IFA checkbox is off by default. BioThali never tells anyone to start, stop, or change a prescribed supplement.
+- A rounded 24-hour bar from **06:00 to 22:30** with quiet green safe windows, soft blocked bands, meal markers, and an optional prescribed IFA tablet marker.
+- Meal blocked window: **1 hour before to 2 hours after** a meal. IFA window: **2 hours before to 2 hours after** a tablet. Overlapping windows merge. Gaps of **20 minutes or more** are shown as safe windows for chai, coffee, or calcium.
+- Minimal time pickers for breakfast, lunch, dinner, and IFA. Changing a time updates the conflict-free percentage, blocked time, free time, and safe windows instantly. The IFA checkbox is off by default. BioThali never tells anyone to start, stop, or change a prescribed supplement.
 
-### 4. Snack checker (Open Food Facts)
+### 4. Packaged Snacks (Open Food Facts)
 
-- Search packaged snacks and see live Open Food Facts data: NOVA processing group (1 to 4), Nutri-Score, and iron, sugar, and sodium per 100 g. Missing fields are labelled "Not listed", never guessed.
-- Every result includes a practical Indian swap suggestion (for example chana, moong dal, or peanut-jaggery chikki) with iron, protein, and price, and a button to try it in the Meal Lab.
-- **Zero silent failures:** 5-second `AbortController` timeout, safe parsing, offline detection, and an automatic fallback to 6 clearly labelled demo samples with a plain-language reason banner. An empty search never touches the network.
+- Centered pill search bar with quiet example queries. Live Open Food Facts results show a product name, brand, code, thumbnail when Open Food Facts provides one (`image_small_url`), one plain processing label (Whole, Processed, Ultra-processed, or Not listed), Nutri-Score, and iron, sugar, and sodium per 100 g. Missing fields are labelled "Not listed", never guessed.
+- Every result includes a practical Indian swap suggestion (for example chana, moong dal, or peanut-jaggery chikki) with iron, protein, and price, and a button to try it in Your Plate. When a live thumbnail is missing or fails to load, a local illustration is shown instead.
+- **Zero silent failures:** 5-second `AbortController` timeout, safe parsing, offline detection, and an automatic fallback to 6 clearly labelled sample snacks with local illustrations and a plain-language status line. An empty search never touches the network.
 - Open Food Facts data is crowd-sourced and may be incomplete. It is a food database, not a medical rating.
 
 ### 5. Share and print
 
-- Plain-text, WhatsApp and SMS friendly summary of the current plate or the daily plan, in English or Hindi, with disclaimers and source names. No markdown that breaks in chat.
-- Copy to clipboard with a safe fallback, a WhatsApp share link, and print. Printing hides the app chrome and produces a clean black-on-white summary with the current plate, daily plan, all 7 sources with URLs, and the full medical disclaimer.
+- Quiet action row for the current plate or the daily plan, in English or Hindi, with disclaimers and source names. The plain text uses no markdown that breaks in WhatsApp or SMS.
+- Copy to clipboard with a safe fallback, a WhatsApp share link, and Print. The message preview sits in a collapsible "Preview message" area. Printing hides the app and produces a clean black-on-white summary with the current plate, daily plan, all 7 sources with URLs, and the full medical disclaimer.
 
-### 6. Evidence and method drawer
+### 6. Sources and method sheet
 
 - Slide-over with all 7 verified sources, links, bilingual key findings, 9 plain-math method notes, a data note, and the full medical disclaimer.
 - Keyboard accessible: Escape closes it, focus moves into the panel, Tab stays inside, and focus returns to the button that opened it.
 
 ### 7. English and Hindi
 
-- Full interface translations in English and Hindi, including the Before/After story, optimizer, timing labels, snack checker messages, share text, print summary, and disclaimers. Toggle at any time; nothing resets.
+- Full interface translations in English and Hindi, including the Before/After story, optimizer, timing labels, snack messages, share text, print summary, and disclaimers. Toggle with `EN | हिं` in the header at any time; nothing resets.
+
+### 8. Calm, accessible design
+
+- Single-page scroll with a translucent frosted header, generous whitespace, `#FFFFFF` and `#F5F5F7` alternating sections, Inter and Noto Sans Devanagari, and tabular numerals on numbers.
+- Icons are limited to navigation, selection, and clear status. The full audit of removed "AI design" tells and the static verification record live in [docs/ui_redesign_audit.md](docs/ui_redesign_audit.md).
 
 ---
 
@@ -139,7 +144,7 @@ npx gh-pages -d dist   # if you prefer a gh-pages branch
 
 ## How the estimate works
 
-All logic lives in pure TypeScript modules under `src/lib/` with no randomness and no network access. The UI only formats and displays their results. Full details are in [docs/architecture.md](docs/architecture.md) and inside the app's Evidence drawer.
+All logic lives in pure TypeScript modules under `src/lib/` with no randomness and no network access. The UI only formats and displays their results. Full details are in [docs/architecture.md](docs/architecture.md) and inside the app's Sources and method sheet.
 
 **Bioavailability (`src/lib/bioavailability.ts`)**
 
@@ -154,7 +159,7 @@ All logic lives in pure TypeScript modules under `src/lib/` with no randomness a
    - The non-heme rate is clamped to 1% to 20%.
 4. The midpoint estimate is shown with a conservative band of -28% to +28% (floored at 0.8% and capped at 22% for non-heme iron). Efficiency tiers are Low under 5%, Moderate 5% to 10%, and High at 10% or more.
 5. Rupee efficiency is cost divided by absorbed half-milligram steps. Below 0.05 mg absorbed, it displays "N/A" instead of a misleading number.
-6. The smartest next move tests skipping chai or coffee and adding each missing Vitamin C booster, then picks the best gain per rupee (with savings treated as money returned, floored at ₹1 so the ratio stays finite). Ties keep a fixed order.
+6. The "One easy change" suggestion tests skipping chai or coffee and adding each missing Vitamin C booster, then picks the best gain per rupee (with savings treated as money returned, floored at ₹1 so the ratio stays finite). Ties keep a fixed order.
 
 **Budget optimizer (`src/lib/optimizer.ts`)**
 
@@ -169,15 +174,15 @@ All logic lives in pure TypeScript modules under `src/lib/` with no randomness a
 
 **Open Food Facts client (`src/lib/openFoodFacts.ts`)**
 
-- Searches the public Open Food Facts search API (`https://world.openfoodfacts.org/cgi/search.pl`) over HTTPS with a 5-second `AbortController` timeout, requesting only needed fields, and parses every field defensively.
-- Accepts iron in grams or milligrams, sodium in grams, sugar in grams, NOVA groups 1 to 4, and Nutri-Score A to E. Products without a usable name are dropped.
+- Searches the public Open Food Facts search API (`https://world.openfoodfacts.org/cgi/search.pl`) over HTTPS with a 5-second `AbortController` timeout, requesting only needed fields (`code, product_name, brands, nova_group, nutriscore_grade, nutriments, image_small_url`), and parses every field defensively.
+- Accepts iron in grams or milligrams, sodium in grams, sugar in grams, NOVA groups 1 to 4, Nutri-Score A to E, and an optional `image_small_url` thumbnail only when it is an `http(s)` URL of 500 characters or fewer. Products without a usable name are dropped.
 - Errors are classified as timeout, network, HTTP, invalid, no results, or empty query. The wrapper never throws to the UI; the checker shows a labelled fallback with the reason.
 
 **Privacy and offline-first design**
 
-- Everything except the Snack checker runs entirely in the browser with no network calls. There is no analytics, no account, no cookie, and no backend.
-- The only live API call happens when the user presses **Check snack** or a **Try** chip. If the browser reports offline, that request is skipped and the fallback is shown immediately.
-- The app is a static bundle and loads Google Fonts (Fraunces and Inter) with system fallbacks. It is not an installable PWA and has no service worker in this version. A cold load needs the network to fetch the page; after that, Meal Lab, Budget Thali, Timing, Share, Print, and Evidence work without any network.
+- Everything except Packaged Snacks runs entirely in the browser with no network calls. There is no analytics, no account, no cookie, and no backend.
+- The only live API call happens when the user presses **Check** or one of the example queries. Product thumbnails are requested from Open Food Facts only when live results are shown. If the browser reports offline, the search request is skipped and the fallback is shown immediately.
+- The app is a static bundle and loads Google Fonts (Inter and Noto Sans Devanagari) with system fallbacks. All food and sample-snack art is inline SVG, so there are no local image requests. It is not an installable PWA and has no service worker in this version. A cold load needs the network to fetch the page; after that, Your Plate, Daily Meals, Chai Time, Share, Print, and Sources work without any network.
 
 ---
 
@@ -189,15 +194,15 @@ npx vitest run
 npm run build
 ```
 
-The Vitest suite covers 79 tests across 7 files:
+The Vitest suite covers 83 tests across 7 files:
 
 - `src/lib/bioavailability.test.ts` (24 tests): empty plate, duplicate foods, ignored unknown IDs, beverage double-count guards, price override validation and caps, egg as non-heme, chai/coffee/calcium/phytate modifiers, Vitamin C tiers, soaking relief, range ordering, tier boundaries, N/A cost efficiency, zero-iron plates with no false blockers, ₹0 chai with no negative zero or phantom savings, upgrade selection and ties, and determinism.
 - `src/lib/optimizer.test.ts` (11 tests): budget limits, diet and profile handling, within-budget discipline, cheapest fallback, benchmark warnings, determinism, and price overrides.
 - `src/lib/scheduler.test.ts` (13 tests): time parsing, midnight and boundary clamping, ring merging, safe window minimums, non-overlap property across many schedules, and IFA handling.
-- `src/lib/openFoodFacts.test.ts` (21 tests): URL building, unit conversions, defensive parsing, NOVA and Nutri-Score handling, swap rules, timeout, network failure, HTTP errors, invalid JSON, offline skip, empty and weird queries, and the never-throw guarantee.
+- `src/lib/openFoodFacts.test.ts` (22 tests): URL building, optional `image_small_url` parsing, unit conversions, defensive parsing, NOVA and Nutri-Score handling, swap rules, timeout, network failure, HTTP errors, invalid JSON, offline skip, empty and weird queries, and the never-throw guarantee.
 - `src/lib/priceInput.test.ts` (4 tests): digit sanitising, empty drafts, the ₹100,000 price-override cap, and leading zeros.
 - `src/lib/exportText.test.ts` (3 tests): English and Hindi WhatsApp/SMS share text, no repeated serving labels, localised units, and no `NaN` or `undefined`.
-- `src/App.test.ts` (3 tests): server-render smoke tests that exercise every tab and component, check for `NaN` or `undefined` in output, verify the print-only summary includes all 7 source URLs, and check the Hindi sample snack labels and units.
+- `src/App.test.ts` (6 tests): server-render smoke tests for the single-page English shell, the print-only summary with all 7 source URLs, Hindi sample snack names, brands and units, one processing label per snack card, mapping of all 28 foods and sample snacks to their own illustrations, and safe inline SVG food art with no broken values.
 
 The adversarial Red-Team audit, including every finding and fix, is logged in [docs/red_team_audit.md](docs/red_team_audit.md).
 
@@ -231,8 +236,8 @@ biothali/
 │   │   └── exportText.ts (+ test)
 │   └── components/
 │       ├── Header.tsx
-│       ├── ImpactBanner.tsx
 │       ├── MealLab.tsx
+│       ├── FoodVisual.tsx
 │       ├── IronComparisonChart.tsx
 │       ├── BudgetOptimizer.tsx
 │       ├── TimingScheduler.tsx
@@ -245,7 +250,8 @@ biothali/
 │   ├── devpost_submission.md
 │   ├── demo_video_script.md
 │   ├── faq_and_objections.md
-│   └── red_team_audit.md
+│   ├── red_team_audit.md
+│   └── ui_redesign_audit.md
 └── README.md
 ```
 
@@ -254,8 +260,8 @@ biothali/
 ## Tech stack
 
 - Vite 6, React 18, TypeScript 5.9 with strict mode, no unused locals or parameters, and no fallthrough cases
-- Tailwind CSS 3.4 with custom design tokens, warm editorial palette, print stylesheet, and reduced-motion support
-- lucide-react icons
+- Tailwind CSS 3.4 with custom design tokens, a calm white and `#F5F5F7` palette, translucent frosted header, print stylesheet, and reduced-motion support
+- lucide-react icons, limited to selection and close states
 - Vitest 3 for unit and smoke tests
 - No state library, no router, no backend, and no paid services
 
@@ -269,9 +275,9 @@ BioThali is honest about what it is and is not.
 - **Not a diagnosis or treatment.** BioThali does not measure hemoglobin or ferritin, does not diagnose anemia, and is not a substitute for doctor-prescribed iron and folic acid (IFA) supplements or medical care. Continue any prescribed IFA tablets and follow your doctor or health worker.
 - **Anemia has many causes.** Iron deficiency is only one pathway. Anemia can also have non-nutritional causes such as malaria, inherited blood disorders (for example thalassemia or sickle cell disease), and fluorosis. Food pairing alone cannot fix these. Anemia Mukt Bharat's strategy includes supplementation, deworming, fortification, testing, treatment, and addressing non-nutritional causes. If you feel persistently tired, breathless, dizzy, or pale, or if you are pregnant, consult a doctor or health worker.
 - **Small food database.** 22 foods cover common Indian thali items. Serving sizes are typical approximations. Many foods, recipes, and regional preparations are not included yet.
-- **Illustrative prices.** Default prices are approximate Indian retail examples and vary by city, season, and shop. Every price is editable in the Meal Lab. The optimizer uses those edited prices.
+- **Illustrative prices.** Default prices are approximate Indian retail examples and vary by city, season, and shop. Every price is editable in Your Plate. The optimizer uses those edited prices.
 - **Individual variation.** Real absorption depends on a person's iron status, health conditions, medications, gut health, overall diet, and many food-level details that a simple deterministic model cannot capture.
-- **Open Food Facts data quality.** The snack checker shows crowd-sourced data that may be missing, outdated, or incomplete. The 6 demo samples are clearly labelled illustrations, not live product records. Nutri-Score and NOVA describe processing and nutrient profile, not whether a food is "good" or "bad".
+- **Open Food Facts data quality.** Packaged Snacks shows crowd-sourced data that may be missing, outdated, or incomplete. The 6 sample snacks are clearly labelled illustrations, not live product records. The single processing label comes from the NOVA group, and Nutri-Score describes nutrient profile; neither says whether a food is "good" or "bad".
 - **Timing heuristics.** The 1-hour-before, 2-hour-after meal ring and 2-hour IFA ring are simple planning heuristics, not personalised clinical schedules.
 - **No service worker.** Cold loads need a network connection to fetch the static files and Google Fonts. All planning features work offline afterwards, and system fonts keep the page usable if Google Fonts are blocked.
 
@@ -287,8 +293,9 @@ BioThali is honest about what it is and is not.
 - [Vite](https://vite.dev/), [Vitest](https://vitest.dev/), [Tailwind CSS](https://tailwindcss.com/), PostCSS, Autoprefixer, and `@vitejs/plugin-react`: MIT License
 - [TypeScript](https://www.typescriptlang.org/): Apache License 2.0
 - [lucide-react](https://lucide.dev/): ISC License
-- [Open Food Facts](https://world.openfoodfacts.org/data): free, open, non-profit food database. Data is contributed by Open Food Facts volunteers and made available under the Open Database License (ODbL). BioThali only displays a small set of API fields and does not bulk-copy the database.
-- Fonts served by Google Fonts: Fraunces and Inter, both under the SIL Open Font License 1.1.
+- [Open Food Facts](https://world.openfoodfacts.org/data): free, open, non-profit food database. Data is contributed by Open Food Facts volunteers and made available under the Open Database License (ODbL). BioThali only displays a small set of API fields and live product thumbnails, and does not bulk-copy the database.
+- Fonts served by Google Fonts: Inter and Noto Sans Devanagari, both under the SIL Open Font License 1.1.
+- Food and sample-snack illustrations in `src/components/FoodVisual.tsx` are original BioThali artwork, with no third-party image files or attribution requirements.
 - Food composition values in `src/data/foods.ts` are approximate typical serving values curated for this educational prototype, not a substitute for official food composition tables.
 - Built-in snack samples in `src/data/fallbackSnacks.ts` are illustrative demo data written for offline use, not live Open Food Facts records.
 

@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="BioThali logo">
-  <rect width="64" height="64" rx="16" fill="#1B4D3E"/>
-  <circle cx="32" cy="36" r="18" fill="none" stroke="#FAF8F4" stroke-width="3"/>
-  <circle cx="32" cy="36" r="11" fill="none" stroke="#FEF3C7" stroke-width="2"/>
-  <path d="M33 9c9 4 12 13 11 21-9-2-15-10-11-21z" fill="#FEF3C7"/>
-  <path d="M35 15c-4 4-6 9-5 14" stroke="#1B4D3E" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <rect width="64" height="64" rx="16" fill="#FFFFFF"/>
+  <path d="M12 31h40a20 20 0 0 1-40 0Z" fill="#1B6B4F"/>
+  <path d="M32 27c.2-5.2 4.2-8.6 9.8-8.4-.4 5.2-3.8 8.8-9.8 8.4Z" fill="#5FA98C"/>
+  <path d="M24 54h16" stroke="#1B6B4F" stroke-width="4" stroke-linecap="round"/>
 </svg>

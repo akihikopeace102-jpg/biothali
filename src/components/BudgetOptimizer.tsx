@@ -1,9 +1,9 @@
-import { AlertTriangle, ArrowRight, Wallet } from 'lucide-react';
 import { getFood } from '../data/foods';
 import { formatG, formatInr, formatMg, t, type TranslationKey } from '../data/i18n';
 import { PROFILE_BY_ID, PROFILE_PRESETS } from '../data/presets';
 import { BUDGET_STEP_INR, MAX_BUDGET_INR, MIN_BUDGET_INR } from '../lib/optimizer';
 import type { DailyPlan, DietType, Language, MealInput, MealSlot, ProfileId } from '../types/nutrition';
+import { FoodVisual } from './FoodVisual';
 
 interface BudgetOptimizerProps {
   lang: Language;
@@ -24,44 +24,16 @@ const DIET_OPTIONS: Array<{ id: DietType; labelKey: TranslationKey }> = [
   { id: 'mixed', labelKey: 'dietMixed' },
 ];
 
-const QUICK_BUDGETS = [60, 90, 150];
-
 const SLOT_KEYS: Record<MealSlot, TranslationKey> = {
   breakfast: 'budgetBreakfast',
   lunch: 'budgetLunch',
   dinner: 'budgetDinner',
 };
 
-function SummaryTile({
-  label,
-  value,
-  highlight = false,
-}: {
-  label: string;
-  value: string;
-  highlight?: boolean;
-}) {
-  return (
-    <div
-      className={`rounded-xl border p-3 ${
-        highlight ? 'border-leaf bg-leaf-soft' : 'border-hairline bg-subtle'
-      }`}
-    >
-      <p className="text-[11px] font-medium leading-snug text-ink-muted break-anywhere">{label}</p>
-      <p
-        className={`mt-0.5 font-display text-xl font-semibold tabular-nums break-anywhere ${
-          highlight ? 'text-leaf' : 'text-ink'
-        }`}
-      >
-        {value}
-      </p>
-    </div>
-  );
-}
-
 /**
- * Rupee-first daily thali optimizer. All plan logic lives in lib/optimizer.ts;
- * this component only renders controls and the deterministic result.
+ * Daily Meals: budget slider, diet segmented control, age-group picker and
+ * three horizontal meal rows. All plan logic lives in lib/optimizer.ts; this
+ * component only renders controls and the deterministic result.
  */
 export function BudgetOptimizer({
   lang,
@@ -80,28 +52,32 @@ export function BudgetOptimizer({
   const overGap = Math.max(0, plan.totalCostInr - plan.budgetInr);
 
   return (
-    <div>
-      <p className="eyebrow">{t(lang, 'budgetEyebrow')}</p>
-      <h2 className="mt-1 font-display text-2xl font-semibold text-ink sm:text-3xl">
-        {t(lang, 'budgetTitle')}
-      </h2>
-      <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-muted break-anywhere">
-        {t(lang, 'budgetBody')}
-      </p>
+    <section id="budget" className="scroll-mt-28 bg-canvas md:scroll-mt-20" aria-labelledby="budget-title">
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-6 sm:py-28">
+        <div className="max-w-2xl">
+          <h2
+            id="budget-title"
+            className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl lg:text-5xl"
+          >
+            {t(lang, 'budgetTitle', { budget: formatInr(budget) })}
+          </h2>
+          <p className="mt-3 max-w-[56ch] text-base leading-relaxed text-ink-muted sm:text-lg">
+            {t(lang, 'budgetBody')}
+          </p>
+        </div>
 
-      {/* Controls */}
-      <section className="card mt-4 p-5" aria-label={t(lang, 'budgetSliderLabel')}>
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.45fr)] lg:gap-14">
+          {/* Controls */}
           <div>
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <label htmlFor="budget-slider" className="field-label mb-0">
-                {t(lang, 'budgetSliderLabel')}
-              </label>
-              <span className="inline-flex items-baseline gap-1 font-display text-2xl font-semibold text-leaf tabular-nums">
-                <Wallet className="h-4 w-4 self-center text-leaf" aria-hidden="true" />₹{formatInr(budget)}
-                <span className="font-sans text-xs font-medium text-ink-muted">{t(lang, 'budgetPerDay')}</span>
+            <label htmlFor="budget-slider" className="field-label">
+              {t(lang, 'budgetSliderLabel')}
+            </label>
+            <p className="mt-2 flex items-baseline gap-1.5">
+              <span className="text-4xl font-semibold tracking-tight text-ink tabular-nums">
+                ₹{formatInr(budget)}
               </span>
-            </div>
+              <span className="text-sm text-ink-muted">{t(lang, 'budgetPerDay')}</span>
+            </p>
             <input
               id="budget-slider"
               type="range"
@@ -113,7 +89,7 @@ export function BudgetOptimizer({
                 const next = Number(event.target.value);
                 onBudgetChange(Number.isFinite(next) ? next : MIN_BUDGET_INR);
               }}
-              className="mt-3 h-2 w-full cursor-pointer"
+              className="mt-4 h-2 w-full cursor-pointer"
               aria-valuetext={`₹${formatInr(sliderValue)} ${t(lang, 'budgetPerDay')}`}
             />
             <div className="mt-1 flex justify-between text-[11px] text-ink-muted tabular-nums" aria-hidden="true">
@@ -121,32 +97,20 @@ export function BudgetOptimizer({
               <span>₹{MAX_BUDGET_INR}</span>
             </div>
 
-            <p className="mt-3 text-xs font-semibold text-ink-muted">{t(lang, 'budgetQuickLabel')}</p>
-            <div className="mt-1.5 flex flex-wrap gap-2" role="group" aria-label={t(lang, 'budgetQuickLabel')}>
-              {QUICK_BUDGETS.map((amount) => (
-                <button
-                  key={amount}
-                  type="button"
-                  className={`chip tabular-nums ${budget === amount ? 'chip-active' : ''}`}
-                  aria-pressed={budget === amount}
-                  aria-label={t(lang, 'budgetQuickAria', { amount })}
-                  onClick={() => onBudgetChange(amount)}
-                >
-                  ₹{amount}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="space-y-4">
-            <div>
+            <div className="mt-6">
               <p className="field-label">{t(lang, 'budgetDietLabel')}</p>
-              <div className="flex flex-wrap gap-2" role="group" aria-label={t(lang, 'budgetDietAria')}>
+              <div
+                className="segmented-grid mt-2 grid-cols-3"
+                role="group"
+                aria-label={t(lang, 'budgetDietAria')}
+              >
                 {DIET_OPTIONS.map((option) => (
                   <button
                     key={option.id}
                     type="button"
-                    className={`chip ${diet === option.id ? 'chip-active' : ''}`}
+                    className={`seg-option px-1.5 text-center leading-tight ${
+                      diet === option.id ? 'seg-option-active' : ''
+                    }`}
                     aria-pressed={diet === option.id}
                     onClick={() => onDietChange(option.id)}
                   >
@@ -156,7 +120,7 @@ export function BudgetOptimizer({
               </div>
             </div>
 
-            <div>
+            <div className="mt-6">
               <label htmlFor="budget-profile" className="field-label">
                 {t(lang, 'budgetProfileLabel')}
               </label>
@@ -168,7 +132,7 @@ export function BudgetOptimizer({
                   if (PROFILE_BY_ID[next]) onProfileChange(next);
                 }}
                 aria-label={t(lang, 'budgetProfileAria')}
-                className="w-full rounded-xl border border-hairline bg-surface px-3 py-2 text-sm font-medium text-ink"
+                className="mt-2 w-full rounded-xl bg-subtle px-3.5 py-2.5 text-sm font-medium text-ink"
               >
                 {PROFILE_PRESETS.map((preset) => (
                   <option key={preset.id} value={preset.id}>
@@ -180,158 +144,188 @@ export function BudgetOptimizer({
                 {profile.refContextNote[lang]}
               </p>
             </div>
+
+            {overrideCount > 0 ? (
+              <p className="mt-4 text-xs font-medium leading-relaxed text-turmeric break-anywhere">
+                {t(lang, 'budgetEditedPrices', { count: overrideCount })}
+              </p>
+            ) : null}
           </div>
-        </div>
 
-        {overrideCount > 0 ? (
-          <p className="mt-4 rounded-xl bg-turmeric-soft px-3 py-2 text-xs font-medium text-ink break-anywhere">
-            {t(lang, 'budgetEditedPrices', { count: overrideCount })}
-          </p>
-        ) : null}
-      </section>
-
-      {/* Plan */}
-      <section className="card mt-4 p-5" aria-label={t(lang, 'budgetPlanAria')}>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-display text-xl font-semibold text-ink">
-            {t(lang, 'budgetPlanCostLabel')}:{' '}
-            <span className="tabular-nums">₹{formatInr(plan.totalCostInr)}</span>
-          </h3>
-          <span
-            className={`rounded-full px-3 py-1 text-xs font-semibold tabular-nums ${
-              plan.withinBudget ? 'bg-leaf-soft text-leaf' : 'bg-alert-soft text-alert'
-            }`}
-          >
-            {plan.withinBudget
-              ? t(lang, 'budgetWithin')
-              : t(lang, 'budgetOver', { gap: formatInr(overGap) })}
-          </span>
-        </div>
-
-        <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4">
-          <SummaryTile
-            label={t(lang, 'budgetAbsorbedLabel')}
-            value={`${formatMg(plan.totalEstAbsorbedMidMg)} ${t(lang, 'resultMgUnit')}`}
-            highlight
-          />
-          <SummaryTile
-            label={t(lang, 'budgetRawLabel')}
-            value={`${formatMg(plan.totalRawIronMg)} ${t(lang, 'resultMgUnit')}`}
-          />
-          <SummaryTile
-            label={t(lang, 'budgetProteinLabel')}
-            value={`${formatG(plan.totalProteinG)} ${t(lang, 'resultGUnit')}`}
-          />
-          <SummaryTile label={t(lang, 'budgetPlanCostLabel')} value={`₹${formatInr(plan.totalCostInr)}`} />
-        </div>
-
-        <p className="mt-3 text-xs leading-relaxed text-ink-muted tabular-nums break-anywhere">
-          {t(lang, 'budgetBenchmark', {
-            profile: profile.label[lang],
-            benchmark: formatMg(profile.dailyAbsorbedBenchmarkMg, 1),
-            actual: formatMg(plan.totalEstAbsorbedMidMg, 1),
-          })}
-        </p>
-
-        {plan.warnings.length > 0 ? (
-          <ul className="mt-3 space-y-2">
-            {plan.warnings.map((warning, index) => {
-              const isBudgetAlert = !plan.withinBudget && index === 0;
-              return (
-                <li
-                  key={warning.en}
-                  className={`flex items-start gap-2 rounded-xl p-3 text-sm leading-relaxed tabular-nums break-anywhere ${
-                    isBudgetAlert ? 'bg-alert-soft text-ink' : 'bg-turmeric-soft text-ink'
-                  }`}
-                >
-                  <AlertTriangle
-                    className={`mt-0.5 h-4 w-4 shrink-0 ${isBudgetAlert ? 'text-alert' : 'text-turmeric'}`}
-                    aria-hidden="true"
-                  />
-                  <span>{warning[lang]}</span>
-                </li>
-              );
-            })}
-          </ul>
-        ) : null}
-
-        <div className="mt-4 grid gap-3 md:grid-cols-3">
-          {plan.meals.map((planMeal) => (
-            <article
-              key={`${planMeal.slot}-${planMeal.title.en}`}
-              className="flex flex-col rounded-xl border border-hairline bg-surface p-4"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="eyebrow">{t(lang, SLOT_KEYS[planMeal.slot])}</p>
-                {planMeal.prepMethod === 'soaked_sprouted' ? (
-                  <span className="rounded-full bg-leaf-soft px-2 py-0.5 text-[11px] font-semibold text-leaf">
-                    {t(lang, 'budgetPrepBadge')}
-                  </span>
-                ) : null}
+          {/* Plan */}
+          <section aria-label={t(lang, 'budgetPlanAria')}>
+            <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+              <div>
+                <p className="text-sm text-ink-muted">{t(lang, 'budgetPlanCostLabel')}</p>
+                <p className="mt-1 text-4xl font-semibold tracking-tight text-ink tabular-nums">
+                  ₹{formatInr(plan.totalCostInr)}
+                </p>
               </div>
-              <h4 className="mt-1 font-display text-base font-semibold leading-snug text-ink break-anywhere">
-                {planMeal.title[lang]}
-              </h4>
-              <ul className="mt-2 space-y-1 text-xs text-ink-muted">
-                {planMeal.foodIds.map((foodId) => {
-                  const food = getFood(foodId);
-                  if (!food) return null;
+              <p
+                className={`text-sm font-semibold ${
+                  plan.withinBudget ? 'text-leaf' : 'text-alert'
+                }`}
+              >
+                {plan.withinBudget
+                  ? t(lang, 'budgetWithin')
+                  : t(lang, 'budgetOver', { gap: formatInr(overGap) })}
+              </p>
+            </div>
+
+            <dl className="mt-6 grid grid-cols-3 gap-4 border-y border-black/[0.08] py-4">
+              <div>
+                <dt className="text-xs leading-snug text-ink-muted break-anywhere">
+                  {t(lang, 'budgetAbsorbedLabel')}
+                </dt>
+                <dd className="mt-1 text-xl font-semibold tracking-tight text-leaf tabular-nums sm:text-2xl">
+                  {formatMg(plan.totalEstAbsorbedMidMg)}{' '}
+                  <span className="text-xs font-medium text-ink-muted">{t(lang, 'resultMgUnit')}</span>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs leading-snug text-ink-muted break-anywhere">
+                  {t(lang, 'budgetRawLabel')}
+                </dt>
+                <dd className="mt-1 text-xl font-semibold tracking-tight text-ink tabular-nums sm:text-2xl">
+                  {formatMg(plan.totalRawIronMg)}{' '}
+                  <span className="text-xs font-medium text-ink-muted">{t(lang, 'resultMgUnit')}</span>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs leading-snug text-ink-muted break-anywhere">
+                  {t(lang, 'budgetProteinLabel')}
+                </dt>
+                <dd className="mt-1 text-xl font-semibold tracking-tight text-ink tabular-nums sm:text-2xl">
+                  {formatG(plan.totalProteinG)}{' '}
+                  <span className="text-xs font-medium text-ink-muted">{t(lang, 'resultGUnit')}</span>
+                </dd>
+              </div>
+            </dl>
+
+            <p className="mt-3 text-xs leading-relaxed text-ink-muted tabular-nums break-anywhere">
+              {t(lang, 'budgetBenchmark', {
+                profile: profile.label[lang],
+                benchmark: formatMg(profile.dailyAbsorbedBenchmarkMg, 1),
+                actual: formatMg(plan.totalEstAbsorbedMidMg, 1),
+              })}
+            </p>
+
+            {plan.warnings.length > 0 ? (
+              <ul className="mt-4 space-y-2">
+                {plan.warnings.map((warning, index) => {
+                  const isBudgetAlert = !plan.withinBudget && index === 0;
                   return (
-                    <li key={foodId} className="flex items-start justify-between gap-2">
-                      <span className="break-anywhere">{food.name[lang]}</span>
-                      <span className="shrink-0 tabular-nums">
-                        {formatMg(food.ironMg, 1)} {t(lang, 'resultMgUnit')}
-                      </span>
+                    <li
+                      key={warning.en}
+                      className={`rounded-2xl px-4 py-3 text-sm leading-relaxed break-anywhere ${
+                        isBudgetAlert ? 'bg-alert-soft text-ink' : 'bg-turmeric-soft text-ink'
+                      }`}
+                    >
+                      {warning[lang]}
                     </li>
                   );
                 })}
               </ul>
+            ) : null}
 
-              <div className="mt-3 grid grid-cols-2 gap-2 rounded-lg bg-subtle p-2.5">
-                <div>
-                  <p className="text-[11px] text-ink-muted break-anywhere">{t(lang, 'budgetMealAbsorbed')}</p>
-                  <p className="text-sm font-semibold text-leaf tabular-nums">
-                    {formatMg(planMeal.analysis.estAbsorbedMidMg)} {t(lang, 'resultMgUnit')}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[11px] text-ink-muted break-anywhere">{t(lang, 'budgetMealCost')}</p>
-                  <p className="text-sm font-semibold text-ink tabular-nums">
-                    ₹{formatInr(planMeal.analysis.totalCostInr)}
-                  </p>
-                </div>
-              </div>
+            <h3 className="mt-8 text-sm font-semibold text-ink">{t(lang, 'budgetMealsTitle')}</h3>
+            <ul className="mt-3 space-y-3">
+              {plan.meals.map((planMeal) => {
+                const foodNames = planMeal.foodIds
+                  .map((foodId) => getFood(foodId)?.name[lang] ?? foodId)
+                  .join(', ');
+                return (
+                  <li
+                    key={`${planMeal.slot}-${planMeal.title.en}`}
+                    className="rounded-2xl bg-subtle p-4 sm:p-5"
+                  >
+                    <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+                      <div className="flex min-w-0 items-start gap-3.5">
+                        <div className="flex shrink-0 -space-x-2.5">
+                          {planMeal.foodIds.map((foodId) => {
+                            const food = getFood(foodId);
+                            if (!food) return null;
+                            return (
+                              <div
+                                key={foodId}
+                                className="h-11 w-11 overflow-hidden rounded-xl ring-2 ring-white"
+                                title={food.name[lang]}
+                              >
+                                <FoodVisual
+                                  id={foodId}
+                                  name={food.name[lang]}
+                                  decorative
+                                  className="block h-full w-full rounded-xl"
+                                />
+                              </div>
+                            );
+                          })}
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-xs font-medium text-ink-muted">
+                            {t(lang, SLOT_KEYS[planMeal.slot])}
+                          </p>
+                          <h4 className="mt-0.5 text-base font-semibold leading-snug tracking-tight text-ink break-anywhere">
+                            {planMeal.title[lang]}
+                          </h4>
+                          <p className="mt-1 text-xs leading-relaxed text-ink-muted break-anywhere">
+                            {foodNames}
+                          </p>
+                          {planMeal.prepMethod === 'soaked_sprouted' ? (
+                            <p className="mt-1 text-xs font-medium text-leaf">
+                              {t(lang, 'budgetPrepBadge')}
+                            </p>
+                          ) : null}
+                        </div>
+                      </div>
 
-              <button
-                type="button"
-                className="btn-secondary mt-3 w-full"
-                onClick={() =>
-                  onOpenMeal({
-                    foodIds: [...planMeal.foodIds],
-                    beverage: 'none',
-                    prepMethod: planMeal.prepMethod,
-                  })
-                }
-                aria-label={t(lang, 'budgetOpenMealAria', { meal: planMeal.title[lang] })}
-              >
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                <span>{t(lang, 'budgetOpenInMealLab')}</span>
-              </button>
-            </article>
-          ))}
+                      <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 md:justify-end">
+                        <div>
+                          <p className="text-[11px] text-ink-muted">{t(lang, 'budgetMealAbsorbed')}</p>
+                          <p className="text-sm font-semibold text-leaf tabular-nums">
+                            {formatMg(planMeal.analysis.estAbsorbedMidMg)} {t(lang, 'resultMgUnit')}
+                          </p>
+                        </div>
+                        <div>
+                          <p className="text-[11px] text-ink-muted">{t(lang, 'budgetMealCost')}</p>
+                          <p className="text-sm font-semibold text-ink tabular-nums">
+                            ₹{formatInr(planMeal.analysis.totalCostInr)}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          className="btn-quiet -mr-1 shrink-0 whitespace-nowrap"
+                          onClick={() =>
+                            onOpenMeal({
+                              foodIds: [...planMeal.foodIds],
+                              beverage: 'none',
+                              prepMethod: planMeal.prepMethod,
+                            })
+                          }
+                          aria-label={t(lang, 'budgetOpenMealAria', { meal: planMeal.title[lang] })}
+                        >
+                          {t(lang, 'budgetOpenInMealLab')}
+                        </button>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <details className="mt-6 border-t border-black/[0.08] pt-4">
+              <summary className="text-sm font-medium text-ink">{t(lang, 'budgetHowTitle')}</summary>
+              <p className="mt-2 max-w-[56ch] text-xs leading-relaxed text-ink-muted break-anywhere">
+                {t(lang, 'budgetHowBody')}
+              </p>
+            </details>
+
+            <p className="mt-4 text-xs leading-relaxed text-ink-muted break-anywhere">
+              {t(lang, 'resultDisclaimer')}
+            </p>
+          </section>
         </div>
-
-        <div className="mt-5 rounded-xl bg-subtle p-4">
-          <h3 className="text-sm font-semibold text-ink">{t(lang, 'budgetHowTitle')}</h3>
-          <p className="mt-1.5 text-xs leading-relaxed text-ink-muted break-anywhere">
-            {t(lang, 'budgetHowBody')}
-          </p>
-        </div>
-
-        <p className="mt-4 text-xs leading-relaxed text-ink-muted break-anywhere">
-          {t(lang, 'resultDisclaimer')}
-        </p>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }

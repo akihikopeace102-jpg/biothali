@@ -68,10 +68,10 @@ export interface MealPreset {
 export const BEFORE_AFTER_PRESETS: [MealPreset, MealPreset] = [
   {
     id: 'before',
-    title: { en: 'Before: Dal + Roti + Chai', hi: 'पहले: दाल + रोटी + चाय' },
+    title: { en: 'Dal + Roti + Chai', hi: 'दाल + रोटी + चाय' },
     summary: {
-      en: 'Tea with the meal, no Vitamin C, regular cooking.',
-      hi: 'भोजन के साथ चाय, विटामिन C नहीं, सामान्य पकाना।',
+      en: 'Chai with the meal. No vitamin C. Regular cooking.',
+      hi: 'भोजन के साथ चाय। विटामिन C नहीं। सामान्य पकाना।',
     },
     meal: {
       foodIds: ['toor_dal', 'roti_wheat'],
@@ -81,10 +81,10 @@ export const BEFORE_AFTER_PRESETS: [MealPreset, MealPreset] = [
   },
   {
     id: 'after',
-    title: { en: 'After: Smart pairing', hi: 'बाद में: समझदार जोड़' },
+    title: { en: 'Sprouted Dal + Roti + Nimbu', hi: 'अंकुरित दाल + रोटी + नींबू' },
     summary: {
-      en: 'Chai skipped, dal soaked, lemon and amla added.',
-      hi: 'चाय छोड़ी, दाल भिगोई, नींबू और आंवला जोड़ा।',
+      en: 'Chai skipped. Dal soaked. Lemon and amla added.',
+      hi: 'चाय छोड़ी। दाल भिगोई। नींबू और आंवला जोड़ा।',
     },
     meal: {
       foodIds: ['toor_dal', 'roti_wheat', 'lemon', 'amla'],
