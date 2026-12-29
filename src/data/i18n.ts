@@ -347,7 +347,9 @@ export const en = {
     'Directional estimates for educational meal planning only. Not a diagnosis or a substitute for prescribed IFA tablets. Keep following your doctor\'s advice.',
   exportSourceLine:
     'Evidence: PIB NFHS-5 (2022), PIB (2025), FAO SOFI 2025, NIH StatPearls, PMC9219084, Open Food Facts.',
-  exportThanks: 'Made with BioThali. Dont just count iron. Unlock it.',
+  exportThanks: "Made with BioThali. Don't just count iron. Unlock it.",
+  exportEmptyPlate: 'Nothing added yet',
+  exportProfile: 'Planning profile',
 
   // Evidence drawer
   evidenceTitle: 'Evidence and method',
@@ -726,6 +728,8 @@ export const hi: Record<TranslationKey, string> = {
   exportSourceLine:
     'साक्ष्य: PIB NFHS-5 (2022), PIB (2025), FAO SOFI 2025, NIH StatPearls, PMC9219084, Open Food Facts.',
   exportThanks: 'BioThali से बनाया गया। सिर्फ आयरन मत गिनो, उसे शरीर तक पहुँचाओ।',
+  exportEmptyPlate: 'अभी कुछ नहीं जोड़ा',
+  exportProfile: 'योजना प्रोफ़ाइल',
 
   // Evidence drawer
   evidenceTitle: 'साक्ष्य और तरीका',

@@ -1,0 +1,108 @@
+import { getFood } from '../data/foods';
+import { formatInr, formatMg, formatPct, t } from '../data/i18n';
+import type { DailyPlan, Language, MealAnalysis, MealInput, MealSlot } from '../types/nutrition';
+import { getMealItems, resolvePrice } from './bioavailability';
+
+const SLOT_KEYS: Record<MealSlot, 'timingBreakfast' | 'timingLunch' | 'timingDinner'> = {
+  breakfast: 'timingBreakfast',
+  lunch: 'timingLunch',
+  dinner: 'timingDinner',
+};
+
+function inr(value: number): string {
+  return `₹${formatInr(value)}`;
+}
+
+/**
+ * Plain-text meal summary for WhatsApp and SMS.
+ * Uses simple hyphens and line breaks only: no Markdown syntax that breaks in chat.
+ */
+export function formatMealShareText(lang: Language, input: MealInput, analysis: MealAnalysis): string {
+  const items = getMealItems(input);
+  const lines: string[] = [];
+
+  lines.push(t(lang, 'exportMealTitle'));
+  lines.push('');
+
+  lines.push(`${t(lang, 'exportOnPlate')}:`);
+  const plateItems = items.filter((item) => item.category !== 'beverage');
+  if (plateItems.length === 0) {
+    lines.push(`- ${t(lang, 'exportEmptyPlate')}`);
+  } else {
+    for (const item of plateItems) {
+      lines.push(
+        `- ${item.name[lang]} (${item.servingLabel[lang]}): ${formatMg(item.ironMg)} mg iron, ${inr(resolvePrice(item, input.priceOverrides))}`,
+      );
+    }
+  }
+  lines.push('');
+
+  const drink = input.beverage === 'none' ? t(lang, 'bevNone') : getFood(input.beverage)?.name[lang] ?? input.beverage;
+  lines.push(`${t(lang, 'exportDrink')}: ${drink}`);
+  lines.push(`${t(lang, 'exportPrep')}: ${t(lang, input.prepMethod === 'soaked_sprouted' ? 'prepSoaked' : 'prepRegular')}`);
+  lines.push('');
+
+  lines.push(
+    `${t(lang, 'exportEstAbsorbed')}: ${formatMg(analysis.estAbsorbedMidMg)} mg (${t(lang, 'exportRange')}: ${formatMg(analysis.estAbsorbedMinMg)} to ${formatMg(analysis.estAbsorbedMaxMg)} mg)`,
+  );
+  lines.push(`${t(lang, 'exportRawIron')}: ${formatMg(analysis.totalRawIronMg)} mg`);
+  lines.push(`${t(lang, 'exportEffective')}: ${formatPct(analysis.effectivePctMid)}`);
+  lines.push(`${t(lang, 'exportCost')}: ${inr(analysis.totalCostInr)}`);
+  lines.push(
+    `${t(lang, 'exportPerHalf')}: ${
+      analysis.costPerHalfMgAbsorbedInr === null ? t(lang, 'resultNa') : inr(analysis.costPerHalfMgAbsorbedInr)
+    }`,
+  );
+
+  if (analysis.cheapestUpgrade) {
+    lines.push('');
+    lines.push(`${t(lang, 'exportNextMove')}: ${analysis.cheapestUpgrade.message[lang]}`);
+  }
+
+  lines.push('');
+  lines.push(t(lang, 'exportDisclaimer'));
+  lines.push(t(lang, 'exportSourceLine'));
+  lines.push(t(lang, 'exportThanks'));
+  return lines.join('\n');
+}
+
+/**
+ * Plain-text daily plan summary for WhatsApp and SMS.
+ * Prices use the plan's resolved costs, including any local price edits.
+ */
+export function formatPlanShareText(lang: Language, plan: DailyPlan, profileLabel?: string): string {
+  const lines: string[] = [];
+
+  lines.push(t(lang, 'exportPlanTitle'));
+  lines.push('');
+
+  if (profileLabel) lines.push(`${t(lang, 'exportProfile')}: ${profileLabel}`);
+  lines.push(`${t(lang, 'exportBudget')}: ${inr(plan.budgetInr)}`);
+  const status = plan.withinBudget
+    ? t(lang, 'exportPlanStatusWithin')
+    : t(lang, 'exportPlanStatusOver', { gap: formatInr(Math.max(0, plan.totalCostInr - plan.budgetInr)) });
+  lines.push(`${t(lang, 'exportPlanCost')}: ${inr(plan.totalCostInr)} (${status})`);
+  lines.push(`${t(lang, 'exportPlanAbsorbed')}: ${formatMg(plan.totalEstAbsorbedMidMg)} mg`);
+  lines.push(`${t(lang, 'exportPlanRaw')}: ${formatMg(plan.totalRawIronMg)} mg`);
+  lines.push(`${t(lang, 'exportPlanProtein')}: ${plan.totalProteinG.toFixed(1)} g`);
+  lines.push('');
+
+  for (const meal of plan.meals) {
+    lines.push(`${t(lang, SLOT_KEYS[meal.slot])}: ${meal.title[lang]}`);
+    for (const foodId of meal.foodIds) {
+      const food = getFood(foodId);
+      if (!food) continue;
+      lines.push(`- ${food.name[lang]} (${food.servingLabel[lang]}): ${formatMg(food.ironMg)} mg iron`);
+    }
+    const prepNote = meal.prepMethod === 'soaked_sprouted' ? ` | ${t(lang, 'budgetPrepBadge')}` : '';
+    lines.push(
+      `${t(lang, 'budgetMealAbsorbed')}: ${formatMg(meal.analysis.estAbsorbedMidMg)} mg | ${t(lang, 'budgetMealCost')}: ${inr(meal.analysis.totalCostInr)}${prepNote}`,
+    );
+    lines.push('');
+  }
+
+  lines.push(t(lang, 'exportDisclaimer'));
+  lines.push(t(lang, 'exportSourceLine'));
+  lines.push(t(lang, 'exportThanks'));
+  return lines.join('\n');
+}
