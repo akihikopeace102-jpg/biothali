@@ -1,6 +1,6 @@
 # BioThali Red-Team Audit
 
-After the six milestone commits, the build was attacked by six adversarial critics as required by the project brief. Every finding below was logged in the format `[Persona] | [Severity] | [File/Line or Flow] | [Issue] | [Fix Applied]`. All BLOCKER and HIGH findings were fixed before the final gate run. Fixes were committed in one follow-up commit on `main`, then the live site was redeployed from that commit.
+After the six milestone commits, the build was attacked by six adversarial critics as required by the project brief. Every finding below was logged in the format `[Persona] | [Severity] | [File/Line or Flow] | [Issue] | [Fix Applied]`. All BLOCKER and HIGH findings were fixed before the final gate run. Fixes were committed in one follow-up commit on `main` (`76538d1`, "fix: resolve red-team audit findings"), then the live site was redeployed from that commit.
 
 Line numbers refer to the pre-fix code where a line is quoted; symbols and flows are given so each finding stays findable after the fix.
 
@@ -80,11 +80,11 @@ Rule-compliance checks, no defect found: six milestone commits plus one audit-fi
 
 | Finding | Severity | Fix commit | Files touched |
 | --- | --- | --- | --- |
-| Zero-iron plates listed blockers and boosters | HIGH | `fix: resolve red-team audit findings` (see `git log -1`) | `src/lib/bioavailability.ts`, `src/lib/bioavailability.test.ts`, `docs/architecture.md` |
-| Price input silently truncated at five digits | HIGH | same fix commit | `src/lib/priceInput.ts`, `src/lib/priceInput.test.ts`, `src/components/MealLab.tsx` |
-| Demo script clicked the wrong control at 1:30 to 1:40 | HIGH | same fix commit | `docs/demo_video_script.md` |
-| Hindi Snack Check samples and units were English | HIGH | same fix commit | `src/types/nutrition.ts`, `src/data/fallbackSnacks.ts`, `src/components/SnackChecker.tsx`, `src/App.test.ts` |
-| Repository not pushed and live site stale | HIGH | same fix commit, then push and Vercel production deploy | Publish flow; `.github/workflows/deploy-pages.yml` |
+| Zero-iron plates listed blockers and boosters | HIGH | `76538d1` | `src/lib/bioavailability.ts`, `src/lib/bioavailability.test.ts`, `docs/architecture.md` |
+| Price input silently truncated at five digits | HIGH | `76538d1` | `src/lib/priceInput.ts`, `src/lib/priceInput.test.ts`, `src/components/MealLab.tsx` |
+| Demo script clicked the wrong control at 1:30 to 1:40 | HIGH | `76538d1` | `docs/demo_video_script.md` |
+| Hindi Snack Check samples and units were English | HIGH | `76538d1` | `src/types/nutrition.ts`, `src/data/fallbackSnacks.ts`, `src/components/SnackChecker.tsx`, `src/App.test.ts` |
+| Repository not pushed and live site stale | HIGH | `76538d1`, then push and Vercel production deploy | Publish flow; `.github/workflows/deploy-pages.yml` |
 
 ### Post-fix gates
 
