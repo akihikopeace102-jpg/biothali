@@ -19,3 +19,4 @@ npm-debug.log*
 # Environment files (BioThali needs no keys or secrets)
 .env
 .env.*
+.vercel
