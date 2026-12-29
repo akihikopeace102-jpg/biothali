@@ -64,7 +64,7 @@ export const en = {
   heroSavings: 'Saves ₹{amount} vs Before',
   heroExtraCost: 'Costs ₹{amount} more than Before',
   heroSameCost: 'Same cost as Before',
-  heroTimesMore: '{times}x more estimated absorbed iron',
+  heroTimesMore: '{times}x the estimated absorbed iron',
   heroLoadAria: 'Load the {name} plate into the Meal Lab',
   perPlate: 'per plate',
 
@@ -443,7 +443,7 @@ export const hi: Record<TranslationKey, string> = {
   heroSavings: 'पहले से ₹{amount} की बचत',
   heroExtraCost: 'पहले से ₹{amount} ज़्यादा ख़र्च',
   heroSameCost: 'पहले जितना ही ख़र्च',
-  heroTimesMore: '{times} गुना ज़्यादा अनुमानित अवशोषित आयरन',
+  heroTimesMore: '{times} गुना अनुमानित अवशोषित आयरन',
   heroLoadAria: '{name} थाली मील लैब में खोलें',
   perPlate: 'प्रति थाली',
 
