@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* BioThali design tokens: warm, calm, editorial public health. */
+:root {
+  --bg-canvas: #faf8f4;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f2ede4;
+  --text-primary: #1f2937;
+  --text-secondary: #4b5563;
+  --accent-green: #1b4d3e;
+  --accent-green-dark: #153d31;
+  --accent-green-soft: #e6f2ee;
+  --accent-amber: #b45309;
+  --accent-amber-soft: #fef3c7;
+  --accent-alert: #b91c1c;
+  --accent-alert-soft: #fee2e2;
+  --border: #e5dfd5;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans',
+      'Noto Sans Devanagari', sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: Fraunces, 'Iowan Old Style', Georgia, 'Times New Roman', 'Noto Serif Devanagari', serif;
+    letter-spacing: -0.01em;
+  }
+
+  /* Visible keyboard focus everywhere. */
+  :where(a, button, input, select, textarea, summary, [role='tab'], [tabindex]):focus-visible {
+    outline: 2px solid var(--accent-green);
+    outline-offset: 2px;
+  }
+
+  input[type='range'] {
+    accent-color: var(--accent-green);
+  }
+
+  ::selection {
+    background: var(--accent-green-soft);
+    color: var(--text-primary);
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-hairline bg-surface shadow-soft;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-leaf px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-leaf-dark disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-hairline bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-subtle disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:bg-subtle;
+  }
+
+  .chip-active {
+    @apply border-leaf bg-leaf text-white hover:bg-leaf-dark;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-turmeric;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-sm font-semibold text-ink;
+  }
+
+  .link {
+    @apply font-medium text-leaf underline decoration-hairline underline-offset-2 hover:decoration-leaf;
+  }
+}
+
+/* Utility for strings that should never trigger horizontal scrolling. */
+.break-anywhere {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Print-only summary block: hidden on screen, clean black-on-white on paper. */
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-only * {
+    color: #000000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .print-only a {
+    text-decoration: underline;
+  }
+
+  .print-source-url {
+    word-break: break-all;
+  }
+
+  .print-break-avoid {
+    break-inside: avoid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
