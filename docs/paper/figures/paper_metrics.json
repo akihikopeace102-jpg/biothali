@@ -1,0 +1,3835 @@
+{
+  "note": "Generated from BioThali deterministic educational model; not clinical measurements.",
+  "engine": {
+    "foods": [
+      {
+        "id": "roti_wheat",
+        "name": "Whole Wheat Roti (2 medium)",
+        "serving": "2 medium rotis",
+        "category": "grain",
+        "dietTags": [
+          "vegetarian",
+          "eggetarian",
+          "mixed"
+        ],
+        "ironMg": 2.2,
+        "ironType": "non_heme",
+        "vitaminCMg": 0,
+        "proteinG": 5.2,
+        "phytateLevel": "high",
+        "calciumMg": 20,
+        "defaultPriceInr": 6,
+        "canSproutOrSoak": false
+      },
+      {
+        "id": "rice_white",
+        "name": "Steamed White Rice (1 katori)",
+        "serving": "1 katori (about 150 g cooked)",
+        "category": "grain",
+        "dietTags": [
+          "vegetarian",
+          "eggetarian",
+          "mixed"
+        ],
+        "ironMg": 0.4,
+        "ironType": "non_heme",
+        "vitaminCMg": 0,
+        "proteinG": 2.7,
+        "phytateLevel": "low",
+        "calciumMg": 10,
+        "defaultPriceInr": 5,
+        "canSproutOrSoak": false
+      },
+      {
+        "id": "poha",
+        "name": "Flattened Rice / Poha (1 bowl)",
+        "serving": "1 bowl (about 150 g cooked)",
+        "category": "grain",
+        "dietTags": [
+          "vegetarian",
+          "eggetarian",
+          "mixed"
+        ],
+        "ironMg": 2.4,
+        "ironType": "non_heme",
+        "vitaminCMg": 0,
+        "proteinG": 3,
+        "phytateLevel": "moderate",
+        "calciumMg": 15,
+        "defaultPriceInr": 10,
+        "canSproutOrSoak": false
+      },
+      {
+        "id": "ragi_roti",
+        "name": "Ragi (Finger Millet) Roti (2)",
+        "serving": "2 medium rotis",
+        "category": "grain",
+        "dietTags": [
+          "vegetarian",
+          "eggetarian",
+          "mixed"
+        ],
+        "ironMg": 2.8,
+        "ironType": "non_heme",
+        "vitaminCMg": 0,
+        "proteinG": 5,
+        "phytateLevel": "high",
+        "calciumMg": 180,
+        "defaultPriceInr": 10,
+        "canSproutOrSoak": true
+      },
+      {
+        "id": "bajra_roti",
+        "name": "Bajra (Pearl Millet) Roti (2)",
+        "serving": "2 medium rotis",
+        "category": "grain",
+        "dietTags": [
+          "vegetarian",
+          "eggetarian",
+          "mixed"
+        ],
+        "ironMg": 3.5,
+        "ironType": "non_heme",
+        "vitaminCMg": 0,
+        "proteinG": 6.5,
+        "phytateLevel": "high",
+        "calciumMg": 25,
+        "defaultPriceInr": 10,
+        "canSproutOrSoak": true
+      },
+      {
+        "id": "toor_dal",
+        "name": "Toor/Arhar Dal (1 katori cooked)",
+        "serving": "1 katori cooked",
+        "category": "legume",
+        "dietTags": [
+          "vegetarian",
+          "eggetarian",
+          "mixed"
+        ],
+        "ironMg": 1.8,
+        "ironType": "non_heme",
+        "vitaminCMg": 1,
+        "proteinG": 6.5,
+        "phytateLevel": "high",
+        "calciumMg": 30,
+        "defaultPriceInr": 12,
+        "canSproutOrSoak": true
+      },
+      {
+        "id": "moong_dal",
+        "name": "Moong Dal (1 katori cooked)",
+        "serving": "1 katori cooked",
+        "category": "legume",
+        "dietTags": [
+          "vegetarian",
+          "eggetarian",
+          "mixed"
+        ],
+        "ironMg": 2.2,
+        "ironType": "non_heme",
+        "vitaminCMg": 2,
+        "proteinG": 7.5,
+        "phytateLevel": "moderate",
+        "calciumMg": 28,
+        "defaultPriceInr": 12,
+        "canSproutOrSoak": true
+      },
+      {
+        "id": "chana_kala",
+        "name": "Kala Chana / Black Chickpeas (1 katori)",
+        "serving": "1 katori cooked",
+        "category": "legume",
+        "dietTags": [
+          "vegetarian",
+          "eggetarian",
+          "mixed"
+        ],
+        "ironMg": 3.4,
+        "ironType": "non_heme",
+        "vitaminCMg": 2,
+        "proteinG": 8.5,
+        "phytateLevel": "high",
+        "calciumMg": 45,
+        "defaultPriceInr": 12,
+        "canSproutOrSoak": true
+      },
+      {
+        "id": "rajma",
+        "name": "Rajma / Kidney Beans (1 katori)",
+        "serving": "1 katori cooked",
+        "category": "legume",
+        "dietTags": [
+          "vegetarian",
+          "eggetarian",
+          "mixed"
+        ],
+        "ironMg": 2.6,
+        "ironType": "non_heme",
+        "vitaminCMg": 1,
+        "proteinG": 7.8,
+        "phytateLevel": "high",
+        "calciumMg": 40,
+        "defaultPriceInr": 15,
+        "canSproutOrSoak": true
+      },
+      {
+        "id": "soy_chunks",
+        "name": "Soy Chunks / Soya Wadi (40 g dry eq.)",
+        "serving": "40 g dry (about 1 katori cooked)",
+        "category": "legume",
+        "dietTags": [
+          "vegetarian",
+          "eggetarian",
+          "mixed"
+        ],
+        "ironMg": 3.6,
+        "ironType": "non_heme",
+        "vitaminCMg": 0,
+        "proteinG": 20,
+        "phytateLevel": "high",
+        "calciumMg": 120,
+        "defaultPriceInr": 12,
+        "canSproutOrSoak": true
+      },
+      {
+        "id": "palak",
+        "name": "Spinach / Palak (1 katori cooked)",
+        "serving": "1 katori cooked",
+        "category": "green",
+        "dietTags": [
+          "vegetarian",
+          "eggetarian",
+          "mixed"
+        ],
+        "ironMg": 2.7,
+        "ironType": "non_heme",
+        "vitaminCMg": 10,
+        "proteinG": 2.8,
+        "phytateLevel": "moderate",
+        "calciumMg": 90,
+        "defaultPriceInr": 12,
+        "canSproutOrSoak": false
+      },
+      {
+        "id": "methi",
+        "name": "Fenugreek Leaves / Methi (1 katori)",
+        "serving": "1 katori cooked",
+        "category": "green",
+        "dietTags": [
+          "vegetarian",
+          "eggetarian",
+          "mixed"
+        ],
+        "ironMg": 2.2,
+        "ironType": "non_heme",
+        "vitaminCMg": 12,
+        "proteinG": 3,
+        "phytateLevel": "low",
+        "calciumMg": 100,
+        "defaultPriceInr": 10,
+        "canSproutOrSoak": false
+      },
+      {
+        "id": "lemon",
+        "name": "Fresh Lemon Squeeze (1/2 lemon)",
+        "serving": "Half a lemon",
+        "category": "enhancer",
+        "dietTags": [
+          "vegetarian",
+          "eggetarian",
+          "mixed"
+        ],
+        "ironMg": 0.1,
+        "ironType": "none",
+        "vitaminCMg": 16,
+        "proteinG": 0.1,
+        "phytateLevel": "none",
+        "calciumMg": 6,
+        "defaultPriceInr": 2,
+        "canSproutOrSoak": false
+      },
+      {
+        "id": "amla",
+        "name": "Amla / Indian Gooseberry (1 medium)",
+        "serving": "1 medium amla",
+        "category": "enhancer",
+        "dietTags": [
+          "vegetarian",
+          "eggetarian",
+          "mixed"
+        ],
+        "ironMg": 0.4,
+        "ironType": "none",
+        "vitaminCMg": 90,
+        "proteinG": 0.3,
+        "phytateLevel": "none",
+        "calciumMg": 12,
+        "defaultPriceInr": 4,
+        "canSproutOrSoak": false
+      },
+      {
+        "id": "guava",
+        "name": "Guava / Amrood (1 medium)",
+        "serving": "1 medium guava",
+        "category": "enhancer",
+        "dietTags": [
+          "vegetarian",
+          "eggetarian",
+          "mixed"
+        ],
+        "ironMg": 0.3,
+        "ironType": "none",
+        "vitaminCMg": 120,
+        "proteinG": 1.5,
+        "phytateLevel": "none",
+        "calciumMg": 18,
+        "defaultPriceInr": 10,
+        "canSproutOrSoak": false
+      },
+      {
+        "id": "tomato_salad",
+        "name": "Tomato + Raw Onion Salad (1 small bowl)",
+        "serving": "1 small bowl (about 100 g)",
+        "category": "enhancer",
+        "dietTags": [
+          "vegetarian",
+          "eggetarian",
+          "mixed"
+        ],
+        "ironMg": 0.3,
+        "ironType": "none",
+        "vitaminCMg": 22,
+        "proteinG": 0.9,
+        "phytateLevel": "none",
+        "calciumMg": 12,
+        "defaultPriceInr": 6,
+        "canSproutOrSoak": false
+      },
+      {
+        "id": "egg_boiled",
+        "name": "Boiled Eggs (2)",
+        "serving": "2 medium eggs",
+        "category": "animal",
+        "dietTags": [
+          "eggetarian",
+          "mixed"
+        ],
+        "ironMg": 1.8,
+        "ironType": "non_heme",
+        "vitaminCMg": 0,
+        "proteinG": 12.6,
+        "phytateLevel": "none",
+        "calciumMg": 50,
+        "defaultPriceInr": 14,
+        "canSproutOrSoak": false
+      },
+      {
+        "id": "chicken_curry",
+        "name": "Homestyle Chicken (80 g cooked)",
+        "serving": "80 g cooked pieces",
+        "category": "animal",
+        "dietTags": [
+          "mixed"
+        ],
+        "ironMg": 1.3,
+        "ironType": "mixed_heme",
+        "vitaminCMg": 0,
+        "proteinG": 22,
+        "phytateLevel": "none",
+        "calciumMg": 15,
+        "defaultPriceInr": 45,
+        "canSproutOrSoak": false
+      },
+      {
+        "id": "jaggery_til",
+        "name": "Roasted Peanut + Jaggery Chikki (25 g)",
+        "serving": "25 g piece",
+        "category": "fortified_or_misc",
+        "dietTags": [
+          "vegetarian",
+          "eggetarian",
+          "mixed"
+        ],
+        "ironMg": 1.2,
+        "ironType": "non_heme",
+        "vitaminCMg": 0,
+        "proteinG": 4,
+        "phytateLevel": "low",
+        "calciumMg": 20,
+        "defaultPriceInr": 5,
+        "canSproutOrSoak": false
+      },
+      {
+        "id": "chai",
+        "name": "Masala Chai / Milk Tea (1 cup)",
+        "serving": "1 cup (about 150 ml)",
+        "category": "beverage",
+        "dietTags": [
+          "vegetarian",
+          "eggetarian",
+          "mixed"
+        ],
+        "ironMg": 0,
+        "ironType": "none",
+        "vitaminCMg": 0,
+        "proteinG": 1.5,
+        "phytateLevel": "none",
+        "calciumMg": 60,
+        "defaultPriceInr": 8,
+        "canSproutOrSoak": false
+      },
+      {
+        "id": "coffee",
+        "name": "Filter/Instant Coffee (1 cup)",
+        "serving": "1 cup (about 150 ml)",
+        "category": "beverage",
+        "dietTags": [
+          "vegetarian",
+          "eggetarian",
+          "mixed"
+        ],
+        "ironMg": 0,
+        "ironType": "none",
+        "vitaminCMg": 0,
+        "proteinG": 0.5,
+        "phytateLevel": "none",
+        "calciumMg": 40,
+        "defaultPriceInr": 10,
+        "canSproutOrSoak": false
+      },
+      {
+        "id": "milk",
+        "name": "Warm Milk / Curd (1 glass/katori)",
+        "serving": "1 glass (about 200 ml)",
+        "category": "beverage",
+        "dietTags": [
+          "vegetarian",
+          "eggetarian",
+          "mixed"
+        ],
+        "ironMg": 0,
+        "ironType": "none",
+        "vitaminCMg": 0,
+        "proteinG": 6,
+        "phytateLevel": "none",
+        "calciumMg": 220,
+        "defaultPriceInr": 15,
+        "canSproutOrSoak": false
+      }
+    ],
+    "profiles": [
+      {
+        "id": "adolescent_girl",
+        "label": "Adolescent girl (13 to 19)",
+        "dailyAbsorbedBenchmarkMg": 1.8
+      },
+      {
+        "id": "adolescent_boy",
+        "label": "Adolescent boy (13 to 19)",
+        "dailyAbsorbedBenchmarkMg": 2
+      },
+      {
+        "id": "child",
+        "label": "Child (6 to 12)",
+        "dailyAbsorbedBenchmarkMg": 1.2
+      },
+      {
+        "id": "adult_woman",
+        "label": "Adult woman (20 to 49)",
+        "dailyAbsorbedBenchmarkMg": 1.8
+      }
+    ],
+    "sources": [
+      {
+        "number": 1,
+        "title": "NFHS-5 Anemia Prevalence",
+        "shortLabel": "PIB, Feb 2022",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1795421"
+      },
+      {
+        "number": 2,
+        "title": "India's Fight Against Anemia",
+        "shortLabel": "PIB, Apr 2025",
+        "url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2122623"
+      },
+      {
+        "number": 3,
+        "title": "FAO SOFI 2025 (UN Global Food Security Report)",
+        "shortLabel": "FAO SOFI 2025",
+        "url": "https://digital-media.fao.org/archive/GLOBAL-FOOD-SECURITY-REPORT-2025-2A6XC52FBNPL.html"
+      },
+      {
+        "number": 4,
+        "title": "NIH StatPearls: Biochemistry, Iron Absorption",
+        "shortLabel": "NIH StatPearls",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK448204/"
+      },
+      {
+        "number": 5,
+        "title": "Iron Absorption: Factors, Limitations, and Improvement Methods (PMC9219084)",
+        "shortLabel": "PMC9219084",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9219084/"
+      },
+      {
+        "number": 6,
+        "title": "Hurrell & Egli (2010) / NIH ODS Review Summary",
+        "shortLabel": "Hurrell & Egli summary",
+        "url": "https://gooddayvitamin.com/en/blog-detail/demir-hangi-besinlerde-bulunur-emilimini-neler-etkiler"
+      },
+      {
+        "number": 7,
+        "title": "Open Food Facts Open Database & API",
+        "shortLabel": "Open Food Facts",
+        "url": "https://world.openfoodfacts.org/data"
+      }
+    ]
+  },
+  "caseStudies": [
+    {
+      "id": "before",
+      "label": "Before: Dal + Roti + Chai",
+      "input": {
+        "foodIds": [
+          "toor_dal",
+          "roti_wheat"
+        ],
+        "beverage": "chai",
+        "prepMethod": "regular"
+      },
+      "result": {
+        "totalRawIronMg": 4,
+        "hemeIronMg": 0,
+        "nonHemeIronMg": 4,
+        "totalVitaminCMg": 1,
+        "totalProteinG": 13.2,
+        "totalCalciumMg": 110,
+        "totalCostInr": 26,
+        "estAbsorbedMinMg": 0.0374,
+        "estAbsorbedMidMg": 0.052,
+        "estAbsorbedMaxMg": 0.0666,
+        "effectivePctMid": 1.3,
+        "efficiencyTier": "low",
+        "costPerHalfMgAbsorbedInr": 250,
+        "activeBlockers": [
+          "tea",
+          "phytate"
+        ],
+        "activeBoosters": [],
+        "cheapestUpgrade": {
+          "foodId": "chai",
+          "costAddedInr": -8,
+          "projectedGainMg": 0.16,
+          "messageEn": "Skip chai with this meal: it frees up about +0.16 mg of absorbed iron and saves ₹8."
+        }
+      }
+    },
+    {
+      "id": "after",
+      "label": "After: Sprouted Dal + Roti + Nimbu",
+      "input": {
+        "foodIds": [
+          "toor_dal",
+          "roti_wheat",
+          "lemon",
+          "amla"
+        ],
+        "beverage": "none",
+        "prepMethod": "soaked_sprouted"
+      },
+      "result": {
+        "totalRawIronMg": 4.5,
+        "hemeIronMg": 0,
+        "nonHemeIronMg": 4.5,
+        "totalVitaminCMg": 107,
+        "totalProteinG": 12.1,
+        "totalCalciumMg": 68,
+        "totalCostInr": 24,
+        "estAbsorbedMinMg": 0.4529,
+        "estAbsorbedMidMg": 0.629,
+        "estAbsorbedMaxMg": 0.8051,
+        "effectivePctMid": 13.9776,
+        "efficiencyTier": "high",
+        "costPerHalfMgAbsorbedInr": 19.0781,
+        "activeBlockers": [
+          "phytate"
+        ],
+        "activeBoosters": [
+          "vit_c",
+          "sprouted"
+        ],
+        "cheapestUpgrade": {
+          "foodId": "tomato_salad",
+          "costAddedInr": 6,
+          "projectedGainMg": 0.04,
+          "messageEn": "Add Tomato + Raw Onion Salad (1 small bowl) to this meal: about +0.04 mg more absorbed iron for ₹6 extra."
+        }
+      }
+    },
+    {
+      "id": "chana_chai",
+      "label": "Kala Chana + Roti + Chai",
+      "input": {
+        "foodIds": [
+          "chana_kala",
+          "roti_wheat"
+        ],
+        "beverage": "chai",
+        "prepMethod": "regular"
+      },
+      "result": {
+        "totalRawIronMg": 5.6,
+        "hemeIronMg": 0,
+        "nonHemeIronMg": 5.6,
+        "totalVitaminCMg": 2,
+        "totalProteinG": 15.2,
+        "totalCalciumMg": 125,
+        "totalCostInr": 26,
+        "estAbsorbedMinMg": 0.0524,
+        "estAbsorbedMidMg": 0.0728,
+        "estAbsorbedMaxMg": 0.0932,
+        "effectivePctMid": 1.3,
+        "efficiencyTier": "low",
+        "costPerHalfMgAbsorbedInr": 178.5714,
+        "activeBlockers": [
+          "tea",
+          "phytate"
+        ],
+        "activeBoosters": [],
+        "cheapestUpgrade": {
+          "foodId": "chai",
+          "costAddedInr": -8,
+          "projectedGainMg": 0.22,
+          "messageEn": "Skip chai with this meal: it frees up about +0.22 mg of absorbed iron and saves ₹8."
+        }
+      }
+    },
+    {
+      "id": "rajma_rice_lemon",
+      "label": "Rajma + Rice + Lemon",
+      "input": {
+        "foodIds": [
+          "rajma",
+          "rice_white",
+          "lemon"
+        ],
+        "beverage": "none",
+        "prepMethod": "regular"
+      },
+      "result": {
+        "totalRawIronMg": 3.1,
+        "hemeIronMg": 0,
+        "nonHemeIronMg": 3.1,
+        "totalVitaminCMg": 17,
+        "totalProteinG": 10.6,
+        "totalCalciumMg": 56,
+        "totalCostInr": 22,
+        "estAbsorbedMinMg": 0.1683,
+        "estAbsorbedMidMg": 0.2337,
+        "estAbsorbedMaxMg": 0.2992,
+        "effectivePctMid": 7.54,
+        "efficiencyTier": "moderate",
+        "costPerHalfMgAbsorbedInr": 47.0608,
+        "activeBlockers": [
+          "phytate"
+        ],
+        "activeBoosters": [
+          "vit_c"
+        ],
+        "cheapestUpgrade": {
+          "foodId": "amla",
+          "costAddedInr": 4,
+          "projectedGainMg": 0.15,
+          "messageEn": "Add Amla / Indian Gooseberry (1 medium) to this meal: about +0.15 mg more absorbed iron for ₹4 extra."
+        }
+      }
+    },
+    {
+      "id": "chicken_salad_milk",
+      "label": "Chicken + Roti + Salad + Milk",
+      "input": {
+        "foodIds": [
+          "chicken_curry",
+          "roti_wheat",
+          "tomato_salad"
+        ],
+        "beverage": "milk",
+        "prepMethod": "regular"
+      },
+      "result": {
+        "totalRawIronMg": 3.8,
+        "hemeIronMg": 0.52,
+        "nonHemeIronMg": 3.28,
+        "totalVitaminCMg": 22,
+        "totalProteinG": 34.1,
+        "totalCalciumMg": 267,
+        "totalCostInr": 72,
+        "estAbsorbedMinMg": 0.2488,
+        "estAbsorbedMidMg": 0.3552,
+        "estAbsorbedMaxMg": 0.4571,
+        "effectivePctMid": 9.3462,
+        "efficiencyTier": "moderate",
+        "costPerHalfMgAbsorbedInr": 101.3643,
+        "activeBlockers": [
+          "calcium",
+          "phytate"
+        ],
+        "activeBoosters": [
+          "vit_c",
+          "heme"
+        ],
+        "cheapestUpgrade": {
+          "foodId": "amla",
+          "costAddedInr": 4,
+          "projectedGainMg": 0.16,
+          "messageEn": "Add Amla / Indian Gooseberry (1 medium) to this meal: about +0.16 mg more absorbed iron for ₹4 extra."
+        }
+      }
+    },
+    {
+      "id": "soy_palak_guava_coffee",
+      "label": "Soy + Palak + Guava + Coffee",
+      "input": {
+        "foodIds": [
+          "soy_chunks",
+          "palak",
+          "guava"
+        ],
+        "beverage": "coffee",
+        "prepMethod": "soaked_sprouted"
+      },
+      "result": {
+        "totalRawIronMg": 6.6,
+        "hemeIronMg": 0,
+        "nonHemeIronMg": 6.6,
+        "totalVitaminCMg": 130,
+        "totalProteinG": 24.8,
+        "totalCalciumMg": 268,
+        "totalCostInr": 44,
+        "estAbsorbedMinMg": 0.2451,
+        "estAbsorbedMidMg": 0.3404,
+        "estAbsorbedMaxMg": 0.4357,
+        "effectivePctMid": 5.1577,
+        "efficiencyTier": "moderate",
+        "costPerHalfMgAbsorbedInr": 64.6279,
+        "activeBlockers": [
+          "coffee",
+          "calcium",
+          "phytate"
+        ],
+        "activeBoosters": [
+          "vit_c",
+          "sprouted"
+        ],
+        "cheapestUpgrade": {
+          "foodId": "coffee",
+          "costAddedInr": -10,
+          "projectedGainMg": 0.42,
+          "messageEn": "Skip coffee with this meal: it frees up about +0.42 mg of absorbed iron and saves ₹10."
+        }
+      }
+    }
+  ],
+  "fig1": [
+    {
+      "id": "before",
+      "label": "Before: Dal + Roti + Chai",
+      "input": {
+        "foodIds": [
+          "toor_dal",
+          "roti_wheat"
+        ],
+        "beverage": "chai",
+        "prepMethod": "regular"
+      },
+      "result": {
+        "totalRawIronMg": 4,
+        "hemeIronMg": 0,
+        "nonHemeIronMg": 4,
+        "totalVitaminCMg": 1,
+        "totalProteinG": 13.2,
+        "totalCalciumMg": 110,
+        "totalCostInr": 26,
+        "estAbsorbedMinMg": 0.0374,
+        "estAbsorbedMidMg": 0.052,
+        "estAbsorbedMaxMg": 0.0666,
+        "effectivePctMid": 1.3,
+        "efficiencyTier": "low",
+        "costPerHalfMgAbsorbedInr": 250,
+        "activeBlockers": [
+          "tea",
+          "phytate"
+        ],
+        "activeBoosters": [],
+        "cheapestUpgrade": {
+          "foodId": "chai",
+          "costAddedInr": -8,
+          "projectedGainMg": 0.16,
+          "messageEn": "Skip chai with this meal: it frees up about +0.16 mg of absorbed iron and saves ₹8."
+        }
+      }
+    },
+    {
+      "id": "after",
+      "label": "After: Sprouted Dal + Roti + Nimbu",
+      "input": {
+        "foodIds": [
+          "toor_dal",
+          "roti_wheat",
+          "lemon",
+          "amla"
+        ],
+        "beverage": "none",
+        "prepMethod": "soaked_sprouted"
+      },
+      "result": {
+        "totalRawIronMg": 4.5,
+        "hemeIronMg": 0,
+        "nonHemeIronMg": 4.5,
+        "totalVitaminCMg": 107,
+        "totalProteinG": 12.1,
+        "totalCalciumMg": 68,
+        "totalCostInr": 24,
+        "estAbsorbedMinMg": 0.4529,
+        "estAbsorbedMidMg": 0.629,
+        "estAbsorbedMaxMg": 0.8051,
+        "effectivePctMid": 13.9776,
+        "efficiencyTier": "high",
+        "costPerHalfMgAbsorbedInr": 19.0781,
+        "activeBlockers": [
+          "phytate"
+        ],
+        "activeBoosters": [
+          "vit_c",
+          "sprouted"
+        ],
+        "cheapestUpgrade": {
+          "foodId": "tomato_salad",
+          "costAddedInr": 6,
+          "projectedGainMg": 0.04,
+          "messageEn": "Add Tomato + Raw Onion Salad (1 small bowl) to this meal: about +0.04 mg more absorbed iron for ₹6 extra."
+        }
+      }
+    },
+    {
+      "id": "chana_chai",
+      "label": "Kala Chana + Roti + Chai",
+      "input": {
+        "foodIds": [
+          "chana_kala",
+          "roti_wheat"
+        ],
+        "beverage": "chai",
+        "prepMethod": "regular"
+      },
+      "result": {
+        "totalRawIronMg": 5.6,
+        "hemeIronMg": 0,
+        "nonHemeIronMg": 5.6,
+        "totalVitaminCMg": 2,
+        "totalProteinG": 15.2,
+        "totalCalciumMg": 125,
+        "totalCostInr": 26,
+        "estAbsorbedMinMg": 0.0524,
+        "estAbsorbedMidMg": 0.0728,
+        "estAbsorbedMaxMg": 0.0932,
+        "effectivePctMid": 1.3,
+        "efficiencyTier": "low",
+        "costPerHalfMgAbsorbedInr": 178.5714,
+        "activeBlockers": [
+          "tea",
+          "phytate"
+        ],
+        "activeBoosters": [],
+        "cheapestUpgrade": {
+          "foodId": "chai",
+          "costAddedInr": -8,
+          "projectedGainMg": 0.22,
+          "messageEn": "Skip chai with this meal: it frees up about +0.22 mg of absorbed iron and saves ₹8."
+        }
+      }
+    },
+    {
+      "id": "rajma_rice_lemon",
+      "label": "Rajma + Rice + Lemon",
+      "input": {
+        "foodIds": [
+          "rajma",
+          "rice_white",
+          "lemon"
+        ],
+        "beverage": "none",
+        "prepMethod": "regular"
+      },
+      "result": {
+        "totalRawIronMg": 3.1,
+        "hemeIronMg": 0,
+        "nonHemeIronMg": 3.1,
+        "totalVitaminCMg": 17,
+        "totalProteinG": 10.6,
+        "totalCalciumMg": 56,
+        "totalCostInr": 22,
+        "estAbsorbedMinMg": 0.1683,
+        "estAbsorbedMidMg": 0.2337,
+        "estAbsorbedMaxMg": 0.2992,
+        "effectivePctMid": 7.54,
+        "efficiencyTier": "moderate",
+        "costPerHalfMgAbsorbedInr": 47.0608,
+        "activeBlockers": [
+          "phytate"
+        ],
+        "activeBoosters": [
+          "vit_c"
+        ],
+        "cheapestUpgrade": {
+          "foodId": "amla",
+          "costAddedInr": 4,
+          "projectedGainMg": 0.15,
+          "messageEn": "Add Amla / Indian Gooseberry (1 medium) to this meal: about +0.15 mg more absorbed iron for ₹4 extra."
+        }
+      }
+    },
+    {
+      "id": "chicken_salad_milk",
+      "label": "Chicken + Roti + Salad + Milk",
+      "input": {
+        "foodIds": [
+          "chicken_curry",
+          "roti_wheat",
+          "tomato_salad"
+        ],
+        "beverage": "milk",
+        "prepMethod": "regular"
+      },
+      "result": {
+        "totalRawIronMg": 3.8,
+        "hemeIronMg": 0.52,
+        "nonHemeIronMg": 3.28,
+        "totalVitaminCMg": 22,
+        "totalProteinG": 34.1,
+        "totalCalciumMg": 267,
+        "totalCostInr": 72,
+        "estAbsorbedMinMg": 0.2488,
+        "estAbsorbedMidMg": 0.3552,
+        "estAbsorbedMaxMg": 0.4571,
+        "effectivePctMid": 9.3462,
+        "efficiencyTier": "moderate",
+        "costPerHalfMgAbsorbedInr": 101.3643,
+        "activeBlockers": [
+          "calcium",
+          "phytate"
+        ],
+        "activeBoosters": [
+          "vit_c",
+          "heme"
+        ],
+        "cheapestUpgrade": {
+          "foodId": "amla",
+          "costAddedInr": 4,
+          "projectedGainMg": 0.16,
+          "messageEn": "Add Amla / Indian Gooseberry (1 medium) to this meal: about +0.16 mg more absorbed iron for ₹4 extra."
+        }
+      }
+    }
+  ],
+  "fig2": [
+    {
+      "diet": "vegetarian",
+      "points": [
+        {
+          "budget": 40,
+          "withinBudget": false,
+          "totalCostInr": 52,
+          "totalEstAbsorbedMidMg": 1.2164,
+          "totalRawIronMg": 12.7,
+          "totalProteinG": 29.7,
+          "warningCount": 2,
+          "mealIds": [
+            [
+              "poha",
+              "lemon"
+            ],
+            [
+              "chana_kala",
+              "roti_wheat",
+              "lemon"
+            ],
+            [
+              "moong_dal",
+              "roti_wheat",
+              "lemon"
+            ]
+          ],
+          "mealTitles": [
+            "Poha with lemon",
+            "Kala chana, wheat roti and lemon",
+            "Moong dal, wheat roti and lemon"
+          ],
+          "mealPrep": [
+            "regular",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 50,
+          "withinBudget": false,
+          "totalCostInr": 52,
+          "totalEstAbsorbedMidMg": 1.2164,
+          "totalRawIronMg": 12.7,
+          "totalProteinG": 29.7,
+          "warningCount": 2,
+          "mealIds": [
+            [
+              "poha",
+              "lemon"
+            ],
+            [
+              "chana_kala",
+              "roti_wheat",
+              "lemon"
+            ],
+            [
+              "moong_dal",
+              "roti_wheat",
+              "lemon"
+            ]
+          ],
+          "mealTitles": [
+            "Poha with lemon",
+            "Kala chana, wheat roti and lemon",
+            "Moong dal, wheat roti and lemon"
+          ],
+          "mealPrep": [
+            "regular",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 60,
+          "withinBudget": true,
+          "totalCostInr": 60,
+          "totalEstAbsorbedMidMg": 1.7067,
+          "totalRawIronMg": 14.4,
+          "totalProteinG": 47.7,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "moong_dal",
+              "tomato_salad"
+            ],
+            [
+              "chana_kala",
+              "roti_wheat",
+              "lemon"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Moong dal bowl with tomato salad",
+            "Kala chana, wheat roti and lemon",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 70,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 80,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 90,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 100,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 110,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 120,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 130,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 140,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 150,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 160,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 170,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 180,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 190,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 200,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 210,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 220,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 230,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 240,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 250,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        }
+      ]
+    },
+    {
+      "diet": "eggetarian",
+      "points": [
+        {
+          "budget": 40,
+          "withinBudget": false,
+          "totalCostInr": 52,
+          "totalEstAbsorbedMidMg": 1.2164,
+          "totalRawIronMg": 12.7,
+          "totalProteinG": 29.7,
+          "warningCount": 2,
+          "mealIds": [
+            [
+              "poha",
+              "lemon"
+            ],
+            [
+              "chana_kala",
+              "roti_wheat",
+              "lemon"
+            ],
+            [
+              "moong_dal",
+              "roti_wheat",
+              "lemon"
+            ]
+          ],
+          "mealTitles": [
+            "Poha with lemon",
+            "Kala chana, wheat roti and lemon",
+            "Moong dal, wheat roti and lemon"
+          ],
+          "mealPrep": [
+            "regular",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 50,
+          "withinBudget": false,
+          "totalCostInr": 52,
+          "totalEstAbsorbedMidMg": 1.2164,
+          "totalRawIronMg": 12.7,
+          "totalProteinG": 29.7,
+          "warningCount": 2,
+          "mealIds": [
+            [
+              "poha",
+              "lemon"
+            ],
+            [
+              "chana_kala",
+              "roti_wheat",
+              "lemon"
+            ],
+            [
+              "moong_dal",
+              "roti_wheat",
+              "lemon"
+            ]
+          ],
+          "mealTitles": [
+            "Poha with lemon",
+            "Kala chana, wheat roti and lemon",
+            "Moong dal, wheat roti and lemon"
+          ],
+          "mealPrep": [
+            "regular",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 60,
+          "withinBudget": true,
+          "totalCostInr": 60,
+          "totalEstAbsorbedMidMg": 1.7067,
+          "totalRawIronMg": 14.4,
+          "totalProteinG": 47.7,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "moong_dal",
+              "tomato_salad"
+            ],
+            [
+              "chana_kala",
+              "roti_wheat",
+              "lemon"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Moong dal bowl with tomato salad",
+            "Kala chana, wheat roti and lemon",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 70,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 80,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 90,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 100,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 110,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 120,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 130,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 140,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 150,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 160,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 170,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 180,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 190,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 200,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 210,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 220,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 230,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 240,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 250,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        }
+      ]
+    },
+    {
+      "diet": "mixed",
+      "points": [
+        {
+          "budget": 40,
+          "withinBudget": false,
+          "totalCostInr": 52,
+          "totalEstAbsorbedMidMg": 1.2164,
+          "totalRawIronMg": 12.7,
+          "totalProteinG": 29.7,
+          "warningCount": 2,
+          "mealIds": [
+            [
+              "poha",
+              "lemon"
+            ],
+            [
+              "chana_kala",
+              "roti_wheat",
+              "lemon"
+            ],
+            [
+              "moong_dal",
+              "roti_wheat",
+              "lemon"
+            ]
+          ],
+          "mealTitles": [
+            "Poha with lemon",
+            "Kala chana, wheat roti and lemon",
+            "Moong dal, wheat roti and lemon"
+          ],
+          "mealPrep": [
+            "regular",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 50,
+          "withinBudget": false,
+          "totalCostInr": 52,
+          "totalEstAbsorbedMidMg": 1.2164,
+          "totalRawIronMg": 12.7,
+          "totalProteinG": 29.7,
+          "warningCount": 2,
+          "mealIds": [
+            [
+              "poha",
+              "lemon"
+            ],
+            [
+              "chana_kala",
+              "roti_wheat",
+              "lemon"
+            ],
+            [
+              "moong_dal",
+              "roti_wheat",
+              "lemon"
+            ]
+          ],
+          "mealTitles": [
+            "Poha with lemon",
+            "Kala chana, wheat roti and lemon",
+            "Moong dal, wheat roti and lemon"
+          ],
+          "mealPrep": [
+            "regular",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 60,
+          "withinBudget": true,
+          "totalCostInr": 60,
+          "totalEstAbsorbedMidMg": 1.7067,
+          "totalRawIronMg": 14.4,
+          "totalProteinG": 47.7,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "moong_dal",
+              "tomato_salad"
+            ],
+            [
+              "chana_kala",
+              "roti_wheat",
+              "lemon"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Moong dal bowl with tomato salad",
+            "Kala chana, wheat roti and lemon",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 70,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 80,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 90,
+          "withinBudget": true,
+          "totalCostInr": 65,
+          "totalEstAbsorbedMidMg": 1.7293,
+          "totalRawIronMg": 16.2,
+          "totalProteinG": 58.6,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "soy_chunks",
+              "rice_white",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Soy chunks, rice and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "soaked_sprouted",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 100,
+          "withinBudget": true,
+          "totalCostInr": 99,
+          "totalEstAbsorbedMidMg": 1.743,
+          "totalRawIronMg": 15.7,
+          "totalProteinG": 63.1,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "chicken_curry",
+              "roti_wheat",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Homestyle chicken, wheat roti and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "regular",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 110,
+          "withinBudget": true,
+          "totalCostInr": 99,
+          "totalEstAbsorbedMidMg": 1.743,
+          "totalRawIronMg": 15.7,
+          "totalProteinG": 63.1,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "chicken_curry",
+              "roti_wheat",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Homestyle chicken, wheat roti and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "regular",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 120,
+          "withinBudget": true,
+          "totalCostInr": 99,
+          "totalEstAbsorbedMidMg": 1.743,
+          "totalRawIronMg": 15.7,
+          "totalProteinG": 63.1,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "chicken_curry",
+              "roti_wheat",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Homestyle chicken, wheat roti and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "regular",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 130,
+          "withinBudget": true,
+          "totalCostInr": 99,
+          "totalEstAbsorbedMidMg": 1.743,
+          "totalRawIronMg": 15.7,
+          "totalProteinG": 63.1,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "chicken_curry",
+              "roti_wheat",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Homestyle chicken, wheat roti and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "regular",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 140,
+          "withinBudget": true,
+          "totalCostInr": 99,
+          "totalEstAbsorbedMidMg": 1.743,
+          "totalRawIronMg": 15.7,
+          "totalProteinG": 63.1,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "chicken_curry",
+              "roti_wheat",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Homestyle chicken, wheat roti and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "regular",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 150,
+          "withinBudget": true,
+          "totalCostInr": 99,
+          "totalEstAbsorbedMidMg": 1.743,
+          "totalRawIronMg": 15.7,
+          "totalProteinG": 63.1,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "chicken_curry",
+              "roti_wheat",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Homestyle chicken, wheat roti and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "regular",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 160,
+          "withinBudget": true,
+          "totalCostInr": 99,
+          "totalEstAbsorbedMidMg": 1.743,
+          "totalRawIronMg": 15.7,
+          "totalProteinG": 63.1,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "chicken_curry",
+              "roti_wheat",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Homestyle chicken, wheat roti and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "regular",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 170,
+          "withinBudget": true,
+          "totalCostInr": 99,
+          "totalEstAbsorbedMidMg": 1.743,
+          "totalRawIronMg": 15.7,
+          "totalProteinG": 63.1,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "chicken_curry",
+              "roti_wheat",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Homestyle chicken, wheat roti and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "regular",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 180,
+          "withinBudget": true,
+          "totalCostInr": 99,
+          "totalEstAbsorbedMidMg": 1.743,
+          "totalRawIronMg": 15.7,
+          "totalProteinG": 63.1,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "chicken_curry",
+              "roti_wheat",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Homestyle chicken, wheat roti and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "regular",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 190,
+          "withinBudget": true,
+          "totalCostInr": 99,
+          "totalEstAbsorbedMidMg": 1.743,
+          "totalRawIronMg": 15.7,
+          "totalProteinG": 63.1,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "chicken_curry",
+              "roti_wheat",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Homestyle chicken, wheat roti and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "regular",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 200,
+          "withinBudget": true,
+          "totalCostInr": 99,
+          "totalEstAbsorbedMidMg": 1.743,
+          "totalRawIronMg": 15.7,
+          "totalProteinG": 63.1,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "chicken_curry",
+              "roti_wheat",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Homestyle chicken, wheat roti and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "regular",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 210,
+          "withinBudget": true,
+          "totalCostInr": 99,
+          "totalEstAbsorbedMidMg": 1.743,
+          "totalRawIronMg": 15.7,
+          "totalProteinG": 63.1,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "chicken_curry",
+              "roti_wheat",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Homestyle chicken, wheat roti and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "regular",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 220,
+          "withinBudget": true,
+          "totalCostInr": 99,
+          "totalEstAbsorbedMidMg": 1.743,
+          "totalRawIronMg": 15.7,
+          "totalProteinG": 63.1,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "chicken_curry",
+              "roti_wheat",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Homestyle chicken, wheat roti and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "regular",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 230,
+          "withinBudget": true,
+          "totalCostInr": 99,
+          "totalEstAbsorbedMidMg": 1.743,
+          "totalRawIronMg": 15.7,
+          "totalProteinG": 63.1,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "chicken_curry",
+              "roti_wheat",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Homestyle chicken, wheat roti and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "regular",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 240,
+          "withinBudget": true,
+          "totalCostInr": 99,
+          "totalEstAbsorbedMidMg": 1.743,
+          "totalRawIronMg": 15.7,
+          "totalProteinG": 63.1,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "chicken_curry",
+              "roti_wheat",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Homestyle chicken, wheat roti and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "regular",
+            "soaked_sprouted"
+          ]
+        },
+        {
+          "budget": 250,
+          "withinBudget": true,
+          "totalCostInr": 99,
+          "totalEstAbsorbedMidMg": 1.743,
+          "totalRawIronMg": 15.7,
+          "totalProteinG": 63.1,
+          "warningCount": 1,
+          "mealIds": [
+            [
+              "bajra_roti",
+              "methi"
+            ],
+            [
+              "chicken_curry",
+              "roti_wheat",
+              "tomato_salad"
+            ],
+            [
+              "soy_chunks",
+              "roti_wheat",
+              "amla"
+            ]
+          ],
+          "mealTitles": [
+            "Bajra roti with methi",
+            "Homestyle chicken, wheat roti and tomato salad",
+            "Soy chunks, wheat roti and amla"
+          ],
+          "mealPrep": [
+            "soaked_sprouted",
+            "regular",
+            "soaked_sprouted"
+          ]
+        }
+      ]
+    }
+  ],
+  "fig3": {
+    "prep": [
+      {
+        "label": "Regular",
+        "input": {
+          "foodIds": [
+            "chana_kala",
+            "roti_wheat"
+          ],
+          "beverage": "none",
+          "prepMethod": "regular"
+        },
+        "result": {
+          "totalRawIronMg": 5.6,
+          "hemeIronMg": 0,
+          "nonHemeIronMg": 5.6,
+          "totalVitaminCMg": 2,
+          "totalProteinG": 13.7,
+          "totalCalciumMg": 65,
+          "totalCostInr": 18,
+          "estAbsorbedMinMg": 0.2097,
+          "estAbsorbedMidMg": 0.2912,
+          "estAbsorbedMaxMg": 0.3727,
+          "effectivePctMid": 5.2,
+          "efficiencyTier": "moderate",
+          "costPerHalfMgAbsorbedInr": 30.9066,
+          "activeBlockers": [
+            "phytate"
+          ],
+          "activeBoosters": [],
+          "cheapestUpgrade": {
+            "foodId": "amla",
+            "costAddedInr": 4,
+            "projectedGainMg": 0.36,
+            "messageEn": "Add Amla / Indian Gooseberry (1 medium) to this meal: about +0.36 mg more absorbed iron for ₹4 extra."
+          }
+        }
+      },
+      {
+        "label": "Soaked or sprouted",
+        "input": {
+          "foodIds": [
+            "chana_kala",
+            "roti_wheat"
+          ],
+          "beverage": "none",
+          "prepMethod": "soaked_sprouted"
+        },
+        "result": {
+          "totalRawIronMg": 5.6,
+          "hemeIronMg": 0,
+          "nonHemeIronMg": 5.6,
+          "totalVitaminCMg": 2,
+          "totalProteinG": 13.7,
+          "totalCalciumMg": 65,
+          "totalCostInr": 18,
+          "estAbsorbedMinMg": 0.2684,
+          "estAbsorbedMidMg": 0.3727,
+          "estAbsorbedMaxMg": 0.4771,
+          "effectivePctMid": 6.656,
+          "efficiencyTier": "moderate",
+          "costPerHalfMgAbsorbedInr": 24.1458,
+          "activeBlockers": [
+            "phytate"
+          ],
+          "activeBoosters": [
+            "sprouted"
+          ],
+          "cheapestUpgrade": {
+            "foodId": "amla",
+            "costAddedInr": 4,
+            "projectedGainMg": 0.47,
+            "messageEn": "Add Amla / Indian Gooseberry (1 medium) to this meal: about +0.47 mg more absorbed iron for ₹4 extra."
+          }
+        }
+      }
+    ],
+    "vitaminC": [
+      {
+        "id": "vc_none",
+        "label": "No added source",
+        "input": {
+          "foodIds": [
+            "toor_dal",
+            "roti_wheat"
+          ],
+          "beverage": "none",
+          "prepMethod": "regular"
+        },
+        "result": {
+          "totalRawIronMg": 4,
+          "hemeIronMg": 0,
+          "nonHemeIronMg": 4,
+          "totalVitaminCMg": 1,
+          "totalProteinG": 11.7,
+          "totalCalciumMg": 50,
+          "totalCostInr": 18,
+          "estAbsorbedMinMg": 0.1498,
+          "estAbsorbedMidMg": 0.208,
+          "estAbsorbedMaxMg": 0.2662,
+          "effectivePctMid": 5.2,
+          "efficiencyTier": "moderate",
+          "costPerHalfMgAbsorbedInr": 43.2692,
+          "activeBlockers": [
+            "phytate"
+          ],
+          "activeBoosters": [],
+          "cheapestUpgrade": {
+            "foodId": "amla",
+            "costAddedInr": 4,
+            "projectedGainMg": 0.27,
+            "messageEn": "Add Amla / Indian Gooseberry (1 medium) to this meal: about +0.27 mg more absorbed iron for ₹4 extra."
+          }
+        }
+      },
+      {
+        "id": "vc_methi",
+        "label": "+ Methi",
+        "input": {
+          "foodIds": [
+            "toor_dal",
+            "roti_wheat",
+            "methi"
+          ],
+          "beverage": "none",
+          "prepMethod": "regular"
+        },
+        "result": {
+          "totalRawIronMg": 6.2,
+          "hemeIronMg": 0,
+          "nonHemeIronMg": 6.2,
+          "totalVitaminCMg": 13,
+          "totalProteinG": 14.7,
+          "totalCalciumMg": 150,
+          "totalCostInr": 28,
+          "estAbsorbedMinMg": 0.2739,
+          "estAbsorbedMidMg": 0.3804,
+          "estAbsorbedMaxMg": 0.487,
+          "effectivePctMid": 6.136,
+          "efficiencyTier": "moderate",
+          "costPerHalfMgAbsorbedInr": 36.8003,
+          "activeBlockers": [
+            "phytate"
+          ],
+          "activeBoosters": [],
+          "cheapestUpgrade": {
+            "foodId": "amla",
+            "costAddedInr": 4,
+            "projectedGainMg": 0.34,
+            "messageEn": "Add Amla / Indian Gooseberry (1 medium) to this meal: about +0.34 mg more absorbed iron for ₹4 extra."
+          }
+        }
+      },
+      {
+        "id": "vc_lemon",
+        "label": "+ Lemon",
+        "input": {
+          "foodIds": [
+            "toor_dal",
+            "roti_wheat",
+            "lemon"
+          ],
+          "beverage": "none",
+          "prepMethod": "regular"
+        },
+        "result": {
+          "totalRawIronMg": 4.1,
+          "hemeIronMg": 0,
+          "nonHemeIronMg": 4.1,
+          "totalVitaminCMg": 17,
+          "totalProteinG": 11.8,
+          "totalCalciumMg": 56,
+          "totalCostInr": 20,
+          "estAbsorbedMinMg": 0.2226,
+          "estAbsorbedMidMg": 0.3091,
+          "estAbsorbedMaxMg": 0.3957,
+          "effectivePctMid": 7.54,
+          "efficiencyTier": "moderate",
+          "costPerHalfMgAbsorbedInr": 32.3478,
+          "activeBlockers": [
+            "phytate"
+          ],
+          "activeBoosters": [
+            "vit_c"
+          ],
+          "cheapestUpgrade": {
+            "foodId": "amla",
+            "costAddedInr": 4,
+            "projectedGainMg": 0.18,
+            "messageEn": "Add Amla / Indian Gooseberry (1 medium) to this meal: about +0.18 mg more absorbed iron for ₹4 extra."
+          }
+        }
+      },
+      {
+        "id": "vc_lemon_tomato",
+        "label": "+ Lemon + tomato salad",
+        "input": {
+          "foodIds": [
+            "toor_dal",
+            "roti_wheat",
+            "lemon",
+            "tomato_salad"
+          ],
+          "beverage": "none",
+          "prepMethod": "regular"
+        },
+        "result": {
+          "totalRawIronMg": 4.4,
+          "hemeIronMg": 0,
+          "nonHemeIronMg": 4.4,
+          "totalVitaminCMg": 39,
+          "totalProteinG": 12.7,
+          "totalCalciumMg": 68,
+          "totalCostInr": 26,
+          "estAbsorbedMinMg": 0.2801,
+          "estAbsorbedMidMg": 0.389,
+          "estAbsorbedMaxMg": 0.4979,
+          "effectivePctMid": 8.84,
+          "efficiencyTier": "moderate",
+          "costPerHalfMgAbsorbedInr": 33.4225,
+          "activeBlockers": [
+            "phytate"
+          ],
+          "activeBoosters": [
+            "vit_c"
+          ],
+          "cheapestUpgrade": {
+            "foodId": "amla",
+            "costAddedInr": 4,
+            "projectedGainMg": 0.14,
+            "messageEn": "Add Amla / Indian Gooseberry (1 medium) to this meal: about +0.14 mg more absorbed iron for ₹4 extra."
+          }
+        }
+      },
+      {
+        "id": "vc_amla",
+        "label": "+ Amla",
+        "input": {
+          "foodIds": [
+            "toor_dal",
+            "roti_wheat",
+            "amla"
+          ],
+          "beverage": "none",
+          "prepMethod": "regular"
+        },
+        "result": {
+          "totalRawIronMg": 4.4,
+          "hemeIronMg": 0,
+          "nonHemeIronMg": 4.4,
+          "totalVitaminCMg": 91,
+          "totalProteinG": 12,
+          "totalCalciumMg": 62,
+          "totalCostInr": 22,
+          "estAbsorbedMinMg": 0.3459,
+          "estAbsorbedMidMg": 0.4805,
+          "estAbsorbedMaxMg": 0.615,
+          "effectivePctMid": 10.92,
+          "efficiencyTier": "high",
+          "costPerHalfMgAbsorbedInr": 22.8938,
+          "activeBlockers": [
+            "phytate"
+          ],
+          "activeBoosters": [
+            "vit_c"
+          ],
+          "cheapestUpgrade": {
+            "foodId": "lemon",
+            "costAddedInr": 2,
+            "projectedGainMg": 0.01,
+            "messageEn": "Add Fresh Lemon Squeeze (1/2 lemon) to this meal: about +0.01 mg more absorbed iron for ₹2 extra."
+          }
+        }
+      }
+    ],
+    "beverage": [
+      {
+        "beverage": "none",
+        "label": "No drink",
+        "input": {
+          "foodIds": [
+            "toor_dal",
+            "roti_wheat",
+            "lemon"
+          ],
+          "beverage": "none",
+          "prepMethod": "regular"
+        },
+        "result": {
+          "totalRawIronMg": 4.1,
+          "hemeIronMg": 0,
+          "nonHemeIronMg": 4.1,
+          "totalVitaminCMg": 17,
+          "totalProteinG": 11.8,
+          "totalCalciumMg": 56,
+          "totalCostInr": 20,
+          "estAbsorbedMinMg": 0.2226,
+          "estAbsorbedMidMg": 0.3091,
+          "estAbsorbedMaxMg": 0.3957,
+          "effectivePctMid": 7.54,
+          "efficiencyTier": "moderate",
+          "costPerHalfMgAbsorbedInr": 32.3478,
+          "activeBlockers": [
+            "phytate"
+          ],
+          "activeBoosters": [
+            "vit_c"
+          ],
+          "cheapestUpgrade": {
+            "foodId": "amla",
+            "costAddedInr": 4,
+            "projectedGainMg": 0.18,
+            "messageEn": "Add Amla / Indian Gooseberry (1 medium) to this meal: about +0.18 mg more absorbed iron for ₹4 extra."
+          }
+        }
+      },
+      {
+        "beverage": "chai",
+        "label": "Chai",
+        "input": {
+          "foodIds": [
+            "toor_dal",
+            "roti_wheat",
+            "lemon"
+          ],
+          "beverage": "chai",
+          "prepMethod": "regular"
+        },
+        "result": {
+          "totalRawIronMg": 4.1,
+          "hemeIronMg": 0,
+          "nonHemeIronMg": 4.1,
+          "totalVitaminCMg": 17,
+          "totalProteinG": 13.3,
+          "totalCalciumMg": 116,
+          "totalCostInr": 28,
+          "estAbsorbedMinMg": 0.0556,
+          "estAbsorbedMidMg": 0.0773,
+          "estAbsorbedMaxMg": 0.0989,
+          "effectivePctMid": 1.885,
+          "efficiencyTier": "low",
+          "costPerHalfMgAbsorbedInr": 181.1477,
+          "activeBlockers": [
+            "tea",
+            "phytate"
+          ],
+          "activeBoosters": [
+            "vit_c"
+          ],
+          "cheapestUpgrade": {
+            "foodId": "chai",
+            "costAddedInr": -8,
+            "projectedGainMg": 0.23,
+            "messageEn": "Skip chai with this meal: it frees up about +0.23 mg of absorbed iron and saves ₹8."
+          }
+        }
+      },
+      {
+        "beverage": "coffee",
+        "label": "Coffee",
+        "input": {
+          "foodIds": [
+            "toor_dal",
+            "roti_wheat",
+            "lemon"
+          ],
+          "beverage": "coffee",
+          "prepMethod": "regular"
+        },
+        "result": {
+          "totalRawIronMg": 4.1,
+          "hemeIronMg": 0,
+          "nonHemeIronMg": 4.1,
+          "totalVitaminCMg": 17,
+          "totalProteinG": 12.3,
+          "totalCalciumMg": 96,
+          "totalCostInr": 30,
+          "estAbsorbedMinMg": 0.1002,
+          "estAbsorbedMidMg": 0.1391,
+          "estAbsorbedMaxMg": 0.1781,
+          "effectivePctMid": 3.393,
+          "efficiencyTier": "low",
+          "costPerHalfMgAbsorbedInr": 107.826,
+          "activeBlockers": [
+            "coffee",
+            "phytate"
+          ],
+          "activeBoosters": [
+            "vit_c"
+          ],
+          "cheapestUpgrade": {
+            "foodId": "amla",
+            "costAddedInr": 4,
+            "projectedGainMg": 0.08,
+            "messageEn": "Add Amla / Indian Gooseberry (1 medium) to this meal: about +0.08 mg more absorbed iron for ₹4 extra."
+          }
+        }
+      },
+      {
+        "beverage": "milk",
+        "label": "Milk",
+        "input": {
+          "foodIds": [
+            "toor_dal",
+            "roti_wheat",
+            "lemon"
+          ],
+          "beverage": "milk",
+          "prepMethod": "regular"
+        },
+        "result": {
+          "totalRawIronMg": 4.1,
+          "hemeIronMg": 0,
+          "nonHemeIronMg": 4.1,
+          "totalVitaminCMg": 17,
+          "totalProteinG": 17.8,
+          "totalCalciumMg": 276,
+          "totalCostInr": 35,
+          "estAbsorbedMinMg": 0.1825,
+          "estAbsorbedMidMg": 0.2535,
+          "estAbsorbedMaxMg": 0.3245,
+          "effectivePctMid": 6.1828,
+          "efficiencyTier": "moderate",
+          "costPerHalfMgAbsorbedInr": 69.0349,
+          "activeBlockers": [
+            "calcium",
+            "phytate"
+          ],
+          "activeBoosters": [
+            "vit_c"
+          ],
+          "cheapestUpgrade": {
+            "foodId": "amla",
+            "costAddedInr": 4,
+            "projectedGainMg": 0.15,
+            "messageEn": "Add Amla / Indian Gooseberry (1 medium) to this meal: about +0.15 mg more absorbed iron for ₹4 extra."
+          }
+        }
+      }
+    ]
+  },
+  "defaultPlan90": {
+    "budgetInr": 90,
+    "totalCostInr": 65,
+    "withinBudget": true,
+    "totalRawIronMg": 16.2,
+    "totalEstAbsorbedMidMg": 1.7293,
+    "totalProteinG": 58.6,
+    "warningsEn": [
+      "Estimated absorbed iron in this plan is 1.73 mg per day, below the educational planning reference of 1.8 mg for Adolescent girl (13 to 19). Add a Vitamin C source, soak dals and grains, or raise the budget slightly."
+    ],
+    "meals": [
+      {
+        "slot": "breakfast",
+        "title": "Bajra roti with methi",
+        "foodIds": [
+          "bajra_roti",
+          "methi"
+        ],
+        "prepMethod": "soaked_sprouted",
+        "costInr": 20,
+        "absorbedMidMg": 0.4477,
+        "rawIronMg": 5.7,
+        "proteinG": 9.5
+      },
+      {
+        "slot": "lunch",
+        "title": "Soy chunks, rice and tomato salad",
+        "foodIds": [
+          "soy_chunks",
+          "rice_white",
+          "tomato_salad"
+        ],
+        "prepMethod": "soaked_sprouted",
+        "costInr": 23,
+        "absorbedMidMg": 0.415,
+        "rawIronMg": 4.3,
+        "proteinG": 23.6
+      },
+      {
+        "slot": "dinner",
+        "title": "Soy chunks, wheat roti and amla",
+        "foodIds": [
+          "soy_chunks",
+          "roti_wheat",
+          "amla"
+        ],
+        "prepMethod": "soaked_sprouted",
+        "costInr": 22,
+        "absorbedMidMg": 0.8666,
+        "rawIronMg": 6.2,
+        "proteinG": 25.5
+      }
+    ]
+  },
+  "scheduler": {
+    "activeDayMinutes": 990,
+    "default": {
+      "ifaEnabled": false,
+      "blockedMinutes": 540,
+      "conflictFreeMinutes": 450,
+      "conflictFreePct": 45.4545,
+      "mergedBlocked": [
+        {
+          "start": 420,
+          "end": 600
+        },
+        {
+          "start": 720,
+          "end": 900
+        },
+        {
+          "start": 1140,
+          "end": 1320
+        }
+      ],
+      "safeWindows": [
+        {
+          "start": 360,
+          "end": 420,
+          "durationMin": 60
+        },
+        {
+          "start": 600,
+          "end": 720,
+          "durationMin": 120
+        },
+        {
+          "start": 900,
+          "end": 1140,
+          "durationMin": 240
+        },
+        {
+          "start": 1320,
+          "end": 1350,
+          "durationMin": 30
+        }
+      ]
+    },
+    "withIfaAt1030": {
+      "ifaEnabled": true,
+      "blockedMinutes": 660,
+      "conflictFreeMinutes": 330,
+      "conflictFreePct": 33.3333,
+      "mergedBlocked": [
+        {
+          "start": 420,
+          "end": 900
+        },
+        {
+          "start": 1140,
+          "end": 1320
+        }
+      ],
+      "safeWindows": [
+        {
+          "start": 360,
+          "end": 420,
+          "durationMin": 60
+        },
+        {
+          "start": 900,
+          "end": 1140,
+          "durationMin": 240
+        },
+        {
+          "start": 1320,
+          "end": 1350,
+          "durationMin": 30
+        }
+      ]
+    }
+  }
+}
