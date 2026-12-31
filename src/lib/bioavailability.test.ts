@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import type { MealInput } from '../types/nutrition';
-import { analyzeMeal, getMealItems, resolvePrice } from './bioavailability';
+import {
+  analyzeMeal,
+  getItemServings,
+  getMealEntries,
+  getMealItems,
+  normalizeServings,
+  resolvePrice,
+} from './bioavailability';
+import { MAX_SERVINGS, MIN_SERVINGS } from '../types/nutrition';
 import { getFood } from '../data/foods';
 
 function meal(overrides: Partial<MealInput> = {}): MealInput {
@@ -337,5 +345,104 @@ describe('bioavailability: smartest next move', () => {
     const first = analyzeMeal(meal());
     const second = analyzeMeal(meal());
     expect(second).toEqual(first);
+  });
+});
+
+
+describe('bioavailability: per-food servings', () => {
+  it('normalizes missing, tiny, huge and invalid servings safely', () => {
+    expect(normalizeServings(undefined)).toBe(1);
+    expect(normalizeServings(Number.NaN)).toBe(1);
+    expect(normalizeServings(0)).toBe(1);
+    expect(normalizeServings(-4)).toBe(1);
+    expect(normalizeServings(0.001)).toBe(MIN_SERVINGS);
+    expect(normalizeServings(1.236)).toBe(1.24);
+    expect(normalizeServings(2)).toBe(2);
+    expect(normalizeServings(999)).toBe(MAX_SERVINGS);
+    expect(getItemServings({ foodIds: [], beverage: 'none', prepMethod: 'regular', servings: { roti_wheat: 2.5 } }, 'roti_wheat')).toBe(2.5);
+    expect(getItemServings({ foodIds: [], beverage: 'none', prepMethod: 'regular' }, 'roti_wheat')).toBe(1);
+  });
+
+  it('leaves a meal without servings identical to the old behaviour', () => {
+    const base = analyzeMeal(meal());
+    const withOnes = analyzeMeal(meal({ servings: { toor_dal: 1, roti_wheat: 1 } }));
+    expect(withOnes).toEqual(base);
+  });
+
+  it('scales iron, cost, protein, energy and absorbed iron by servings', () => {
+    const base = analyzeMeal(meal());
+    const doubled = analyzeMeal(meal({ servings: { toor_dal: 2 } }));
+    const dal = getFood('toor_dal')!;
+
+    expect(doubled.totalRawIronMg).toBeCloseTo(base.totalRawIronMg + dal.ironMg, 9);
+    expect(doubled.totalCostInr).toBeCloseTo(base.totalCostInr + dal.defaultPriceInr, 9);
+    expect(doubled.totalProteinG).toBeCloseTo(base.totalProteinG + dal.proteinG, 9);
+    expect(doubled.totalEnergyKcal).toBeCloseTo(base.totalEnergyKcal + (dal.energyKcal ?? 0), 9);
+    expect(doubled.totalFiberG).toBeCloseTo(base.totalFiberG + (dal.fiberG ?? 0), 9);
+    expect(doubled.estAbsorbedMidMg).toBeGreaterThan(base.estAbsorbedMidMg);
+  });
+
+  it('scales half servings and clamps extreme values', () => {
+    const base = analyzeMeal(meal());
+    const half = analyzeMeal(meal({ servings: { toor_dal: 0.5 } }));
+    const dal = getFood('toor_dal')!;
+    expect(half.totalRawIronMg).toBeCloseTo(base.totalRawIronMg - dal.ironMg / 2, 9);
+    expect(half.totalCostInr).toBeCloseTo(base.totalCostInr - dal.defaultPriceInr / 2, 9);
+
+    const huge = analyzeMeal(meal({ servings: { toor_dal: 999 } }));
+    const maxed = analyzeMeal(meal({ servings: { toor_dal: MAX_SERVINGS } }));
+    expect(huge.totalRawIronMg).toBeCloseTo(maxed.totalRawIronMg, 9);
+    expect(huge.totalRawIronMg).toBeLessThan(1e6);
+  });
+
+  it('scales selected beverages and price overrides with their servings', () => {
+    const mealWithChai: MealInput = {
+      foodIds: ['toor_dal', 'roti_wheat'],
+      beverage: 'chai',
+      prepMethod: 'regular',
+    };
+    const base = analyzeMeal(mealWithChai);
+    const chai = getFood('chai')!;
+    const chaiPrice = resolvePrice(chai, undefined);
+    const doubled = analyzeMeal({ ...mealWithChai, servings: { chai: 2 } });
+    expect(doubled.totalCostInr).toBeCloseTo(base.totalCostInr + chaiPrice, 9);
+
+    const overridden = analyzeMeal({
+      ...mealWithChai,
+      priceOverrides: { chai: 10 },
+      servings: { chai: 3 },
+    });
+    expect(overridden.totalCostInr).toBeCloseTo(base.totalCostInr - chaiPrice + 30, 9);
+  });
+
+  it('lists entries with dedupe, valid foods only and the beverage last', () => {
+    const input: MealInput = {
+      foodIds: ['toor_dal', 'roti_wheat', 'toor_dal', 'not_a_food', 'chai'],
+      beverage: 'milk',
+      prepMethod: 'regular',
+      servings: { toor_dal: 1.5, milk: 2, chai: 5, missing: 9 },
+    };
+    const entries = getMealEntries(input);
+    expect(entries.map((entry) => entry.food.id)).toEqual(['toor_dal', 'roti_wheat', 'milk']);
+    expect(entries.find((entry) => entry.food.id === 'toor_dal')?.servings).toBe(1.5);
+    expect(entries.find((entry) => entry.food.id === 'roti_wheat')?.servings).toBe(1);
+    expect(entries.find((entry) => entry.food.id === 'milk')?.servings).toBe(2);
+    // getMealItems keeps its old contract: no drink unless it is the beverage.
+    expect(getMealItems(input).map((food) => food.id)).toEqual(['toor_dal', 'roti_wheat', 'milk']);
+  });
+
+  it('adds IFCT 2017 and custom foods to the plate totals', () => {
+    const potatoMeal: MealInput = {
+      foodIds: ['ifct_f006', 'ifct_f006', 'unknown_food'],
+      beverage: 'none',
+      prepMethod: 'regular',
+      servings: { ifct_f006: 2 },
+    };
+    const result = analyzeMeal(potatoMeal);
+    const potato = getFood('ifct_f006')!;
+    expect(result.totalRawIronMg).toBeCloseTo(potato.ironMg * 2, 9);
+    expect(result.totalCostInr).toBeCloseTo(potato.defaultPriceInr * 2, 9);
+    expect(result.totalEnergyKcal).toBeCloseTo((potato.energyKcal ?? 0) * 2, 9);
+    expect(result.totalProteinG).toBeCloseTo(potato.proteinG * 2, 9);
   });
 });

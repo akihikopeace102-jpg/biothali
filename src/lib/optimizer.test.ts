@@ -162,3 +162,56 @@ describe('optimizer: graceful edge cases', () => {
     }
   });
 });
+
+
+describe('optimizer: broader nutrition and flexible foods', () => {
+  it('sums energy, calcium, vitamin C, fibre, zinc and folate across the three meals', () => {
+    const plan = optimizeDailyPlan(120, 'vegetarian', 'adolescent_girl');
+    const sum = (pick: (analysis: (typeof plan.meals)[number]['analysis']) => number) =>
+      plan.meals.reduce((total, meal) => total + pick(meal.analysis), 0);
+    expect(plan.totalEnergyKcal).toBeCloseTo(sum((a) => a.totalEnergyKcal), 9);
+    expect(plan.totalCalciumMg).toBeCloseTo(sum((a) => a.totalCalciumMg), 9);
+    expect(plan.totalVitaminCMg).toBeCloseTo(sum((a) => a.totalVitaminCMg), 9);
+    expect(plan.totalFiberG).toBeCloseTo(sum((a) => a.totalFiberG), 9);
+    expect(plan.totalZincMg).toBeCloseTo(sum((a) => a.totalZincMg), 9);
+    expect(plan.totalFolateUg).toBeCloseTo(sum((a) => a.totalFolateUg), 9);
+    expect(plan.totalEnergyKcal).toBeGreaterThan(0);
+    expect(plan.totalCalciumMg).toBeGreaterThan(0);
+    expect(plan.totalVitaminCMg).toBeGreaterThan(0);
+    expect(plan.totalFiberG).toBeGreaterThan(0);
+  });
+
+  it('keeps every chosen food valid and diet-safe across profiles and budgets', () => {
+    for (const diet of DIETS) {
+      for (const profile of PROFILES) {
+        for (const budget of [55, 90, 150, 250]) {
+          const plan = optimizeDailyPlan(budget, diet, profile);
+          for (const meal of plan.meals) {
+            expect(meal.foodIds.length).toBeGreaterThan(0);
+            for (const id of meal.foodIds) {
+              const food = getFood(id);
+              expect(food).toBeDefined();
+              expect(food?.dietTags).toContain(diet);
+              expect(Number.isFinite(food?.ironMg)).toBe(true);
+            }
+          }
+        }
+      }
+    }
+  });
+
+  it('keeps the cheapest triple at ₹52 and every new template within diet rules', () => {
+    const tight = optimizeDailyPlan(20, 'vegetarian', 'adolescent_girl');
+    expect(tight.totalCostInr).toBeCloseTo(52, 6);
+    for (const diet of DIETS) {
+      const plan = optimizeDailyPlan(250, diet, 'adult_woman');
+      expect(plan.withinBudget).toBe(true);
+      expect(plan.meals).toHaveLength(3);
+      for (const meal of plan.meals) {
+        for (const id of meal.foodIds) {
+          expect(getFood(id)?.dietTags).toContain(diet);
+        }
+      }
+    }
+  });
+});

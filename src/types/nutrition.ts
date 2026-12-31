@@ -7,7 +7,17 @@ export type FoodCategory =
   | 'enhancer'
   | 'animal'
   | 'fortified_or_misc'
-  | 'beverage';
+  | 'beverage'
+  | 'vegetable'
+  | 'fruit'
+  | 'dairy'
+  | 'fish'
+  | 'nut_seed'
+  | 'fat'
+  | 'spice'
+  | 'sweetener';
+
+export type FoodSource = 'curated' | 'ifct2017' | 'custom';
 
 export type DietType = 'vegetarian' | 'eggetarian' | 'mixed';
 
@@ -33,13 +43,39 @@ export interface FoodItem {
   defaultPriceInr: number; // illustrative local estimate in INR (user-editable)
   canSproutOrSoak: boolean; // true for dal, chana, rajma, moong, bajra, ragi
   note: { en: string; hi: string };
+  // Richer nutrition (optional so older curated items stay valid).
+  energyKcal?: number;
+  fatG?: number;
+  carbsG?: number;
+  fiberG?: number;
+  zincMg?: number;
+  folateUg?: number;
+  phytateMg?: number;
+  /** Approximate grams (or millilitres) in one default serving, for display. */
+  servingG?: number;
+  /** Where the values came from. Undefined is treated as 'curated'. */
+  source?: FoodSource;
+  /** IFCT 2017 food code, for traceability. */
+  sourceCode?: string;
+  /** Extra search terms (Hinglish, common spellings, regional names). */
+  aliases?: string[];
+  /** IFCT regional names string, used for search only. */
+  localNames?: string;
+  /** Search ranking hint: 0 to 100, higher means more commonly eaten. */
+  popularity?: number;
 }
+
+/** Minimum and maximum servings multiplier accepted for one plate item. */
+export const MIN_SERVINGS = 0.1;
+export const MAX_SERVINGS = 20;
 
 export interface MealInput {
   foodIds: string[];
   beverage: BeverageId;
   prepMethod: PrepMethod;
   priceOverrides?: Record<string, number>;
+  /** Servings per food id (1 = the food's default serving). Missing means 1. */
+  servings?: Record<string, number>;
 }
 
 export type EfficiencyTier = 'low' | 'moderate' | 'high';
@@ -52,6 +88,13 @@ export interface MealAnalysis {
   totalProteinG: number;
   totalCalciumMg: number;
   totalCostInr: number;
+  // Wider plate nutrition, summed over every item scaled by its servings.
+  totalEnergyKcal: number;
+  totalFatG: number;
+  totalCarbsG: number;
+  totalFiberG: number;
+  totalZincMg: number;
+  totalFolateUg: number;
   // Directional conservative estimates based on Hurrell & Egli + PMC9219084 ranges
   estAbsorbedMinMg: number;
   estAbsorbedMaxMg: number;
@@ -84,6 +127,12 @@ export interface DailyPlan {
   totalRawIronMg: number;
   totalEstAbsorbedMidMg: number;
   totalProteinG: number;
+  totalEnergyKcal: number;
+  totalCalciumMg: number;
+  totalVitaminCMg: number;
+  totalFiberG: number;
+  totalZincMg: number;
+  totalFolateUg: number;
   meals: DailyPlanMeal[];
   warnings: Array<{ en: string; hi: string }>;
 }
@@ -95,6 +144,12 @@ export interface ProfilePreset {
   refContextNote: { en: string; hi: string };
   // Educational absorbed-iron visual reference benchmark (mg/day)
   dailyAbsorbedBenchmarkMg: number;
+  // Educational planning references for a balanced day (NOT prescriptions or RDAs).
+  refEnergyKcal: number;
+  refProteinG: number;
+  refCalciumMg: number;
+  refVitaminCMg: number;
+  refFiberG: number;
 }
 
 export interface PackagedSnack {

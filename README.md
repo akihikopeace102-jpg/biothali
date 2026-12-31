@@ -35,18 +35,20 @@ BioThali turns those facts into a plate-level, rupee-aware learning tool. It is 
 ### 1. Your Plate (one-click aha moment)
 
 - **Before vs After hero:** two built-in thalis are analysed live. The default "Before" plate (toor dal, roti, chai, regular prep) shows **0.05 mg estimated absorbed iron from 4.00 mg raw iron at ₹26**. The "After" plate (dal, roti, lemon, amla, soaked) shows **0.63 mg estimated absorbed iron from 4.50 mg raw iron at ₹24**, about **12x** the estimated absorbed iron while costing ₹2 less. Both plates load into Your Plate with one click. The hero line states "12.1x more absorbed iron" and "₹2 less than Before".
-- **Plate builder:** 19 everyday Indian foods across grains and millets, dals and legumes, greens, Vitamin C boosters, egg and chicken, plus one smart snack, shown as a visual tile grid. Each tile has its own flat illustration, a check ring when selected, and iron and price. The full 22-item food list also includes three drinks (chai, coffee, milk), chosen with the drink toggle rather than as plate tiles.
-- **Editable prices:** open "Edit local prices" in the plate summary to type a local market price (₹0 is allowed, non-digits are stripped, values are capped at ₹100,000, and defaults can be restored with Reset). Edited prices also flow into Daily Meals.
+- **Searchable plate builder:** search and browse 561 foods: 19 everyday cooked staples, the 542-food IFCT 2017 composition library (ICMR-NIN) and any foods you add yourself. Search by English, Hindi or Hinglish names, or browse by food group (grains, dals, vegetables, greens, fruit, dairy, egg and meat, fish, nuts and seeds, oils, spices, sugar, snacks). Filter by diet. Every tile has a flat illustration, a check ring when selected, and iron and price. Three drinks (chai, coffee, milk) use the drink toggle rather than plate tiles.
+- **Quantity adjustments:** every food on your plate has a servings control from 0.1x to 20x, with half-serving buttons or an exact typed value. Changing servings scales that food's iron, protein, energy, fat, carbohydrate, fibre, calcium, vitamin C, zinc, folate and price. Each row shows its serving size, scaled iron and scaled cost, and can be removed with one tap.
+- **Editable prices:** open "Edit local prices" in the plate summary to type a local market price (₹0 is allowed, non-digits are stripped, values are capped at ₹100,000, and defaults can be restored with Reset). Prices are per serving and scale with servings. Edited prices also flow into Daily Meals.
+- **Custom foods:** "Add a food that is not listed" at the bottom of the picker lets you add home dishes such as idli, dosa or curd with your own per-serving iron, protein, vitamin C, calcium, energy, fibre, price and phytate level. Custom foods are saved only in this browser's localStorage, can be searched and edited like any other food, and can be removed at any time.
 - **Drink and prep controls:** chai, coffee, milk or curd, or none; regular cooking versus soaked or sprouted. The milk or curd option uses one conservative milk profile (0 mg iron, 220 mg calcium, ₹15) for both. Soaking only applies when a sproutable food is on the plate, and the UI says so.
-- **Live estimate card:** estimated absorbed iron with a conservative range, efficiency tier, active helpers and blockers, plate cost, cost per 0.5 mg absorbed iron, one comparison bar (raw iron versus absorbed iron with the range band), and a single plain-language **One easy change** (for example skip chai, or add lemon) with its projected gain and cost change. One click applies the change.
-- **Original food illustrations:** all 22 foods and 6 fallback snacks share one minimal flat illustration style in `src/components/FoodVisual.tsx`. No external photos, no broken image paths, and no raw emojis.
+- **Live estimate card:** estimated absorbed iron with a conservative range, efficiency tier, active helpers and blockers, plate cost, cost per 0.5 mg absorbed iron, one comparison bar (raw iron versus absorbed iron with the range band), an "Also on this plate" readout (protein, energy, vitamin C, calcium, fibre, zinc, folate), and a single plain-language **One easy change** (for example skip chai, or add lemon) with its projected gain and cost change. One click applies the change.
+- **Original food illustrations:** all 22 curated foods and 6 fallback snacks have their own minimal flat illustration in `src/components/FoodVisual.tsx`. IFCT 2017 and custom foods reuse a matching food-group illustration. No external photos, no broken image paths, and no raw emojis.
 
 ### 2. Daily Meals (heading shows Daily Meals Under ₹___)
 
 - Daily food budget slider from **₹40 to ₹250** (step ₹5).
 - Vegetarian, vegetarian plus egg, or mixed (includes chicken) plans, and four planning lenses: adolescent girl (13 to 19), adolescent boy (13 to 19), child (6 to 12), and adult woman (20 to 49).
-- Deterministic search over every valid breakfast, lunch, and dinner template that fits the budget. Plans are scored by estimated absorbed iron, protein up to 55 g, and a small variety bonus for rotating grains and legumes. The same inputs always produce the same plan.
-- Three horizontal meal rows show mini food thumbnails, dishes, absorbed iron, cost, and a link to open that meal in Your Plate.
+- Deterministic search over every valid breakfast, lunch and dinner template that fits the budget. Templates cover the core staples plus selected IFCT 2017 ingredients (milk with banana, aloo poha, paneer, rohu fish and peanut chutney). Plans are scored on capped shares of absorbed iron, protein, calcium, vitamin C, fibre and energy against the selected profile's planning references, plus a variety bonus for rotating grains and legumes, not on iron alone. The same inputs always produce the same plan.
+- Three horizontal meal rows show mini food thumbnails, dishes, absorbed iron, cost, and a link to open that meal in Your Plate, where you can swap foods or change servings. Plan totals show absorbed iron, raw iron, protein, energy, calcium, vitamin C and fibre. The plan is a starting point, not a fixed diet; the page says so.
 - If the budget is too low for any three-meal combination, BioThali shows the cheapest plan honestly with an "over budget by ₹X" warning and the exact gap. When the plan is below the profile's educational planning benchmark, it says that plainly. The benchmark is an illustrative lens, not an RDA or prescription.
 
 ### 3. When to Have Chai (timing planner)
@@ -65,11 +67,11 @@ BioThali turns those facts into a plate-level, rupee-aware learning tool. It is 
 ### 5. Share and print
 
 - Quiet action row for the current plate or the daily plan, in English or Hindi, with disclaimers and source names. The plain text uses no markdown that breaks in WhatsApp or SMS.
-- Copy to clipboard with a safe fallback, a WhatsApp share link, and Print. The message preview sits in a collapsible "Preview message" area. Printing hides the app and produces a clean black-on-white summary with the current plate, daily plan, all 7 sources with URLs, and the full medical disclaimer.
+- Copy to clipboard with a safe fallback, a WhatsApp share link, and Print. The message preview sits in a collapsible "Preview message" area. Plate lines include a `x1.5` style quantity suffix and scaled iron and price when servings differ from 1, and the share and print summaries include the wider nutrients. Printing hides the app and produces a clean black-on-white summary with the current plate, daily plan, all 8 sources with URLs, and the full medical disclaimer.
 
 ### 6. Sources and method sheet
 
-- Slide-over with all 7 verified sources, links, bilingual key findings, 9 plain-math method notes, a data note, and the full medical disclaimer.
+- Slide-over with all 8 verified sources (including IFCT 2017), links, bilingual key findings, 10 plain-math method notes, a data note, and the full medical disclaimer.
 - Keyboard accessible: Escape closes it, focus moves into the panel, Tab stays inside, and focus returns to the button that opened it.
 
 ### 7. English and Hindi
@@ -148,7 +150,7 @@ All logic lives in pure TypeScript modules under `src/lib/` with no randomness a
 
 **Bioavailability (`src/lib/bioavailability.ts`)**
 
-1. Sum raw iron, Vitamin C, protein, calcium, and resolved prices for each food on the plate plus the chosen drink. Unknown IDs are ignored, duplicates are counted once, and beverages can never be added twice. Egg is always counted as non-heme iron. Chicken is treated as a mixed dish: 40% heme, 60% non-heme.
+1. Sum raw iron, Vitamin C, protein, calcium, energy, fat, carbohydrate, fibre, zinc and folate for each food on the plate plus the chosen drink, each multiplied by its servings multiplier (0.1 to 20, missing or invalid means 1). Resolved prices are also multiplied. Unknown IDs are ignored, duplicates are counted once, and beverages can never be added twice, either on the plate or through the drink control. Egg is always counted as non-heme iron. Chicken is treated as a mixed dish: 40% heme, 60% non-heme.
 2. Heme iron: 15% minimum, 23% midpoint, 30% maximum, multiplied by 0.85 when the meal has 200 mg calcium or more.
 3. Non-heme iron starts at 8% and is multiplied by visible modifiers:
    - Phytate: high 0.65, moderate 0.80. Soaking or sprouting adds a 1.28x relief (capped at 1.0) when a sproutable food is on the plate.
@@ -161,10 +163,18 @@ All logic lives in pure TypeScript modules under `src/lib/` with no randomness a
 5. Rupee efficiency is cost divided by absorbed half-milligram steps. Below 0.05 mg absorbed, it displays "N/A" instead of a misleading number.
 6. The "One easy change" suggestion tests skipping chai or coffee and adding each missing Vitamin C booster, then picks the best gain per rupee (with savings treated as money returned, floored at ₹1 so the ratio stays finite). Ties keep a fixed order.
 
+**Food library (`src/data/ifctFoods.ts`, `src/data/foodLibrary.ts`, `src/lib/customFoods.ts`)**
+
+- `src/data/ifctFoods.ts` is generated by `scripts/build-ifct.mjs` from the public transcription of the Indian Food Composition Tables 2017 (ICMR-NIN, 542 foods per 100 g). Energy is converted from kJ to kcal, minerals from grams to mg, and fats are used for the 14 oils and ghee entries whose energy is missing. Default serving sizes, illustrative prices, food groups, diet tags, Hinglish aliases and Devanagari names are added for searching and plate planning. The CSV cache in `scripts/.cache/` is not committed.
+- Curated staples in `src/data/foods.ts` remain typical cooked-serving approximations. IFCT entries are raw ingredient composition scaled to a default serving; prepared dishes such as idli, dosa or curd are not in IFCT 2017 and are best added as custom foods.
+- `foodLibrary.ts` searches names, Hindi names, aliases, IFCT regional names and food codes. Every whitespace token must match; curated staples rank first with no query, then popular IFCT foods.
+- Custom foods are validated, rounded, capped and stored in `localStorage` under `biothali.customFoods.v1`. Invalid, duplicate or built-in-colliding entries are dropped on load, and storage failures never break the app.
+
 **Budget optimizer (`src/lib/optimizer.ts`)**
 
-- Defines fixed, culturally familiar breakfast, lunch, and dinner templates built from the same 22-item food database (plate foods only; drinks are not part of optimizer meals).
-- Tries every breakfast, lunch, and dinner triple. Scoring: `absorbed mid mg x 10 + min(protein g, 55) x 0.25 + variety bonus` (up to 1.5 points when grain or legume mains do not repeat).
+- Defines culturally familiar breakfast, lunch and dinner templates built from the curated plate foods plus selected IFCT 2017 ingredients (milk, banana, potato, poha, lemon juice, paneer, rohu fish, groundnut). Drinks are not part of optimizer meals.
+- Tries every diet-valid breakfast, lunch and dinner triple. Scoring: capped shares of absorbed iron (up to 1.15x the profile's absorbed-iron benchmark, x10), protein (up to 1.05x, x5), calcium (x2.5), vitamin C (x2), fibre (x2.5) and energy (x3), plus a variety bonus up to 1.5 points when grain or legume mains do not repeat. The references are educational planning lenses, not RDAs.
+- Template analyses and scored triples are cached per diet, profile and price-override set so slider moves and profile switches are cheap.
 - Respects the budget with a small floating-point tolerance. If nothing fits, returns the cheapest triple with `withinBudget: false` and a warning quoting cost, gap, and budget.
 - Adds a second warning when the plan is below the selected profile's educational absorbed-iron benchmark. The benchmarks are illustrative planning lenses, not dietary reference intakes.
 
@@ -194,15 +204,18 @@ npx vitest run
 npm run build
 ```
 
-The Vitest suite covers 83 tests across 7 files:
+The Vitest suite covers 117 tests across 10 files (files run one at a time to keep memory use stable on small devices):
 
-- `src/lib/bioavailability.test.ts` (24 tests): empty plate, duplicate foods, ignored unknown IDs, beverage double-count guards, price override validation and caps, egg as non-heme, chai/coffee/calcium/phytate modifiers, Vitamin C tiers, soaking relief, range ordering, tier boundaries, N/A cost efficiency, zero-iron plates with no false blockers, ₹0 chai with no negative zero or phantom savings, upgrade selection and ties, and determinism.
-- `src/lib/optimizer.test.ts` (11 tests): budget limits, diet and profile handling, within-budget discipline, cheapest fallback, benchmark warnings, determinism, and price overrides.
+- `src/lib/bioavailability.test.ts` (31 tests): empty plate, duplicate foods, ignored unknown IDs, beverage double-count guards, price override validation and caps, egg as non-heme, chai/coffee/calcium/phytate modifiers, Vitamin C tiers, soaking relief, range ordering, tier boundaries, N/A cost efficiency, zero-iron plates with no false blockers, ₹0 chai with no negative zero or phantom savings, upgrade selection and ties, per-food servings normalization and scaling, and determinism.
+- `src/lib/optimizer.test.ts` (14 tests): budget limits, diet and profile handling, within-budget discipline, cheapest fallback (₹52), benchmark warnings, broader nutrient totals, determinism, and price overrides.
 - `src/lib/scheduler.test.ts` (13 tests): time parsing, midnight and boundary clamping, ring merging, safe window minimums, non-overlap property across many schedules, and IFA handling.
 - `src/lib/openFoodFacts.test.ts` (22 tests): URL building, optional `image_small_url` parsing, unit conversions, defensive parsing, NOVA and Nutri-Score handling, swap rules, timeout, network failure, HTTP errors, invalid JSON, offline skip, empty and weird queries, and the never-throw guarantee.
 - `src/lib/priceInput.test.ts` (4 tests): digit sanitising, empty drafts, the ₹100,000 price-override cap, and leading zeros.
-- `src/lib/exportText.test.ts` (3 tests): English and Hindi WhatsApp/SMS share text, no repeated serving labels, localised units, and no `NaN` or `undefined`.
-- `src/App.test.ts` (6 tests): server-render smoke tests for the single-page English shell, the print-only summary with all 7 source URLs, Hindi sample snack names, brands and units, one processing label per snack card, mapping of all 28 foods and sample snacks to their own illustrations, and safe inline SVG food art with no broken values.
+- `src/lib/quantityInput.test.ts` (3 tests): typed servings sanitising, draft parsing, and formatting.
+- `src/lib/customFoods.test.ts` (9 tests): custom food creation, diet mapping, clamping, validation, storage round trips, tamper rejection, storage limits, and failure safety.
+- `src/lib/exportText.test.ts` (5 tests): English and Hindi WhatsApp/SMS share text, no repeated serving labels, localised units, quantity scaling, wider nutrients, IFCT attribution, and no `NaN` or `undefined`.
+- `src/data/foodLibrary.test.ts` (10 tests): all 542 IFCT rows, unique IDs, sourced values, English/Hindi/Hinglish search, token matching, category and diet filters, result ordering, limits, custom food search, and translated category labels.
+- `src/App.test.ts` (6 tests): server-render smoke tests for the single-page English shell, the print-only summary with all 8 source URLs, Hindi sample snack names, brands and units, one processing label per snack card, mapping of all 28 curated foods and sample snacks to their own illustrations, and safe inline SVG food art with no broken values.
 
 The adversarial Red-Team audit, including every finding and fix, is logged in [docs/red_team_audit.md](docs/red_team_audit.md).
 
@@ -223,6 +236,8 @@ biothali/
 │   ├── types/nutrition.ts
 │   ├── data/
 │   │   ├── foods.ts
+│   │   ├── ifctFoods.ts
+│   │   ├── foodLibrary.ts (+ test)
 │   │   ├── presets.ts
 │   │   ├── fallbackSnacks.ts
 │   │   ├── sources.ts
@@ -233,10 +248,13 @@ biothali/
 │   │   ├── scheduler.ts (+ test)
 │   │   ├── openFoodFacts.ts (+ test)
 │   │   ├── priceInput.ts (+ test)
+│   │   ├── quantityInput.ts (+ test)
+│   │   ├── customFoods.ts (+ test)
 │   │   └── exportText.ts (+ test)
 │   └── components/
 │       ├── Header.tsx
 │       ├── MealLab.tsx
+│       ├── CustomFoodForm.tsx
 │       ├── FoodVisual.tsx
 │       ├── IronComparisonChart.tsx
 │       ├── BudgetOptimizer.tsx
@@ -245,6 +263,8 @@ biothali/
 │       ├── ShareCard.tsx
 │       ├── EvidenceDrawer.tsx
 │       └── PrintSummary.tsx
+├── scripts/
+│   └── build-ifct.mjs
 ├── docs/
 │   ├── architecture.md
 │   ├── devpost_submission.md
@@ -274,7 +294,7 @@ BioThali is honest about what it is and is not.
 - **Directional estimates, not measurements.** Absorbed-iron values are conservative, literature-derived directional estimates for educational meal planning. They are not clinical measurements and have not been validated against blood biomarkers in this project.
 - **Not a diagnosis or treatment.** BioThali does not measure hemoglobin or ferritin, does not diagnose anemia, and is not a substitute for doctor-prescribed iron and folic acid (IFA) supplements or medical care. Continue any prescribed IFA tablets and follow your doctor or health worker.
 - **Anemia has many causes.** Iron deficiency is only one pathway. Anemia can also have non-nutritional causes such as malaria, inherited blood disorders (for example thalassemia or sickle cell disease), and fluorosis. Food pairing alone cannot fix these. Anemia Mukt Bharat's strategy includes supplementation, deworming, fortification, testing, treatment, and addressing non-nutritional causes. If you feel persistently tired, breathless, dizzy, or pale, or if you are pregnant, consult a doctor or health worker.
-- **Small food database.** 22 foods cover common Indian thali items. Serving sizes are typical approximations. Many foods, recipes, and regional preparations are not included yet.
+- **Food library scope.** The search covers 22 curated cooked staples, 542 IFCT 2017 entries and any foods you add yourself. IFCT values are raw ingredient composition per 100 g scaled to a default serving, not lab measurements of home cooking. Many regional mixed dishes, curd, idli, dosa and sweets are not in IFCT 2017; add them as custom foods if you need them. Custom foods, default serving sizes and prices are estimates.
 - **Illustrative prices.** Default prices are approximate Indian retail examples and vary by city, season, and shop. Every price is editable in Your Plate. The optimizer uses those edited prices.
 - **Individual variation.** Real absorption depends on a person's iron status, health conditions, medications, gut health, overall diet, and many food-level details that a simple deterministic model cannot capture.
 - **Open Food Facts data quality.** Packaged Snacks shows crowd-sourced data that may be missing, outdated, or incomplete. The 6 sample snacks are clearly labelled illustrations, not live product records. The single processing label comes from the NOVA group, and Nutri-Score describes nutrient profile; neither says whether a food is "good" or "bad".
@@ -297,6 +317,7 @@ BioThali is honest about what it is and is not.
 - Fonts served by Google Fonts: Inter and Noto Sans Devanagari, both under the SIL Open Font License 1.1.
 - Food and sample-snack illustrations in `src/components/FoodVisual.tsx` are original BioThali artwork, with no third-party image files or attribution requirements.
 - Food composition values in `src/data/foods.ts` are approximate typical serving values curated for this educational prototype, not a substitute for official food composition tables.
+- IFCT 2017 foods in `src/data/ifctFoods.ts` are generated from the public transcription [nodef/ifct2017](https://github.com/nodef/ifct2017) of the Indian Food Composition Tables 2017 (ICMR-NIN, Hyderabad). That transcription is licensed AGPL-3.0; the tables are credited to ICMR-NIN in the app's sources sheet, share text and print summary. IFCT 2017 is a 2017 reference and should not be treated as a personal lab report.
 - Built-in snack samples in `src/data/fallbackSnacks.ts` are illustrative demo data written for offline use, not live Open Food Facts records.
 
 All product names, food names, and prices are used for educational purposes. No affiliation with Open Food Facts, Google, or any brand is implied.

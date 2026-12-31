@@ -10,9 +10,9 @@ export interface SourceEntry {
 }
 
 /**
- * The seven verified primary sources used across BioThali.
- * Statistics and URLs are reproduced from the project brief without alteration.
- * Do not add invented studies, PMIDs, DOIs or percentages here.
+ * The eight verified primary sources used across BioThali.
+ * Statistics and URLs are reproduced from the project brief or the public
+ * dataset actually used. Do not add invented studies, PMIDs, DOIs or percentages.
  */
 export const SOURCES: SourceEntry[] = [
   {
@@ -185,6 +185,29 @@ export const SOURCES: SourceEntry[] = [
       {
         en: 'No API key required.',
         hi: 'किसी API कुंजी की ज़रूरत नहीं।',
+      },
+    ],
+  },
+  {
+    id: 'ifct2017_icmr_nin',
+    number: 8,
+    title: 'Indian Food Composition Tables 2017 (IFCT 2017)',
+    shortLabel: 'ICMR-NIN IFCT 2017',
+    publisher: 'Indian Council of Medical Research - National Institute of Nutrition, Hyderabad',
+    date: '2017',
+    url: 'https://github.com/nodef/ifct2017',
+    keyFindings: [
+      {
+        en: 'Composition data for 542 foods commonly eaten across India, reported per 100 g edible portion.',
+        hi: 'भारत भर में आम तौर पर खाए जाने वाले 542 खानों के संगठन आँकड़े, प्रति 100 ग्राम खाने योग्य हिस्से के हिसाब से।',
+      },
+      {
+        en: 'Covers energy, protein, fat, carbohydrate, fibre, iron, calcium, vitamin C, zinc, folate and phytate.',
+        hi: 'इसमें ऊर्जा, प्रोटीन, वसा, कार्बोहाइड्रेट, फ़ाइबर, आयरन, कैल्शियम, विटामिन C, ज़िंक, फ़ोलेट और फाइटेट शामिल हैं।',
+      },
+      {
+        en: 'BioThali uses a public transcription of the tables (nodef/ifct2017) and scales the per 100 g values to each serving.',
+        hi: 'BioThali तालिकाओं का एक सार्वजनिक प्रतिलेखन (nodef/ifct2017) इस्तेमाल करता है और प्रति 100 ग्राम मान हर परोस के हिसाब से बदलता है।',
       },
     ],
   },

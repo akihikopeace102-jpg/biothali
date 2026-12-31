@@ -1,6 +1,14 @@
 import { getFood } from '../data/foods';
 import { formatInr, formatMg } from '../data/i18n';
-import type { BeverageId, EfficiencyTier, FoodItem, MealAnalysis, MealInput } from '../types/nutrition';
+import {
+  MAX_SERVINGS,
+  MIN_SERVINGS,
+  type BeverageId,
+  type EfficiencyTier,
+  type FoodItem,
+  type MealAnalysis,
+  type MealInput,
+} from '../types/nutrition';
 
 /**
  * BioThali deterministic bioavailability engine.
@@ -51,6 +59,12 @@ type Blocker = MealAnalysis['activeBlockers'][number];
 type Booster = MealAnalysis['activeBoosters'][number];
 type Upgrade = NonNullable<MealAnalysis['cheapestUpgrade']>;
 
+export interface MealEntry {
+  food: FoodItem;
+  /** Multiplier against the food's default serving; 1 means one serving. */
+  servings: number;
+}
+
 interface CoreAnalysis {
   totalRawIronMg: number;
   hemeIronMg: number;
@@ -59,6 +73,12 @@ interface CoreAnalysis {
   totalProteinG: number;
   totalCalciumMg: number;
   totalCostInr: number;
+  totalEnergyKcal: number;
+  totalFatG: number;
+  totalCarbsG: number;
+  totalFiberG: number;
+  totalZincMg: number;
+  totalFolateUg: number;
   estAbsorbedMinMg: number;
   estAbsorbedMaxMg: number;
   estAbsorbedMidMg: number;
@@ -69,7 +89,7 @@ interface CoreAnalysis {
   activeBoosters: Booster[];
 }
 
-function safeNumber(value: number): number {
+function safeNumber(value: number | undefined): number {
   return typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : 0;
 }
 
@@ -86,20 +106,37 @@ export function resolvePrice(item: FoodItem, priceOverrides?: Record<string, num
 }
 
 /**
- * Resolve the foods on the plate plus the selected beverage.
- * Unknown IDs are ignored, duplicate IDs are counted once, and beverage-category
- * foods are only counted through `input.beverage` so they can never double-count.
+ * Normalise a servings value: default 1, rounded to 2 decimals, clamped to
+ * [MIN_SERVINGS, MAX_SERVINGS]. Non-finite, zero and negative values fall back
+ * to 1 so bad input can never wipe out a food or blow up the totals.
  */
-export function getMealItems(input: MealInput): FoodItem[] {
+export function normalizeServings(value: unknown): number {
+  if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0) return 1;
+  const rounded = Math.round(value * 100) / 100;
+  return Math.min(MAX_SERVINGS, Math.max(MIN_SERVINGS, rounded));
+}
+
+/** The servings multiplier for one item id in a meal (missing or invalid means 1). */
+export function getItemServings(input: MealInput, id: string): number {
+  return normalizeServings(input.servings?.[id]);
+}
+
+/**
+ * Resolve the foods on the plate plus the selected beverage, each with its
+ * servings multiplier. Unknown IDs are ignored, duplicate IDs are counted once,
+ * and beverage-category foods are only counted through `input.beverage` so they
+ * can never double-count.
+ */
+export function getMealEntries(input: MealInput): MealEntry[] {
   const seen = new Set<string>();
-  const items: FoodItem[] = [];
+  const entries: MealEntry[] = [];
 
   for (const id of input.foodIds) {
     if (typeof id !== 'string' || seen.has(id)) continue;
     const food = getFood(id);
     if (!food || food.category === 'beverage') continue;
     seen.add(id);
-    items.push(food);
+    entries.push({ food, servings: getItemServings(input, food.id) });
   }
 
   const beverage: BeverageId = input.beverage;
@@ -107,11 +144,16 @@ export function getMealItems(input: MealInput): FoodItem[] {
     const drink = getFood(beverage);
     if (drink && !seen.has(drink.id)) {
       seen.add(drink.id);
-      items.push(drink);
+      entries.push({ food: drink, servings: getItemServings(input, drink.id) });
     }
   }
 
-  return items;
+  return entries;
+}
+
+/** The foods alone, without their quantity, kept for existing callers. */
+export function getMealItems(input: MealInput): FoodItem[] {
+  return getMealEntries(input).map((entry) => entry.food);
 }
 
 function tierForPct(effectivePctMid: number): EfficiencyTier {
@@ -121,7 +163,7 @@ function tierForPct(effectivePctMid: number): EfficiencyTier {
 }
 
 function computeCore(input: MealInput): CoreAnalysis {
-  const items = getMealItems(input);
+  const entries = getMealEntries(input);
 
   let totalRawIronMg = 0;
   let hemeIronMg = 0;
@@ -130,12 +172,20 @@ function computeCore(input: MealInput): CoreAnalysis {
   let totalProteinG = 0;
   let totalCalciumMg = 0;
   let totalCostInr = 0;
+  let totalEnergyKcal = 0;
+  let totalFatG = 0;
+  let totalCarbsG = 0;
+  let totalFiberG = 0;
+  let totalZincMg = 0;
+  let totalFolateUg = 0;
 
   let worstPhytate: FoodItem['phytateLevel'] = 'none';
   let hasSproutable = false;
 
-  for (const item of items) {
-    const iron = safeNumber(item.ironMg);
+  for (const entry of entries) {
+    const item = entry.food;
+    const servings = entry.servings;
+    const iron = safeNumber(item.ironMg) * servings;
     totalRawIronMg += iron;
     if (item.ironType === 'mixed_heme') {
       // Conservative simplification for mixed animal dishes: 40% heme, 60% non-heme.
@@ -145,10 +195,16 @@ function computeCore(input: MealInput): CoreAnalysis {
       // 'non_heme' foods and tiny amounts in 'none' foods are all non-heme iron.
       nonHemeIronMg += iron;
     }
-    totalVitaminCMg += safeNumber(item.vitaminCMg);
-    totalProteinG += safeNumber(item.proteinG);
-    totalCalciumMg += safeNumber(item.calciumMg);
-    totalCostInr += resolvePrice(item, input.priceOverrides);
+    totalVitaminCMg += safeNumber(item.vitaminCMg) * servings;
+    totalProteinG += safeNumber(item.proteinG) * servings;
+    totalCalciumMg += safeNumber(item.calciumMg) * servings;
+    totalCostInr += resolvePrice(item, input.priceOverrides) * servings;
+    totalEnergyKcal += safeNumber(item.energyKcal) * servings;
+    totalFatG += safeNumber(item.fatG) * servings;
+    totalCarbsG += safeNumber(item.carbsG) * servings;
+    totalFiberG += safeNumber(item.fiberG) * servings;
+    totalZincMg += safeNumber(item.zincMg) * servings;
+    totalFolateUg += safeNumber(item.folateUg) * servings;
     if (PHYTATE_RANK[item.phytateLevel] > PHYTATE_RANK[worstPhytate]) {
       worstPhytate = item.phytateLevel;
     }
@@ -237,6 +293,12 @@ function computeCore(input: MealInput): CoreAnalysis {
     totalProteinG,
     totalCalciumMg,
     totalCostInr,
+    totalEnergyKcal,
+    totalFatG,
+    totalCarbsG,
+    totalFiberG,
+    totalZincMg,
+    totalFolateUg,
     estAbsorbedMinMg,
     estAbsorbedMaxMg,
     estAbsorbedMidMg,
@@ -281,7 +343,7 @@ function findCheapestUpgrade(input: MealInput, base: CoreAnalysis): Upgrade | nu
   const chai = getFood('chai');
   if (input.beverage === 'chai' && chai) {
     const gain = gainFrom(withBeverage(input, 'none'));
-    const saving = resolvePrice(chai, input.priceOverrides);
+    const saving = resolvePrice(chai, input.priceOverrides) * getItemServings(input, chai.id);
     const savingEn = saving > 0 ? ` and saves ₹${formatInr(saving)}` : '';
     const savingHi = saving > 0 ? ` और ₹${formatInr(saving)} बचेंगे` : '';
     candidates.push({
@@ -299,7 +361,7 @@ function findCheapestUpgrade(input: MealInput, base: CoreAnalysis): Upgrade | nu
   const coffee = getFood('coffee');
   if (input.beverage === 'coffee' && coffee) {
     const gain = gainFrom(withBeverage(input, 'none'));
-    const saving = resolvePrice(coffee, input.priceOverrides);
+    const saving = resolvePrice(coffee, input.priceOverrides) * getItemServings(input, coffee.id);
     const savingEn = saving > 0 ? ` and saves ₹${formatInr(saving)}` : '';
     const savingHi = saving > 0 ? ` और ₹${formatInr(saving)} बचेंगे` : '';
     candidates.push({

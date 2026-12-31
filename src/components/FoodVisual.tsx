@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { FoodCategory } from '../types/nutrition';
 
 /**
  * One cohesive set of minimal flat illustrations for all 22 foods in
@@ -617,21 +618,96 @@ function artwork(id: string): ReactNode {
   }
 }
 
+/**
+ * Category artwork for IFCT 2017 and custom foods that do not have their own
+ * illustration. Reuses the same flat shapes and palette as the core foods.
+ */
+function categoryArtwork(category: FoodCategory): ReactNode {
+  switch (category) {
+    case 'grain':
+      return artwork('rice_white');
+    case 'legume':
+      return artwork('toor_dal');
+    case 'green':
+      return artwork('palak');
+    case 'enhancer':
+      return artwork('lemon');
+    case 'vegetable':
+      return artwork('tomato_salad');
+    case 'fruit':
+      return artwork('guava');
+    case 'dairy':
+      return artwork('milk');
+    case 'animal':
+      return artwork('egg_boiled');
+    case 'fish':
+      return (
+        <>
+          <Plate />
+          <path d="M32 62 C42 44 72 44 86 60 C72 78 42 80 32 62 Z" fill={C.orange} />
+          <path d="M84 60 L104 46 L99 62 L104 78 Z" fill={C.orange} />
+          <path d="M42 58 C52 50 68 50 78 58" stroke={C.tomatoDark} strokeWidth="2.5" fill="none" strokeLinecap="round" />
+          <circle cx="64" cy="59" r="2.6" fill={C.coffee} />
+          <Leaf x={50} y={76} rotate={20} />
+        </>
+      );
+    case 'nut_seed':
+      return artwork('jaggery_til');
+    case 'fat':
+      return (
+        <>
+          <ellipse cx="64" cy="102" rx="32" ry="6" fill={C.shadow} />
+          <Bowl fill={C.steel} rim={C.white} />
+          <ellipse cx="64" cy="56" rx="28" ry="8" fill={C.lemon} />
+          <ellipse cx="64" cy="54" rx="22" ry="5.5" fill={C.lemonLight} />
+          <circle cx="56" cy="52" r="3" fill={C.white} opacity="0.7" />
+        </>
+      );
+    case 'spice':
+      return (
+        <>
+          <ellipse cx="64" cy="102" rx="32" ry="6" fill={C.shadow} />
+          <Bowl fill={C.steel} rim={C.white} />
+          <path d="M36 58 C40 42 52 38 64 38 C76 38 88 42 92 58 Z" fill={C.tomato} />
+          <path d="M44 54 C48 44 56 42 64 42 C72 42 80 44 84 54 Z" fill={C.orange} opacity="0.75" />
+          <Leaf x={64} y={38} rotate={-20} />
+        </>
+      );
+    case 'sweetener':
+      return artwork('jaggery_til');
+    case 'fortified_or_misc':
+      return artwork('poha');
+    case 'beverage':
+      return artwork('chai');
+    default:
+      return artwork('snack_generic');
+  }
+}
+
 export interface FoodVisualProps {
   id: string;
   name: string;
+  /** Used for IFCT and custom foods that have no dedicated illustration. */
+  category?: FoodCategory;
   className?: string;
   decorative?: boolean;
 }
 
 /**
- * Square flat food illustration on soft #F5F5F7. Falls back to a generic
- * packaged-snack packet for unknown live product ids so nothing ever breaks.
+ * Square flat food illustration on soft #F5F5F7. Known ids get their own art;
+ * IFCT and custom foods fall back to art for their food group; unknown ids
+ * without a category fall back to the generic snack packet so nothing breaks.
  */
-export function FoodVisual({ id, name, className, decorative = false }: FoodVisualProps) {
+export function FoodVisual({ id, name, category, className, decorative = false }: FoodVisualProps) {
   const labelProps = decorative
     ? { 'aria-hidden': true as const }
     : { role: 'img' as const, 'aria-label': name };
+
+  const content = hasFoodVisual(id)
+    ? artwork(id)
+    : category
+      ? categoryArtwork(category)
+      : artwork('snack_generic');
 
   return (
     <svg
@@ -643,7 +719,7 @@ export function FoodVisual({ id, name, className, decorative = false }: FoodVisu
     >
       {!decorative ? <title>{name}</title> : null}
       <rect width="128" height="128" rx="20" fill={C.bg} />
-      {artwork(id)}
+      {content}
     </svg>
   );
 }

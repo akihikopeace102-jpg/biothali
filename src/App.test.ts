@@ -39,12 +39,12 @@ describe('App smoke render', () => {
     expect(html).not.toContain('\u2014');
   });
 
-  it('renders the print-only summary with all seven source URLs', () => {
+  it('renders the print-only summary with all eight source URLs', () => {
     const html = renderApp();
     const printStart = html.indexOf('class="print-only"');
     expect(printStart).toBeGreaterThan(-1);
     const printHtml = html.slice(printStart);
-    expect(SOURCES).toHaveLength(7);
+    expect(SOURCES).toHaveLength(8);
     for (const source of SOURCES) {
       expect(printHtml).toContain(source.url);
     }

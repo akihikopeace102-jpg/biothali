@@ -1,18 +1,37 @@
 import { useMemo, useState } from 'react';
-import { Check } from 'lucide-react';
-import { PLATE_FOODS, getFood } from '../data/foods';
+import { Check, Minus, Plus, Search, X } from 'lucide-react';
+import {
+  BROWSE_CATEGORIES,
+  BROWSE_FOOD_COUNT,
+  searchFoods,
+  type BrowseCategory,
+} from '../data/foodLibrary';
+import { getFood } from '../data/foods';
 import { formatG, formatInr, formatMg, t, type TranslationKey } from '../data/i18n';
 import { BEFORE_AFTER_PRESETS, type MealPreset } from '../data/presets';
 import { SOURCES } from '../data/sources';
-import type {
-  BeverageId,
-  EfficiencyTier,
-  Language,
-  MealAnalysis,
-  MealInput,
+import {
+  MAX_SERVINGS,
+  MIN_SERVINGS,
+  type BeverageId,
+  type DietType,
+  type EfficiencyTier,
+  type FoodItem,
+  type Language,
+  type MealAnalysis,
+  type MealInput,
 } from '../types/nutrition';
-import { analyzeMeal, getMealItems, resolvePrice } from '../lib/bioavailability';
+import {
+  analyzeMeal,
+  getItemServings,
+  getMealEntries,
+  getMealItems,
+  normalizeServings,
+  resolvePrice,
+} from '../lib/bioavailability';
 import { sanitizePriceDigits } from '../lib/priceInput';
+import { formatServings, parseServingsDraft, sanitizeServingsInput } from '../lib/quantityInput';
+import { CustomFoodForm } from './CustomFoodForm';
 import { FoodVisual } from './FoodVisual';
 import { IronComparisonChart } from './IronComparisonChart';
 
@@ -20,7 +39,19 @@ interface MealLabProps {
   lang: Language;
   meal: MealInput;
   onChange: (next: MealInput) => void;
+  customFoods: FoodItem[];
+  onAddCustomFood: (food: FoodItem) => void;
+  onRemoveCustomFood: (id: string) => void;
 }
+
+const PAGE_SIZE = 24;
+
+const DIET_FILTERS: Array<{ id: DietType | 'all'; labelKey: TranslationKey }> = [
+  { id: 'all', labelKey: 'filterAll' },
+  { id: 'vegetarian', labelKey: 'filterVeg' },
+  { id: 'eggetarian', labelKey: 'filterEgg' },
+  { id: 'mixed', labelKey: 'filterNonVeg' },
+];
 
 const BEVERAGES: Array<{ id: BeverageId; labelKey: TranslationKey; hintKey: TranslationKey }> = [
   { id: 'none', labelKey: 'bevNone', hintKey: 'bevNoneHint' },
@@ -52,7 +83,13 @@ function samePlate(a: MealInput, b: MealInput): boolean {
   const sortedA = [...a.foodIds].sort();
   const sortedB = [...b.foodIds].sort();
   if (sortedA.length !== sortedB.length) return false;
-  return sortedA.every((id, index) => id === sortedB[index]);
+  if (!sortedA.every((id, index) => id === sortedB[index])) return false;
+  const ids = new Set<string>([...sortedA, ...(a.beverage !== 'none' ? [a.beverage] : [])]);
+  if (b.beverage !== 'none' && b.beverage !== a.beverage) return false;
+  for (const id of ids) {
+    if (getItemServings(a, id) !== getItemServings(b, id)) return false;
+  }
+  return true;
 }
 
 function tierLabel(lang: Language, tier: EfficiencyTier): string {
@@ -160,13 +197,33 @@ function HeroCard({ lang, preset, analysis, loaded, highlight = false, onLoad }:
  * visual food tiles, drink and prep toggles, hidden local price editing,
  * one comparison bar and one plain-language change.
  */
-export function MealLab({ lang, meal, onChange }: MealLabProps) {
+export function MealLab({
+  lang,
+  meal,
+  onChange,
+  customFoods,
+  onAddCustomFood,
+  onRemoveCustomFood,
+}: MealLabProps) {
   const [priceDrafts, setPriceDrafts] = useState<Record<string, string>>({});
+  const [servingDrafts, setServingDrafts] = useState<Record<string, string>>({});
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState<BrowseCategory>('all');
+  const [dietFilter, setDietFilter] = useState<DietType | 'all'>('all');
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const analysis = useMemo(() => analyzeMeal(meal), [meal]);
+  const entries = useMemo(() => getMealEntries(meal), [meal]);
   const items = useMemo(() => getMealItems(meal), [meal]);
-  const plateFoods = useMemo(() => items.filter((item) => item.category !== 'beverage'), [items]);
   const hasSproutable = useMemo(() => items.some((item) => item.canSproutOrSoak), [items]);
+
+  const results = useMemo(
+    () => searchFoods({ query, category, diet: dietFilter }),
+    [query, category, dietFilter, customFoods],
+  );
+  const visibleResults = results.slice(0, visibleCount);
+  const remainingResults = Math.max(0, results.length - visibleResults.length);
+  const libraryCount = BROWSE_FOOD_COUNT + customFoods.length;
 
   const beforePreset = BEFORE_AFTER_PRESETS[0];
   const afterPreset = BEFORE_AFTER_PRESETS[1];
@@ -196,26 +253,122 @@ export function MealLab({ lang, meal, onChange }: MealLabProps) {
     onChange(nextMeal);
   };
 
+  const withoutServing = (id: string, base: MealInput): MealInput => {
+    const nextServings: Record<string, number> = { ...(base.servings ?? {}) };
+    delete nextServings[id];
+    const nextMeal: MealInput = { ...base };
+    if (Object.keys(nextServings).length === 0) delete nextMeal.servings;
+    else nextMeal.servings = nextServings;
+    return nextMeal;
+  };
+
   const toggleFood = (id: string) => {
     if (meal.foodIds.includes(id)) {
-      update({ foodIds: meal.foodIds.filter((foodId) => foodId !== id) });
+      const nextMeal = withoutServing(id, {
+        ...meal,
+        foodIds: meal.foodIds.filter((foodId) => foodId !== id),
+      });
+      onChange(nextMeal);
     } else {
       update({ foodIds: [...meal.foodIds, id] });
     }
   };
 
   const clearPlate = () => {
-    update({ foodIds: [] });
+    let nextMeal: MealInput = { ...meal, foodIds: [] };
+    for (const id of meal.foodIds) nextMeal = withoutServing(id, nextMeal);
+    onChange(nextMeal);
+  };
+
+  const clearServingDraft = (id: string) => {
+    setServingDrafts((prev) => {
+      if (!(id in prev)) return prev;
+      const next = { ...prev };
+      delete next[id];
+      return next;
+    });
+  };
+
+  const setServings = (id: string, value: number) => {
+    const normalized = normalizeServings(value);
+    const current = normalizeServings(meal.servings?.[id]);
+    if (normalized === current) return;
+    const nextServings: Record<string, number> = { ...(meal.servings ?? {}) };
+    if (normalized === 1) delete nextServings[id];
+    else nextServings[id] = normalized;
+    const nextMeal: MealInput = { ...meal };
+    if (Object.keys(nextServings).length === 0) delete nextMeal.servings;
+    else nextMeal.servings = nextServings;
+    onChange(nextMeal);
+  };
+
+  const stepServings = (id: string, delta: number) => {
+    const current = normalizeServings(meal.servings?.[id]);
+    const next = Math.min(MAX_SERVINGS, Math.max(MIN_SERVINGS, Math.round((current + delta) * 100) / 100));
+    clearServingDraft(id);
+    setServings(id, next);
+  };
+
+  const setServingText = (id: string, raw: string) => {
+    const cleaned = sanitizeServingsInput(raw);
+    setServingDrafts((prev) => ({ ...prev, [id]: cleaned }));
+    const parsed = parseServingsDraft(cleaned);
+    if (parsed !== null && parsed >= MIN_SERVINGS && parsed <= MAX_SERVINGS) {
+      setServings(id, parsed);
+    }
+  };
+
+  const commitServingText = (id: string) => {
+    const draft = servingDrafts[id];
+    if (draft !== undefined) {
+      const parsed = parseServingsDraft(draft);
+      if (parsed !== null && parsed > 0) setServings(id, parsed);
+    }
+    clearServingDraft(id);
+  };
+
+  const removeEntry = (food: FoodItem) => {
+    if (food.category === 'beverage') {
+      clearServingDraft(food.id);
+      const nextMeal = withoutServing(food.id, { ...meal, beverage: 'none' });
+      onChange(nextMeal);
+      return;
+    }
+    clearServingDraft(food.id);
+    toggleFood(food.id);
+  };
+
+  const handleAddCustomFood = (food: FoodItem) => {
+    onAddCustomFood(food);
+    if (!meal.foodIds.includes(food.id)) {
+      update({ foodIds: [...meal.foodIds, food.id] });
+    }
   };
 
   const loadPreset = (preset: MealPreset) => {
     setPriceDrafts({});
+    setServingDrafts({});
     onChange({
       foodIds: [...preset.meal.foodIds],
       beverage: preset.meal.beverage,
       prepMethod: preset.meal.prepMethod,
       ...(meal.priceOverrides ? { priceOverrides: { ...meal.priceOverrides } } : {}),
     });
+  };
+
+  const changeQuery = (value: string) => {
+    setQuery(value);
+    setVisibleCount(PAGE_SIZE);
+  };
+
+  const changeCategory = (value: BrowseCategory) => {
+    setCategory(value);
+    setVisibleCount(PAGE_SIZE);
+  };
+
+  const changeDietFilter = (value: DietType | 'all') => {
+    setDietFilter(value);
+    setVisibleCount(PAGE_SIZE);
   };
 
   const setPriceDigits = (id: string, raw: string) => {
@@ -343,63 +496,175 @@ export function MealLab({ lang, meal, onChange }: MealLabProps) {
 
           <div className="mt-10 grid items-start gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-8">
             <div>
-              <div className="grid grid-cols-2 gap-2.5 min-[430px]:grid-cols-3 sm:gap-3 lg:grid-cols-4">
-                {PLATE_FOODS.map((food) => {
-                  const selected = meal.foodIds.includes(food.id);
-                  const price = resolvePrice(food, meal.priceOverrides);
-                  const meta = t(lang, 'foodChipMeta', {
-                    iron: formatMg(food.ironMg, 1),
-                    price: formatInr(price),
-                  });
-                  return (
-                    <button
-                      key={food.id}
-                      type="button"
-                      aria-pressed={selected}
-                      aria-label={`${food.name[lang]}, ${meta}`}
-                      title={food.note[lang]}
-                      onClick={() => toggleFood(food.id)}
-                      className={`flex w-full flex-col rounded-2xl bg-white p-2 text-left transition-shadow ${
-                        selected
-                          ? 'ring-2 ring-leaf'
-                          : 'ring-1 ring-black/[0.04] hover:ring-black/[0.12]'
-                      }`}
+              <div className="rounded-3xl bg-white p-5 sm:p-6">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="text-base font-semibold tracking-tight text-ink">
+                    {t(lang, 'pickerTitle')}
+                  </h3>
+                  <span className="text-xs text-ink-muted tabular-nums" role="status" aria-live="polite">
+                    {t(lang, 'searchResultsCount', { count: results.length })}
+                  </span>
+                </div>
+                <p className="mt-1 max-w-[56ch] text-xs leading-relaxed text-ink-muted break-anywhere">
+                  {t(lang, 'pickerBody', { count: libraryCount })}
+                </p>
+
+                <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+                  <div className="relative min-w-0 flex-1">
+                    <label htmlFor="food-search" className="sr-only">
+                      {t(lang, 'searchLabel')}
+                    </label>
+                    <Search
+                      className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
+                      aria-hidden="true"
+                    />
+                    <input
+                      id="food-search"
+                      type="search"
+                      value={query}
+                      onChange={(event) => changeQuery(event.target.value)}
+                      placeholder={t(lang, 'searchPlaceholder')}
+                      autoComplete="off"
+                      className="w-full rounded-full bg-subtle py-2.5 pl-9 pr-10 text-sm font-medium text-ink placeholder:text-ink-muted/80"
+                    />
+                    {query ? (
+                      <button
+                        type="button"
+                        onClick={() => changeQuery('')}
+                        aria-label={t(lang, 'searchClearAria')}
+                        className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-ink-muted transition-colors hover:bg-white hover:text-ink"
+                      >
+                        <X className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    ) : null}
+                  </div>
+                  <div>
+                    <label htmlFor="food-diet" className="sr-only">
+                      {t(lang, 'builderFilterLabel')}
+                    </label>
+                    <select
+                      id="food-diet"
+                      value={dietFilter}
+                      onChange={(event) => changeDietFilter(event.target.value as DietType | 'all')}
+                      className="w-full rounded-full bg-subtle px-3 py-2.5 text-xs font-medium text-ink sm:w-auto"
                     >
-                      <span className="relative block overflow-hidden rounded-xl">
-                        <FoodVisual
-                          id={food.id}
-                          name={food.name[lang]}
-                          decorative
-                          className="block aspect-square w-full rounded-xl"
-                        />
-                        {selected ? (
-                          <span className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-leaf text-white shadow-sm">
-                            <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />
-                          </span>
-                        ) : null}
-                      </span>
-                      <span className="mt-2 px-1 text-[13px] font-medium leading-snug text-ink break-anywhere">
-                        {shortFoodName(food.name[lang])}
-                      </span>
-                      <span className="mt-0.5 px-1 text-[11px] leading-snug text-ink-muted tabular-nums break-anywhere">
-                        {meta}
-                      </span>
-                    </button>
-                  );
-                })}
+                      {DIET_FILTERS.map((option) => (
+                        <option key={option.id} value={option.id}>
+                          {t(lang, option.labelKey)}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div
+                  className="mt-3 flex flex-wrap gap-1.5"
+                  role="group"
+                  aria-label={t(lang, 'customFoodCategory')}
+                >
+                  {BROWSE_CATEGORIES.map((item) => {
+                    const active = category === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => changeCategory(item.id)}
+                        className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                          active
+                            ? 'bg-leaf text-white'
+                            : 'bg-subtle text-ink-muted hover:text-ink'
+                        }`}
+                      >
+                        {t(lang, item.labelKey)}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {visibleResults.length === 0 ? (
+                  <p className="mt-5 rounded-2xl bg-subtle p-4 text-sm leading-relaxed text-ink-muted break-anywhere">
+                    {t(lang, 'searchNoResults', { query: query.trim() || '...' })}
+                  </p>
+                ) : (
+                  <ul className="mt-4 grid grid-cols-2 gap-2.5 min-[430px]:grid-cols-3 sm:gap-3 lg:grid-cols-4">
+                    {visibleResults.map((food) => {
+                      const selected = meal.foodIds.includes(food.id);
+                      const price = resolvePrice(food, meal.priceOverrides);
+                      const meta = t(lang, 'foodChipMeta', {
+                        iron: formatMg(food.ironMg, 1),
+                        price: formatInr(price),
+                      });
+                      return (
+                        <li key={food.id}>
+                          <button
+                            type="button"
+                            aria-pressed={selected}
+                            aria-label={`${food.name[lang]}, ${meta}`}
+                            title={`${food.servingLabel[lang]}. ${food.note[lang]}`}
+                            onClick={() => toggleFood(food.id)}
+                            className={`flex h-full w-full flex-col rounded-2xl bg-subtle p-2 text-left transition-shadow ${
+                              selected
+                                ? 'ring-2 ring-leaf'
+                                : 'ring-1 ring-black/[0.04] hover:ring-black/[0.12]'
+                            }`}
+                          >
+                            <span className="relative block overflow-hidden rounded-xl">
+                              <FoodVisual
+                                id={food.id}
+                                name={food.name[lang]}
+                                category={food.category}
+                                decorative
+                                className="block aspect-square w-full rounded-xl"
+                              />
+                              {selected ? (
+                                <span className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-leaf text-white shadow-sm">
+                                  <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />
+                                </span>
+                              ) : null}
+                            </span>
+                            <span className="mt-2 line-clamp-2 px-1 text-[13px] font-medium leading-snug text-ink break-anywhere">
+                              {food.name[lang]}
+                            </span>
+                            <span className="mt-0.5 px-1 text-[11px] leading-snug text-ink-muted tabular-nums break-anywhere">
+                              {meta}
+                            </span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+
+                {remainingResults > 0 ? (
+                  <button
+                    type="button"
+                    className="btn-secondary mt-4 w-full"
+                    onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+                  >
+                    {t(lang, 'searchShowMore', { remaining: remainingResults })}
+                  </button>
+                ) : null}
+
+                <CustomFoodForm
+                  lang={lang}
+                  customFoods={customFoods}
+                  onAdd={handleAddCustomFood}
+                  onRemove={onRemoveCustomFood}
+                />
               </div>
 
               <div className="mt-4 rounded-3xl bg-white p-5 sm:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
                     <h3 className="text-sm font-semibold text-ink">{t(lang, 'selectedTitle')}</h3>
-                    {plateFoods.length === 0 ? (
+                    {entries.length === 0 ? (
                       <p className="mt-1 text-sm leading-relaxed text-ink-muted break-anywhere">
                         {t(lang, 'selectedEmpty')}
                       </p>
                     ) : (
-                      <p className="mt-1 text-sm leading-relaxed text-ink-muted break-anywhere">
-                        {plateFoods.map((food) => shortFoodName(food.name[lang])).join(', ')}
+                      <p className="mt-1 text-xs leading-relaxed text-ink-muted break-anywhere">
+                        {t(lang, 'servingsHint')}
                       </p>
                     )}
                   </div>
@@ -415,14 +680,99 @@ export function MealLab({ lang, meal, onChange }: MealLabProps) {
                   ) : null}
                 </div>
 
-                {plateFoods.length > 0 ? (
+                {entries.length > 0 ? (
+                  <ul className="mt-3 divide-y divide-black/[0.06] border-t border-black/[0.06]">
+                    {entries.map(({ food, servings }) => {
+                      const price = resolvePrice(food, meal.priceOverrides);
+                      const scaledIron = food.ironMg * servings;
+                      const scaledPrice = price * servings;
+                      const draft = servingDrafts[food.id];
+                      const inputValue = draft !== undefined ? draft : formatServings(servings);
+                      return (
+                        <li key={food.id} className="py-3">
+                          <div className="flex items-center gap-3">
+                            <div className="h-11 w-11 shrink-0 overflow-hidden rounded-xl">
+                              <FoodVisual
+                                id={food.id}
+                                name={food.name[lang]}
+                                category={food.category}
+                                decorative
+                                className="block h-full w-full rounded-xl"
+                              />
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <p className="text-sm font-medium leading-snug text-ink break-anywhere">
+                                {shortFoodName(food.name[lang])}
+                              </p>
+                              <p className="mt-0.5 text-xs leading-snug text-ink-muted break-anywhere">
+                                {food.servingLabel[lang]}
+                              </p>
+                              <p className="mt-0.5 text-[11px] leading-snug text-ink-muted tabular-nums break-anywhere">
+                                {t(lang, 'foodChipMeta', {
+                                  iron: formatMg(scaledIron, 2),
+                                  price: formatInr(scaledPrice),
+                                })}
+                              </p>
+                            </div>
+                            <div className="flex shrink-0 flex-col items-end gap-1">
+                              <div className="flex items-center gap-1">
+                                <button
+                                  type="button"
+                                  onClick={() => stepServings(food.id, -0.5)}
+                                  disabled={servings <= MIN_SERVINGS}
+                                  aria-label={t(lang, 'decreaseFoodAria', { food: food.name[lang] })}
+                                  className="flex h-7 w-7 items-center justify-center rounded-full bg-subtle text-ink transition-colors hover:bg-leaf-soft disabled:opacity-40"
+                                >
+                                  <Minus className="h-3.5 w-3.5" aria-hidden="true" />
+                                </button>
+                                <input
+                                  type="text"
+                                  inputMode="decimal"
+                                  autoComplete="off"
+                                  value={inputValue}
+                                  onChange={(event) => setServingText(food.id, event.target.value)}
+                                  onBlur={() => commitServingText(food.id)}
+                                  onFocus={(event) => event.target.select()}
+                                  aria-label={t(lang, 'servingsAria', { food: food.name[lang] })}
+                                  className="w-12 rounded-lg bg-subtle px-1 py-1 text-center text-xs font-semibold text-ink tabular-nums"
+                                />
+                                <button
+                                  type="button"
+                                  onClick={() => stepServings(food.id, 0.5)}
+                                  disabled={servings >= MAX_SERVINGS}
+                                  aria-label={t(lang, 'increaseFoodAria', { food: food.name[lang] })}
+                                  className="flex h-7 w-7 items-center justify-center rounded-full bg-subtle text-ink transition-colors hover:bg-leaf-soft disabled:opacity-40"
+                                >
+                                  <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => removeEntry(food)}
+                                  aria-label={t(lang, 'removeFoodAria', { food: food.name[lang] })}
+                                  className="ml-0.5 flex h-7 w-7 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-alert-soft hover:text-alert"
+                                >
+                                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                                </button>
+                              </div>
+                              <span className="pr-8 text-[10px] text-ink-muted">
+                                {t(lang, 'servingsUnit')}
+                              </span>
+                            </div>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ) : null}
+
+                {entries.length > 0 ? (
                   <details className="mt-4 border-t border-black/[0.06] pt-4">
                     <summary className="text-sm font-medium text-leaf">{t(lang, 'editPrices')}</summary>
                     <p className="mt-2 text-xs leading-relaxed text-ink-muted break-anywhere">
                       {t(lang, 'editPricesHint')}
                     </p>
                     <ul className="mt-2 divide-y divide-black/[0.06]">
-                      {plateFoods.map((food) => {
+                      {entries.map(({ food }) => {
                         const override = meal.priceOverrides?.[food.id];
                         const isOverridden = override !== undefined && override !== food.defaultPriceInr;
                         const draft = priceDrafts[food.id];
@@ -639,6 +989,60 @@ export function MealLab({ lang, meal, onChange }: MealLabProps) {
                   {t(lang, 'resultNaHint')}
                 </p>
               ) : null}
+
+              <div className="mt-5 border-t border-black/[0.06] pt-4">
+                <h4 className="text-xs font-semibold text-ink-muted">{t(lang, 'resultAlsoTitle')}</h4>
+                <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-2.5 min-[400px]:grid-cols-3">
+                  <div>
+                    <dt className="text-[11px] text-ink-muted">{t(lang, 'resultProteinLabel')}</dt>
+                    <dd className="text-sm font-semibold text-ink tabular-nums">
+                      {formatG(analysis.totalProteinG, 1)} g
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[11px] text-ink-muted">{t(lang, 'resultEnergyLabel')}</dt>
+                    <dd className="text-sm font-semibold text-ink tabular-nums">
+                      {formatG(analysis.totalEnergyKcal, 0)}{' '}
+                      <span className="text-[11px] font-normal text-ink-muted">
+                        {t(lang, 'resultEnergyUnit')}
+                      </span>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[11px] text-ink-muted">{t(lang, 'resultVitCLabel')}</dt>
+                    <dd className="text-sm font-semibold text-ink tabular-nums">
+                      {formatMg(analysis.totalVitaminCMg, 1)} mg
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[11px] text-ink-muted">{t(lang, 'resultCalciumLabel')}</dt>
+                    <dd className="text-sm font-semibold text-ink tabular-nums">
+                      {formatG(analysis.totalCalciumMg, 0)} mg
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[11px] text-ink-muted">{t(lang, 'resultFiberLabel')}</dt>
+                    <dd className="text-sm font-semibold text-ink tabular-nums">
+                      {formatG(analysis.totalFiberG, 1)} g
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[11px] text-ink-muted">{t(lang, 'resultZincLabel')}</dt>
+                    <dd className="text-sm font-semibold text-ink tabular-nums">
+                      {formatMg(analysis.totalZincMg, 1)} mg
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[11px] text-ink-muted">{t(lang, 'resultFolateLabel')}</dt>
+                    <dd className="text-sm font-semibold text-ink tabular-nums">
+                      {formatG(analysis.totalFolateUg, 0)}{' '}
+                      <span className="text-[11px] font-normal text-ink-muted">
+                        {t(lang, 'resultMcgUnit')}
+                      </span>
+                    </dd>
+                  </div>
+                </dl>
+              </div>
 
               <div className="mt-5 rounded-2xl bg-leaf-soft p-4">
                 <h4 className="text-sm font-semibold text-ink">{t(lang, 'upgradeTitle')}</h4>

@@ -39,3 +39,37 @@ describe('exportText: WhatsApp and SMS share text', () => {
     expect(text).not.toContain('undefined');
   });
 });
+
+
+describe('exportText: quantities and wider nutrition', () => {
+  it('shows a quantity suffix and scaled iron and price when servings change', () => {
+    const doubled = { ...beforeMeal, servings: { toor_dal: 2 } };
+    const text = formatMealShareText('en', doubled, analyzeMeal(doubled));
+    // Toor dal is ₹12 and 1.80 mg at one serving.
+    expect(text).toContain('- Toor/Arhar Dal (1 katori cooked) x2: 3.60 mg iron, ₹24');
+    expect(text).not.toContain('x1:');
+    expect(text).toContain('Protein');
+    expect(text).toContain('Energy');
+    expect(text).toContain('Fibre');
+    expect(text).toContain('Folate');
+    expect(text).toContain('IFCT 2017');
+    expect(text).not.toContain('NaN');
+    expect(text).not.toContain('undefined');
+  });
+
+  it('includes wider plan nutrients in both languages', () => {
+    const plan = optimizeDailyPlan(110, 'vegetarian', 'adolescent_girl');
+    const en = formatPlanShareText('en', plan, 'Adolescent girl');
+    const hi = formatPlanShareText('hi', plan, 'किशोरी');
+    for (const text of [en, hi]) {
+      expect(text).toContain('IFCT 2017 (ICMR-NIN)');
+      expect(text).not.toContain('NaN');
+      expect(text).not.toContain('undefined');
+    }
+    expect(en).toContain('Energy');
+    expect(en).toContain('Calcium');
+    expect(en).toContain('Vitamin C');
+    expect(hi).toContain('ऊर्जा');
+    expect(hi).toContain('कैल्शियम');
+  });
+});

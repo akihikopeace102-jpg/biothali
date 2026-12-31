@@ -30,7 +30,7 @@ export const en = {
   footerPrivacy:
     'No account, no ads, no tracking. Your plate stays in this browser. Network calls happen only for fonts and when you check a packaged snack.',
   footerCredits:
-    'Sources: PIB India, FAO SOFI 2025, NIH StatPearls, PMC9219084, Hurrell and Egli review summary, Open Food Facts.',
+    'Sources: PIB India, FAO SOFI 2025, NIH StatPearls, PMC9219084, Hurrell and Egli review summary, IFCT 2017 (ICMR-NIN), Open Food Facts.',
   footerSourcesCta: 'Sources and method',
   footerMedicalShort:
     'For learning only. These are estimates, not a diagnosis or a substitute for prescribed IFA tablets.',
@@ -76,7 +76,7 @@ export const en = {
   // Your Plate: builder
   builderTitle: 'Choose foods',
   builderBody:
-    'Tap to add or remove. Portions are typical servings. Prices are illustrative and can be edited.',
+    'Search 560+ Indian foods, add them to your plate, and change the servings to match what you really eat. Portions and prices are illustrative and can be edited.',
   builderFilterLabel: 'Show foods for',
   filterAll: 'All',
   filterVeg: 'Vegetarian',
@@ -86,9 +86,28 @@ export const en = {
   categoryLegume: 'Dals and legumes',
   categoryGreen: 'Greens',
   categoryEnhancer: 'Vitamin C',
-  categoryAnimal: 'Egg and chicken',
-  categoryMisc: 'Snack',
+  categoryAnimal: 'Egg and meat',
+  categoryMisc: 'Other foods',
   categoryBeverage: 'Drinks',
+  categoryAll: 'All foods',
+  categoryVegetable: 'Vegetables',
+  categoryFruit: 'Fruits',
+  categoryDairy: 'Milk and dairy',
+  categoryFish: 'Fish and seafood',
+  categoryNutSeed: 'Nuts and seeds',
+  categoryFat: 'Oils and fats',
+  categorySpice: 'Spices and masala',
+  categorySweetener: 'Sugar and jaggery',
+  pickerTitle: 'Find any Indian food',
+  pickerBody:
+    'Search {count} foods: IFCT 2017 composition data and everyday staples. Tap a food to add it, then change the servings to match what you eat.',
+  searchLabel: 'Search foods',
+  searchPlaceholder: 'Try aloo, palak, dal, paneer, poha, banana',
+  searchClear: 'Clear',
+  searchClearAria: 'Clear food search',
+  searchResultsCount: '{count} foods',
+  searchNoResults: 'No foods match "{query}". Try another spelling, or add it as your own food below.',
+  searchShowMore: 'Show more foods ({remaining} left)',
   foodChipMeta: '{iron} mg iron, ₹{price}',
   selectedTitle: 'On your plate',
   selectedEmpty: 'Your plate is empty. Tap a food below, or pick a plate above.',
@@ -100,14 +119,50 @@ export const en = {
   clearPlate: 'Clear plate',
   clearPlateAria: 'Remove all foods from the plate',
   foodsFootnote:
-    'Portion nutrition and prices are illustrative estimates, not lab measurements. Edit prices to match your market.',
+    'IFCT 2017 values come from ICMR-NIN composition tables, scaled to each serving. Curated staples, custom foods and prices are illustrative estimates, not lab measurements. Edit prices to match your market.',
   foodTimes: 'x{count}',
-  decreaseFoodAria: 'One fewer serving of {food}',
-  increaseFoodAria: 'One more serving of {food}',
+  servingsAria: 'Servings of {food}',
+  servingsUnit: 'servings',
+  servingsHint: 'Change the number of servings to match what you really eat. One serving is shown under each food.',
+  decreaseFoodAria: 'Half a serving less of {food}',
+  increaseFoodAria: 'Half a serving more of {food}',
   editPrices: 'Edit local prices',
-  editPricesHint: 'Prices are illustrative. Change any item to match your local market.',
+  editPricesHint: 'Prices are per serving and illustrative. Change any item to match your local market.',
   editPricesDone: 'Done',
   editPricesEmpty: 'Add a food to edit its price.',
+  customFoodsTitle: 'Add a food that is not listed',
+  customFoodsIntro:
+    'Home dishes like idli, dosa, curd or a family recipe are not in the tables. Add one here with values from a packet, a recipe or your own estimate. It stays in this browser.',
+  customFoodNameLabel: 'Food name',
+  customFoodNamePlaceholder: 'Idli, dosa, homemade curd',
+  customFoodServingLabel: 'One serving, described',
+  customFoodServingPlaceholder: '1 katori (150 g)',
+  customFoodCategory: 'Food group',
+  customFoodDiet: 'Food type',
+  customDietVeg: 'Vegetarian',
+  customDietEgg: 'Vegetarian + egg',
+  customDietNonVeg: 'Non-veg',
+  customFoodNutrientsTitle: 'Values for one serving',
+  customFoodIron: 'Iron (mg)',
+  customFoodProtein: 'Protein (g)',
+  customFoodVitaminC: 'Vitamin C (mg)',
+  customFoodCalcium: 'Calcium (mg)',
+  customFoodEnergy: 'Energy (kcal)',
+  customFoodFiber: 'Fibre (g)',
+  customFoodPrice: 'Price (₹)',
+  customFoodPhytate: 'Phytate (iron blocker)',
+  phytateNone: 'None',
+  phytateLow: 'Low',
+  phytateModerate: 'Moderate',
+  phytateHigh: 'High',
+  customFoodSubmit: 'Add food to plate',
+  customFoodErrorName: 'Add a food name first.',
+  customFoodErrorValues: 'Add at least one nutrient value or a price.',
+  customFoodAdded: '{name} added to your foods and to the plate.',
+  customFoodListTitle: 'Your added foods',
+  customFoodRemove: 'Remove',
+  customFoodRemoveAria: 'Remove custom food {food}',
+  customFoodNote: 'Saved only in this browser. Values are your own estimates.',
 
   // Beverage and prep
   beverageTitle: 'Drink',
@@ -147,6 +202,13 @@ export const en = {
   resultProteinLabel: 'Protein',
   resultVitCLabel: 'Vitamin C',
   resultCalciumLabel: 'Calcium',
+  resultEnergyLabel: 'Energy',
+  resultFiberLabel: 'Fibre',
+  resultFolateLabel: 'Folate',
+  resultZincLabel: 'Zinc',
+  resultAlsoTitle: 'Also on this plate',
+  resultEnergyUnit: 'kcal',
+  resultMcgUnit: 'mcg',
   resultHemeLabel: 'Heme iron',
   resultNonHemeLabel: 'Non-heme iron',
   resultHelpersTitle: 'Helpers active',
@@ -196,7 +258,7 @@ export const en = {
   budgetEyebrow: 'Three meals, one budget',
   budgetTitle: 'Daily Meals Under ₹{budget}',
   budgetBody:
-    'Set a daily food budget. BioThali picks breakfast, lunch and dinner that fit and give you the most absorbable iron for that money.',
+    'Set a daily food budget. BioThali picks breakfast, lunch and dinner that fit and gives you the most balanced day for that money: iron, protein, calcium, vitamin C, fibre and energy. These are starting points you can change, not a fixed diet.',
   budgetSliderLabel: 'Daily food budget',
   budgetPerDay: 'per day',
   budgetQuickLabel: 'Quick set',
@@ -226,7 +288,9 @@ export const en = {
   budgetMealsTitle: 'Your three meals',
   budgetHowTitle: 'How these meals are picked',
   budgetHowBody:
-    'BioThali checks every breakfast, lunch and dinner combination that fits your budget. It scores each one by absorbed iron, protein up to 55 g, and variety across grains and dals. Dals and millets use free soaking or sprouting. If even the cheapest three-meal combination costs more than your budget, it still shows it with a clear warning.',
+    'BioThali checks every breakfast, lunch and dinner combination that fits your budget. It scores each one on absorbed iron, protein, calcium, vitamin C, fibre, energy and variety across grains and dals, not on iron alone. Dals and millets use free soaking or sprouting. If even the cheapest three-meal combination costs more than your budget, it still shows it with a clear warning.',
+  budgetFlexNote:
+    'These three meals are a starting point, not a rule. Open any meal in Your Plate to swap foods or change servings to match what you actually eat.',
   budgetBreakfast: 'Breakfast',
   budgetLunch: 'Lunch',
   budgetDinner: 'Dinner',
@@ -362,10 +426,14 @@ export const en = {
   exportPlanAbsorbed: 'Estimated absorbed iron per day',
   exportPlanRaw: 'Total iron per day',
   exportPlanProtein: 'Protein per day',
+  exportMealNutrients:
+    'Protein {protein} g | Energy {energy} kcal | Fibre {fiber} g | Calcium {calcium} mg | Vitamin C {vitC} mg | Folate {folate} mcg',
+  exportPlanNutrients:
+    'Protein {protein} g | Energy {energy} kcal | Fibre {fiber} g | Calcium {calcium} mg | Vitamin C {vitC} mg',
   exportDisclaimer:
     'Directional estimates for learning about meals only. Not a diagnosis or a substitute for prescribed IFA tablets. Keep following your doctor\'s advice.',
   exportSourceLine:
-    'Sources: PIB NFHS-5 (2022), PIB (2025), FAO SOFI 2025, NIH StatPearls, PMC9219084, Open Food Facts.',
+    'Sources: PIB NFHS-5 (2022), PIB (2025), FAO SOFI 2025, NIH StatPearls, PMC9219084, IFCT 2017 (ICMR-NIN), Open Food Facts.',
   exportThanks: 'Made with BioThali. Eat the same food. Absorb more iron.',
   exportEmptyPlate: 'Nothing added yet',
   exportProfile: 'Planning profile',
@@ -393,12 +461,14 @@ export const en = {
   evidenceMethod7:
     'Rupee value divides plate cost by absorbed half-milligram steps: cost divided by (absorbed mg divided by 0.5). One easy change tests each missing Vitamin C food and removing chai or coffee, then picks the largest gain per rupee.',
   evidenceMethod8:
-    'Daily meals: every valid breakfast, lunch and dinner combination within budget is scored as absorbed mg x 10 + min(protein g, 55) x 0.25 + up to 1.5 variety points. Ties keep a fixed order, so the result is deterministic.',
+    'Daily meals: every valid breakfast, lunch and dinner combination within budget is scored on capped shares of absorbed iron (up to 1.15x its planning reference), protein (1.05x), calcium, vitamin C, fibre and energy, plus up to 1.5 variety points. Ties keep a fixed order, so the result is deterministic.',
   evidenceMethod9:
     'Timing: meals ring from 1 hour before to 2 hours after. An IFA tablet rings from 2 hours before to 2 hours after. Rings merge, and gaps of 20 minutes or more inside 06:00 to 22:30 are shown as quieter windows.',
+  evidenceMethod10:
+    'Food library and servings: the picker searches 542 IFCT 2017 foods (ICMR-NIN) plus curated cooked staples. IFCT values are per 100 g scaled to the default serving. Changing the servings multiplier scales every nutrient and the price of that item. Custom foods are estimates you enter and stay in this browser.',
   evidenceMethodsTitle: 'Method notes',
   evidenceDataNote:
-    'Portion nutrition and prices are illustrative estimates. Prices are editable in Your Plate. Open Food Facts values are contributed data and may be incomplete.',
+    'IFCT 2017 foods use composition values per 100 g scaled to the serving shown. Curated home-cooked staples, custom foods and prices are illustrative estimates. Prices are editable in Your Plate. Open Food Facts values are contributed data and may be incomplete.',
 } as const;
 
 export type TranslationKey = keyof typeof en;
@@ -426,7 +496,7 @@ export const hi: Record<TranslationKey, string> = {
   footerPrivacy:
     'न खाता, न विज्ञापन, न ट्रैकिंग। आपकी थाली इसी ब्राउज़र में रहती है। नेटवर्क सिर्फ़ फ़ॉन्ट के लिए और तब इस्तेमाल होता है जब आप पैकेट वाला स्नैक जाँचते हैं।',
   footerCredits:
-    'स्रोत: PIB India, FAO SOFI 2025, NIH StatPearls, PMC9219084, Hurrell और Egli समीक्षा सार, Open Food Facts।',
+    'स्रोत: PIB India, FAO SOFI 2025, NIH StatPearls, PMC9219084, Hurrell और Egli समीक्षा सार, IFCT 2017 (ICMR-NIN), Open Food Facts।',
   footerSourcesCta: 'स्रोत और तरीका',
   footerMedicalShort:
     'सिर्फ़ सीखने के लिए। ये अनुमान हैं, निदान नहीं और डॉक्टर की बताई IFA गोलियों का विकल्प नहीं।',
@@ -472,7 +542,7 @@ export const hi: Record<TranslationKey, string> = {
   // Your Plate: builder
   builderTitle: 'खाना चुनें',
   builderBody:
-    'जोड़ने या हटाने के लिए टैप करें। मात्रा आम परोस की है। कीमतें अनुमानित हैं और बदली जा सकती हैं।',
+    '560+ भारतीय खाने खोजें, उन्हें अपनी थाली में जोड़ें और परोस उतनी बदलें जितनी आप सच में खाते हैं। मात्रा और कीमतें अनुमानित हैं और बदली जा सकती हैं।',
   builderFilterLabel: 'कौन से खाने दिखाएँ',
   filterAll: 'सभी',
   filterVeg: 'शाकाहारी',
@@ -482,9 +552,28 @@ export const hi: Record<TranslationKey, string> = {
   categoryLegume: 'दालें और फलियाँ',
   categoryGreen: 'साग',
   categoryEnhancer: 'विटामिन C',
-  categoryAnimal: 'अंडा और चिकन',
-  categoryMisc: 'स्नैक',
+  categoryAnimal: 'अंडा और मांस',
+  categoryMisc: 'अन्य खाने',
   categoryBeverage: 'पेय',
+  categoryAll: 'सभी खाने',
+  categoryVegetable: 'सब्ज़ियाँ',
+  categoryFruit: 'फल',
+  categoryDairy: 'दूध और दुग्ध उत्पाद',
+  categoryFish: 'मछली और समुद्री भोजन',
+  categoryNutSeed: 'मेवे और बीज',
+  categoryFat: 'तेल और वसा',
+  categorySpice: 'मसाले',
+  categorySweetener: 'चीनी और गुड़',
+  pickerTitle: 'कोई भी भारतीय खाना खोजें',
+  pickerBody:
+    '{count} खाने खोजें: IFCT 2017 के संगठन आँकड़े और रोज़ के खाने। जोड़ने के लिए खाने पर टैप करें, फिर जितना खाते हैं उतनी परोस बदलें।',
+  searchLabel: 'खाना खोजें',
+  searchPlaceholder: 'आलू, पालक, दाल, पनीर, पोहा, केला आज़माएँ',
+  searchClear: 'साफ़ करें',
+  searchClearAria: 'खाने की खोज साफ़ करें',
+  searchResultsCount: '{count} खाने',
+  searchNoResults: '"{query}" से कोई खाना नहीं मिला। दूसरी वर्तनी आज़माएँ, या नीचे अपना खाना जोड़ें।',
+  searchShowMore: 'और खाने दिखाएँ ({remaining} बाकी)',
   foodChipMeta: '{iron} मि.ग्रा. आयरन, ₹{price}',
   selectedTitle: 'थाली में',
   selectedEmpty: 'थाली खाली है। नीचे कोई खाना चुनें, या ऊपर से थाली चुनें।',
@@ -496,14 +585,50 @@ export const hi: Record<TranslationKey, string> = {
   clearPlate: 'थाली खाली करें',
   clearPlateAria: 'थाली से सारे खाने हटाएँ',
   foodsFootnote:
-    'परोस का पोषण और कीमतें अनुमानित हैं, प्रयोगशाला माप नहीं। अपने बाज़ार के हिसाब से कीमतें बदलें।',
+    'IFCT 2017 के मान ICMR-NIN के संगठन तालिकाओं से हैं, हर परोस के हिसाब से बदले हुए। रोज़ के पक्के खाने, अपने जोड़े खाने और कीमतें अनुमानित हैं, प्रयोगशाला माप नहीं। अपने बाज़ार के हिसाब से कीमतें बदलें।',
   foodTimes: 'x{count}',
-  decreaseFoodAria: '{food} की एक परोस कम करें',
-  increaseFoodAria: '{food} की एक परोस ज़्यादा करें',
+  servingsAria: '{food} की परोस',
+  servingsUnit: 'परोस',
+  servingsHint: 'जितना सच में खाते हैं उतनी परोस बदलें। हर खाने के नीचे एक परोस की मात्रा लिखी है।',
+  decreaseFoodAria: '{food} की आधी परोस कम करें',
+  increaseFoodAria: '{food} की आधी परोस ज़्यादा करें',
   editPrices: 'स्थानीय कीमतें बदलें',
-  editPricesHint: 'कीमतें अनुमानित हैं। अपने बाज़ार के हिसाब से कोई भी कीमत बदलें।',
+  editPricesHint: 'कीमतें हर परोस की हैं और अनुमानित हैं। अपने बाज़ार के हिसाब से कोई भी कीमत बदलें।',
   editPricesDone: 'हो गया',
   editPricesEmpty: 'कीमत बदलने के लिए पहले कोई खाना जोड़ें।',
+  customFoodsTitle: 'जो खाना सूची में नहीं है, उसे जोड़ें',
+  customFoodsIntro:
+    'इडली, डोसा, दही या घर की कोई ख़ास रेसिपी तालिकाओं में नहीं है। उसे यहाँ पैकेट, रेसिपी या अपने अनुमान के मान से जोड़ें। यह इसी ब्राउज़र में रहता है।',
+  customFoodNameLabel: 'खाने का नाम',
+  customFoodNamePlaceholder: 'इडली, डोसा, घर का दही',
+  customFoodServingLabel: 'एक परोस कैसी है',
+  customFoodServingPlaceholder: '1 कटोरी (150 ग्राम)',
+  customFoodCategory: 'खाने का समूह',
+  customFoodDiet: 'खाने का प्रकार',
+  customDietVeg: 'शाकाहारी',
+  customDietEgg: 'शाकाहारी + अंडा',
+  customDietNonVeg: 'मांसाहारी',
+  customFoodNutrientsTitle: 'एक परोस के मान',
+  customFoodIron: 'आयरन (मि.ग्रा.)',
+  customFoodProtein: 'प्रोटीन (ग्राम)',
+  customFoodVitaminC: 'विटामिन C (मि.ग्रा.)',
+  customFoodCalcium: 'कैल्शियम (मि.ग्रा.)',
+  customFoodEnergy: 'ऊर्जा (किलो कैलोरी)',
+  customFoodFiber: 'फ़ाइबर (ग्राम)',
+  customFoodPrice: 'कीमत (₹)',
+  customFoodPhytate: 'फाइटेट (आयरन रोकने वाला)',
+  phytateNone: 'कोई नहीं',
+  phytateLow: 'कम',
+  phytateModerate: 'मध्यम',
+  phytateHigh: 'ज़्यादा',
+  customFoodSubmit: 'खाना थाली में जोड़ें',
+  customFoodErrorName: 'पहले खाने का नाम लिखें।',
+  customFoodErrorValues: 'कम से कम एक पोषण मान या कीमत जोड़ें।',
+  customFoodAdded: '{name} आपके खानों और थाली में जुड़ गया।',
+  customFoodListTitle: 'आपके जोड़े खाने',
+  customFoodRemove: 'हटाएँ',
+  customFoodRemoveAria: 'अपना जोड़ा खाना {food} हटाएँ',
+  customFoodNote: 'सिर्फ़ इसी ब्राउज़र में सहेजा जाता है। मान आपके अपने अनुमान हैं।',
 
   // Beverage and prep
   beverageTitle: 'पेय',
@@ -543,6 +668,13 @@ export const hi: Record<TranslationKey, string> = {
   resultProteinLabel: 'प्रोटीन',
   resultVitCLabel: 'विटामिन C',
   resultCalciumLabel: 'कैल्शियम',
+  resultEnergyLabel: 'ऊर्जा',
+  resultFiberLabel: 'फ़ाइबर',
+  resultFolateLabel: 'फ़ोलेट',
+  resultZincLabel: 'ज़िंक',
+  resultAlsoTitle: 'इस थाली में और भी',
+  resultEnergyUnit: 'किलो कैलोरी',
+  resultMcgUnit: 'माइक्रो.ग्रा.',
   resultHemeLabel: 'हीम आयरन',
   resultNonHemeLabel: 'नॉन-हीम आयरन',
   resultHelpersTitle: 'मददगार चालू',
@@ -592,7 +724,7 @@ export const hi: Record<TranslationKey, string> = {
   budgetEyebrow: 'तीन भोजन, एक बजट',
   budgetTitle: '₹{budget} के बजट में पूरे दिन का खाना',
   budgetBody:
-    'रोज़ का खाना बजट तय करें। BioThali नाश्ता, दोपहर और रात का खाना ऐसा चुनता है जो बजट में आए और उस पैसे में सबसे ज़्यादा अवशोषित आयरन दे।',
+    'रोज़ का खाना बजट तय करें। BioThali नाश्ता, दोपहर और रात का खाना ऐसा चुनता है जो बजट में आए और उस पैसे में सबसे संतुलित दिन दे: आयरन, प्रोटीन, कैल्शियम, विटामिन C, फ़ाइबर और ऊर्जा। ये शुरुआत हैं जिन्हें आप बदल सकते हैं, कोई तय डाइट नहीं।',
   budgetSliderLabel: 'रोज़ का खाना बजट',
   budgetPerDay: 'प्रति दिन',
   budgetQuickLabel: 'झटपट',
@@ -622,7 +754,9 @@ export const hi: Record<TranslationKey, string> = {
   budgetMealsTitle: 'आपके तीन भोजन',
   budgetHowTitle: 'ये भोजन कैसे चुने जाते हैं',
   budgetHowBody:
-    'BioThali बजट में आने वाले हर नाश्ते, दोपहर और रात के खाने के जोड़े को जाँचता है। हर जोड़े को अवशोषित आयरन, 55 ग्राम तक प्रोटीन और अनाज-दाल की विविधता से अंक देता है। दाल और मिलेट में भिगोना या अंकुरित करना मुफ़्त माना जाता है। अगर सबसे सस्ता तीन-भोजन जोड़ा भी बजट से महँगा है, तो वह साफ़ चेतावनी के साथ दिखता है।',
+    'BioThali बजट में आने वाले हर नाश्ते, दोपहर और रात के खाने के जोड़े को जाँचता है। हर जोड़े को अवशोषित आयरन, प्रोटीन, कैल्शियम, विटामिन C, फ़ाइबर, ऊर्जा और अनाज-दाल की विविधता पर अंक देता है, सिर्फ़ आयरन पर नहीं। दाल और मिलेट में भिगोना या अंकुरित करना मुफ़्त माना जाता है। अगर सबसे सस्ता तीन-भोजन जोड़ा भी बजट से महँगा है, तो वह साफ़ चेतावनी के साथ दिखता है।',
+  budgetFlexNote:
+    'ये तीन भोजन एक शुरुआत हैं, कोई नियम नहीं। किसी भी भोजन को आपकी थाली में खोलकर खाना बदलें या परोस उतनी करें जितनी आप सच में खाते हैं।',
   budgetBreakfast: 'नाश्ता',
   budgetLunch: 'दोपहर का खाना',
   budgetDinner: 'रात का खाना',
@@ -758,10 +892,14 @@ export const hi: Record<TranslationKey, string> = {
   exportPlanAbsorbed: 'रोज़ का अनुमानित अवशोषित आयरन',
   exportPlanRaw: 'रोज़ का कुल आयरन',
   exportPlanProtein: 'रोज़ का प्रोटीन',
+  exportMealNutrients:
+    'प्रोटीन {protein} ग्राम | ऊर्जा {energy} किलो कैलोरी | फ़ाइबर {fiber} ग्राम | कैल्शियम {calcium} मि.ग्रा. | विटामिन C {vitC} मि.ग्रा. | फ़ोलेट {folate} माइक्रो.ग्रा.',
+  exportPlanNutrients:
+    'प्रोटीन {protein} ग्राम | ऊर्जा {energy} किलो कैलोरी | फ़ाइबर {fiber} ग्राम | कैल्शियम {calcium} मि.ग्रा. | विटामिन C {vitC} मि.ग्रा.',
   exportDisclaimer:
     'ये अनुमान सिर्फ़ भोजन के बारे में सीखने के लिए हैं। यह निदान या डॉक्टर की बताई IFA गोलियों का विकल्प नहीं है। डॉक्टर की सलाह मानते रहें।',
   exportSourceLine:
-    'स्रोत: PIB NFHS-5 (2022), PIB (2025), FAO SOFI 2025, NIH StatPearls, PMC9219084, Open Food Facts.',
+    'स्रोत: PIB NFHS-5 (2022), PIB (2025), FAO SOFI 2025, NIH StatPearls, PMC9219084, IFCT 2017 (ICMR-NIN), Open Food Facts.',
   exportThanks: 'BioThali से बनाया गया। वही खाना, शरीर को ज़्यादा आयरन।',
   exportEmptyPlate: 'अभी कुछ नहीं जोड़ा',
   exportProfile: 'योजना प्रोफ़ाइल',
@@ -789,12 +927,14 @@ export const hi: Record<TranslationKey, string> = {
   evidenceMethod7:
     'रुपये की कुशलता थाली की कीमत को अवशोषित आधे-मिलीग्राम के हिस्सों पर बाँटती है: कीमत ÷ (अवशोषित मि.ग्रा. ÷ 0.5)। एक आसान बदलाव हर छूटे विटामिन C वाले खाने और चाय या कॉफी हटाने को जाँचता है, फिर हर रुपये पर सबसे ज़्यादा फ़ायदा चुनता है।',
   evidenceMethod8:
-    'रोज़ का खाना: बजट में आने वाले हर सही नाश्ता, दोपहर और रात के खाने के जोड़े को अवशोषित मि.ग्रा. x 10 + कम से कम(प्रोटीन ग्राम, 55) x 0.25 + 1.5 तक विविधता अंक से नापा जाता है। बराबरी पर क्रम तय रहता है, इसलिए नतीजा हमेशा एक जैसा आता है।',
+    'रोज़ का खाना: बजट में आने वाले हर सही नाश्ता, दोपहर और रात के खाने के जोड़े को अवशोषित आयरन (उसके योजना संदर्भ का 1.15 गुना तक), प्रोटीन (1.05 गुना), कैल्शियम, विटामिन C, फ़ाइबर और ऊर्जा के सीमित हिस्सों पर अंक मिलते हैं, और 1.5 तक विविधता के। बराबरी पर क्रम तय रहता है, इसलिए नतीजा हमेशा एक जैसा आता है।',
   evidenceMethod9:
     'समय: भोजन का घेरा 1 घंटा पहले से 2 घंटे बाद तक। IFA गोली का घेरा 2 घंटे पहले से 2 घंटे बाद तक। घेरे जुड़ जाते हैं, और 06:00 से 22:30 के बीच 20 मिनट या ज़्यादा के खुले समय शांत खिड़कियों में दिखते हैं।',
+  evidenceMethod10:
+    'खाने की सूची और परोस: खोज 542 IFCT 2017 खाने (ICMR-NIN) और रोज़ के पक्के खाने दिखाती है। IFCT के मान प्रति 100 ग्राम से हर परोस के हिसाब से बदले जाते हैं। परोस की संख्या बदलने पर उस खाने का हर पोषक तत्व और कीमत भी उसी अनुपात में बदलती है। अपने जोड़े खाने आपके अनुमान हैं और इसी ब्राउज़र में रहते हैं।',
   evidenceMethodsTitle: 'तरीके के नोट',
   evidenceDataNote:
-    'परोस का पोषण और कीमतें अनुमानित हैं। कीमतें आपकी थाली में बदली जा सकती हैं। Open Food Facts के मान योगदानकर्ताओं से हैं और अधूरे हो सकते हैं।',
+    'IFCT 2017 के खानों में दिखाई परोस के हिसाब से प्रति 100 ग्राम संगठन मान हैं। रोज़ के पक्के खाने, अपने जोड़े खाने और कीमतें अनुमानित हैं। कीमतें आपकी थाली में बदली जा सकती हैं। Open Food Facts के मान योगदानकर्ताओं से हैं और अधूरे हो सकते हैं।',
 };
 
 export const translations: Record<Language, Record<TranslationKey, string>> = { en, hi };

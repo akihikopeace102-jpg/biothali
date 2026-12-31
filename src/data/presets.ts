@@ -2,8 +2,10 @@ import type { MealInput, ProfileId, ProfilePreset } from '../types/nutrition';
 
 /**
  * Educational planning lenses. `dailyAbsorbedBenchmarkMg` is an illustrative
- * BioThali planning reference for the absorbed-iron meter only. It is NOT a
- * Recommended Dietary Allowance, a clinical target, or a prescription.
+ * BioThali planning reference for the absorbed-iron meter. `refEnergyKcal`,
+ * `refProteinG`, `refCalciumMg`, `refVitaminCMg` and `refFiberG` are rough
+ * planning references for a balanced day, used to score three-meal ideas.
+ * They are NOT Recommended Dietary Allowances, clinical targets, or prescriptions.
  */
 export const PROFILE_PRESETS: ProfilePreset[] = [
   {
@@ -14,6 +16,11 @@ export const PROFILE_PRESETS: ProfilePreset[] = [
       hi: 'NFHS-5: 15 से 19 वर्ष की 59.1% किशोरियाँ एनीमिक हैं। यह नज़रिया सिर्फ़ भोजन की योजना के लिए है, निदान के लिए नहीं।',
     },
     dailyAbsorbedBenchmarkMg: 1.8,
+    refEnergyKcal: 2200,
+    refProteinG: 50,
+    refCalciumMg: 800,
+    refVitaminCMg: 65,
+    refFiberG: 25,
   },
   {
     id: 'adolescent_boy',
@@ -23,6 +30,11 @@ export const PROFILE_PRESETS: ProfilePreset[] = [
       hi: 'NFHS-5: 15 से 19 वर्ष के 31.1% किशोर एनीमिक हैं। आयरन वाले पारिवारिक भोजन की योजना के लिए यह नज़रिया अपनाएँ।',
     },
     dailyAbsorbedBenchmarkMg: 2.0,
+    refEnergyKcal: 2600,
+    refProteinG: 60,
+    refCalciumMg: 800,
+    refVitaminCMg: 80,
+    refFiberG: 30,
   },
   {
     id: 'child',
@@ -32,6 +44,11 @@ export const PROFILE_PRESETS: ProfilePreset[] = [
       hi: 'NFHS-5: 6 से 59 महीने के 67.1% बच्चे एनीमिक हैं। साझा पारिवारिक भोजन के लिए यह नज़रिया अपनाएँ; छोटे बच्चों को कम मात्रा और डॉक्टर की सलाह चाहिए।',
     },
     dailyAbsorbedBenchmarkMg: 1.2,
+    refEnergyKcal: 1700,
+    refProteinG: 30,
+    refCalciumMg: 600,
+    refVitaminCMg: 50,
+    refFiberG: 20,
   },
   {
     id: 'adult_woman',
@@ -41,6 +58,11 @@ export const PROFILE_PRESETS: ProfilePreset[] = [
       hi: 'NFHS-5: 15 से 49 वर्ष की 57.0% महिलाएँ एनीमिक हैं, और 4 में से 3 भारतीय महिलाओं में आहार-आयरन कम है (PIB, 2025)।',
     },
     dailyAbsorbedBenchmarkMg: 1.8,
+    refEnergyKcal: 2000,
+    refProteinG: 50,
+    refCalciumMg: 600,
+    refVitaminCMg: 65,
+    refFiberG: 25,
   },
 ];
 

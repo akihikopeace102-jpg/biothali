@@ -2,7 +2,8 @@ import { getFood } from '../data/foods';
 import { formatG, formatInr, formatMg, formatPct, t, type TranslationKey } from '../data/i18n';
 import { PROFILE_BY_ID, PROFILE_PRESETS } from '../data/presets';
 import { SOURCES } from '../data/sources';
-import { getMealItems, resolvePrice } from '../lib/bioavailability';
+import { getMealEntries, resolvePrice } from '../lib/bioavailability';
+import { formatServings } from '../lib/quantityInput';
 import type { DailyPlan, Language, MealAnalysis, MealInput, MealSlot, ProfileId } from '../types/nutrition';
 
 interface PrintSummaryProps {
@@ -29,8 +30,8 @@ function inr(value: number): string {
  */
 export function PrintSummary({ lang, meal, analysis, plan, profileId }: PrintSummaryProps) {
   const profile = PROFILE_BY_ID[profileId] ?? PROFILE_PRESETS[0];
-  const items = getMealItems(meal);
-  const plateFoods = items.filter((item) => item.category !== 'beverage');
+  const entries = getMealEntries(meal);
+  const plateEntries = entries.filter((entry) => entry.food.category !== 'beverage');
   const drink =
     meal.beverage === 'none' ? t(lang, 'bevNone') : getFood(meal.beverage)?.name[lang] ?? meal.beverage;
 
@@ -73,6 +74,16 @@ export function PrintSummary({ lang, meal, analysis, plan, profileId }: PrintSum
           {t(lang, 'resultMgUnit')}
         </p>
         <p>
+          <strong>{t(lang, 'resultEnergyLabel')}:</strong> {formatG(analysis.totalEnergyKcal, 0)}{' '}
+          {t(lang, 'resultEnergyUnit')} |{' '}
+          <strong>{t(lang, 'resultFiberLabel')}:</strong> {formatG(analysis.totalFiberG)}{' '}
+          {t(lang, 'resultGUnit')} |{' '}
+          <strong>{t(lang, 'resultZincLabel')}:</strong> {formatMg(analysis.totalZincMg, 1)}{' '}
+          {t(lang, 'resultMgUnit')} |{' '}
+          <strong>{t(lang, 'resultFolateLabel')}:</strong> {formatG(analysis.totalFolateUg, 0)}{' '}
+          {t(lang, 'resultMcgUnit')}
+        </p>
+        <p>
           <strong>{t(lang, 'exportDrink')}:</strong> {drink} |{' '}
           <strong>{t(lang, 'exportPrep')}:</strong>{' '}
           {t(lang, meal.prepMethod === 'soaked_sprouted' ? 'prepSoaked' : 'prepRegular')}
@@ -81,13 +92,15 @@ export function PrintSummary({ lang, meal, analysis, plan, profileId }: PrintSum
           <strong>{t(lang, 'exportOnPlate')}:</strong>
         </p>
         <ul>
-          {plateFoods.length === 0 ? (
+          {plateEntries.length === 0 ? (
             <li>{t(lang, 'exportEmptyPlate')}</li>
           ) : (
-            plateFoods.map((food) => (
+            plateEntries.map(({ food, servings }) => (
               <li key={food.id}>
-                {food.name[lang]}: {t(lang, 'exportIronLine', { iron: formatMg(food.ironMg) })},{' '}
-                {inr(resolvePrice(food, meal.priceOverrides))}
+                {food.name[lang]}
+                {servings !== 1 ? ` x${formatServings(servings)}` : ''}:{' '}
+                {t(lang, 'exportIronLine', { iron: formatMg(food.ironMg * servings) })},{' '}
+                {inr(resolvePrice(food, meal.priceOverrides) * servings)}
               </li>
             ))
           )}
@@ -121,6 +134,16 @@ export function PrintSummary({ lang, meal, analysis, plan, profileId }: PrintSum
           {t(lang, 'resultMgUnit')} |{' '}
           <strong>{t(lang, 'exportPlanProtein')}:</strong> {formatG(plan.totalProteinG)}{' '}
           {t(lang, 'resultGUnit')}
+        </p>
+        <p>
+          <strong>{t(lang, 'resultEnergyLabel')}:</strong> {formatG(plan.totalEnergyKcal, 0)}{' '}
+          {t(lang, 'resultEnergyUnit')} |{' '}
+          <strong>{t(lang, 'resultFiberLabel')}:</strong> {formatG(plan.totalFiberG)}{' '}
+          {t(lang, 'resultGUnit')} |{' '}
+          <strong>{t(lang, 'resultCalciumLabel')}:</strong> {formatMg(plan.totalCalciumMg, 0)}{' '}
+          {t(lang, 'resultMgUnit')} |{' '}
+          <strong>{t(lang, 'resultVitCLabel')}:</strong> {formatMg(plan.totalVitaminCMg, 1)}{' '}
+          {t(lang, 'resultMgUnit')}
         </p>
         {plan.meals.map((planMeal) => (
           <div key={planMeal.slot} className="print-break-avoid">

@@ -9,5 +9,9 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts'],
+    // The IFCT food library and React render tests are heavy for low-memory
+    // phones and CI boxes; run files one at a time so timeouts stay stable.
+    fileParallelism: false,
+    testTimeout: 15000,
   },
 });

@@ -1,4 +1,5 @@
 import type { BeverageId, FoodItem } from '../types/nutrition';
+import { IFCT_FOODS } from './ifctFoods';
 
 /**
  * 22 everyday Indian foods with bilingual names and approximate typical serving values.
@@ -12,7 +13,7 @@ import type { BeverageId, FoodItem } from '../types/nutrition';
  * - 'mixed_heme': animal muscle food with both heme and non-heme iron (chicken).
  * - 'none': no heme iron is present. Any small iron amount still counts as non-heme.
  */
-export const FOODS: FoodItem[] = [
+const CORE_FOODS: FoodItem[] = [
   {
     id: 'roti_wheat',
     name: { en: 'Whole Wheat Roti (2 medium)', hi: 'गेहूँ की रोटी (2)' },
@@ -456,10 +457,144 @@ export const FOODS: FoodItem[] = [
   },
 ];
 
+/**
+ * Richer nutrition, physical serving weights and search terms for the core
+ * cooked foods. Energy, fat, carbohydrate, fibre, zinc and folate are typical
+ * serving approximations (the same illustrative basis as the other core
+ * values above) and are used for the wider nutrition display and daily plan.
+ * servingG is the approximate edible weight of one default serving.
+ */
+type CoreExtra = Pick<
+  FoodItem,
+  'energyKcal' | 'fatG' | 'carbsG' | 'fiberG' | 'zincMg' | 'folateUg' | 'servingG' | 'aliases' | 'popularity'
+>;
+
+const CORE_EXTRAS: Record<string, CoreExtra> = {
+  roti_wheat: {
+    energyKcal: 210, fatG: 4, carbsG: 36, fiberG: 5, zincMg: 1.2, folateUg: 40,
+    servingG: 80, aliases: ['roti', 'chapati', 'phulka', 'wheat roti'], popularity: 100,
+  },
+  rice_white: {
+    energyKcal: 195, fatG: 0.5, carbsG: 42, fiberG: 0.9, zincMg: 0.8, folateUg: 9,
+    servingG: 150, aliases: ['rice', 'chawal', 'bhaat', 'steamed rice'], popularity: 100,
+  },
+  poha: {
+    energyKcal: 220, fatG: 4.5, carbsG: 39, fiberG: 1.5, zincMg: 0.9, folateUg: 15,
+    servingG: 150, aliases: ['poha', 'aval', 'flattened rice', 'chivda'], popularity: 90,
+  },
+  ragi_roti: {
+    energyKcal: 200, fatG: 2, carbsG: 38, fiberG: 6, zincMg: 1.4, folateUg: 35,
+    servingG: 80, aliases: ['ragi roti', 'finger millet roti', 'nachni roti'], popularity: 75,
+  },
+  bajra_roti: {
+    energyKcal: 215, fatG: 3, carbsG: 37, fiberG: 6.5, zincMg: 1.7, folateUg: 40,
+    servingG: 80, aliases: ['bajra roti', 'pearl millet roti'], popularity: 75,
+  },
+  toor_dal: {
+    energyKcal: 165, fatG: 3.5, carbsG: 22, fiberG: 5.5, zincMg: 1.4, folateUg: 75,
+    servingG: 150, aliases: ['toor dal', 'arhar dal', 'dal', 'tur dal'], popularity: 100,
+  },
+  moong_dal: {
+    energyKcal: 155, fatG: 2, carbsG: 22, fiberG: 5, zincMg: 1.3, folateUg: 95,
+    servingG: 150, aliases: ['moong dal', 'mung dal', 'dal'], popularity: 95,
+  },
+  chana_kala: {
+    energyKcal: 185, fatG: 3, carbsG: 26, fiberG: 6.5, zincMg: 1.6, folateUg: 110,
+    servingG: 150, aliases: ['kala chana', 'chana', 'chole', 'black chana'], popularity: 85,
+  },
+  rajma: {
+    energyKcal: 175, fatG: 2.5, carbsG: 25, fiberG: 6.5, zincMg: 1.4, folateUg: 90,
+    servingG: 150, aliases: ['rajma', 'kidney beans'], popularity: 85,
+  },
+  soy_chunks: {
+    energyKcal: 140, fatG: 0.5, carbsG: 8, fiberG: 5.5, zincMg: 1.8, folateUg: 100,
+    servingG: 40, aliases: ['soya chunks', 'soya', 'soy chunks', 'nutrela'], popularity: 80,
+  },
+  palak: {
+    energyKcal: 45, fatG: 1, carbsG: 4.5, fiberG: 2.5, zincMg: 0.6, folateUg: 90,
+    servingG: 100, aliases: ['palak', 'spinach', 'palak sabzi'], popularity: 90,
+  },
+  methi: {
+    energyKcal: 45, fatG: 1, carbsG: 5, fiberG: 3, zincMg: 0.5, folateUg: 80,
+    servingG: 100, aliases: ['methi', 'fenugreek', 'methi sabzi'], popularity: 80,
+  },
+  lemon: {
+    energyKcal: 9, fatG: 0.1, carbsG: 3, fiberG: 0.8, zincMg: 0, folateUg: 3,
+    servingG: 30, aliases: ['nimbu', 'lemon', 'neembu'], popularity: 90,
+  },
+  amla: {
+    energyKcal: 18, fatG: 0.1, carbsG: 3.3, fiberG: 1, zincMg: 0, folateUg: 2,
+    servingG: 30, aliases: ['amla', 'indian gooseberry'], popularity: 80,
+  },
+  guava: {
+    energyKcal: 102, fatG: 1.4, carbsG: 21.5, fiberG: 7.5, zincMg: 0.4, folateUg: 74,
+    servingG: 150, aliases: ['amrud', 'guava', 'amrood'], popularity: 85,
+  },
+  tomato_salad: {
+    energyKcal: 25, fatG: 0.2, carbsG: 5, fiberG: 1.5, zincMg: 0.2, folateUg: 12,
+    servingG: 100, aliases: ['salad', 'tomato salad', 'kheera', 'cucumber'], popularity: 70,
+  },
+  egg_boiled: {
+    energyKcal: 155, fatG: 10.6, carbsG: 1.1, fiberG: 0, zincMg: 1.3, folateUg: 44,
+    servingG: 100, aliases: ['egg', 'anda', 'boiled egg', 'eggs'], popularity: 90,
+  },
+  chicken_curry: {
+    energyKcal: 150, fatG: 7, carbsG: 2, fiberG: 0.3, zincMg: 1.5, folateUg: 6,
+    servingG: 80, aliases: ['chicken', 'murga', 'chicken curry'], popularity: 85,
+  },
+  jaggery_til: {
+    energyKcal: 120, fatG: 6, carbsG: 14.5, fiberG: 1.2, zincMg: 0.8, folateUg: 8,
+    servingG: 25, aliases: ['chikki', 'peanut chikki', 'gud', 'jaggery'], popularity: 65,
+  },
+  chai: {
+    energyKcal: 60, fatG: 2, carbsG: 8, fiberG: 0, zincMg: 0.2, folateUg: 2,
+    servingG: 150, aliases: ['chai', 'tea', 'masala chai'], popularity: 100,
+  },
+  coffee: {
+    energyKcal: 40, fatG: 1.5, carbsG: 5, fiberG: 0, zincMg: 0.1, folateUg: 1,
+    servingG: 150, aliases: ['coffee', 'filter coffee'], popularity: 60,
+  },
+  milk: {
+    energyKcal: 125, fatG: 6.5, carbsG: 9.5, fiberG: 0, zincMg: 0.8, folateUg: 10,
+    servingG: 200, aliases: ['doodh', 'milk', 'curd', 'dahi', 'yogurt'], popularity: 95,
+  },
+};
+
+/** 22 curated everyday cooked foods, enriched with typical wider nutrition. */
+export const FOODS: FoodItem[] = CORE_FOODS.map((food) => ({
+  ...food,
+  ...CORE_EXTRAS[food.id],
+  source: 'curated',
+}));
+
 export const FOOD_BY_ID: ReadonlyMap<string, FoodItem> = new Map(FOODS.map((food) => [food.id, food]));
 
+/** IFCT 2017 foods indexed by id, generated by scripts/build-ifct.mjs. */
+export const IFCT_BY_ID: ReadonlyMap<string, FoodItem> = new Map(
+  IFCT_FOODS.map((food) => [food.id, food]),
+);
+
+/** Custom foods added in this browser, registered at runtime by App. */
+let customFoods: FoodItem[] = [];
+
+export function registerCustomFoods(foods: FoodItem[]): void {
+  customFoods = Array.isArray(foods) ? foods : [];
+}
+
+export function getCustomFoods(): FoodItem[] {
+  return customFoods;
+}
+
+/**
+ * Look up any food: the curated core list, the IFCT 2017 library, or a
+ * user-added custom food. Returns undefined for unknown ids.
+ */
 export function getFood(id: string): FoodItem | undefined {
-  return FOOD_BY_ID.get(id);
+  const base = FOOD_BY_ID.get(id);
+  if (base) return base;
+  const ifct = IFCT_BY_ID.get(id);
+  if (ifct) return ifct;
+  return customFoods.find((food) => food.id === id);
 }
 
 /** Food items a person can put on the plate. Beverages are chosen separately. */

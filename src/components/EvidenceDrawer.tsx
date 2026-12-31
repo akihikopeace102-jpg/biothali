@@ -20,6 +20,7 @@ const METHOD_KEYS: TranslationKey[] = [
   'evidenceMethod7',
   'evidenceMethod8',
   'evidenceMethod9',
+  'evidenceMethod10',
 ];
 
 /**

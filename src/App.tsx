@@ -7,12 +7,17 @@ import { SnackChecker } from './components/SnackChecker';
 import { ShareCard } from './components/ShareCard';
 import { EvidenceDrawer } from './components/EvidenceDrawer';
 import { PrintSummary } from './components/PrintSummary';
-import { getFood } from './data/foods';
+import { getFood, registerCustomFoods } from './data/foods';
 import { t } from './data/i18n';
 import { BEFORE_AFTER_PRESETS } from './data/presets';
 import { PRICE_OVERRIDE_CAP_INR, analyzeMeal } from './lib/bioavailability';
 import { DEFAULT_BUDGET_INR, optimizeDailyPlan } from './lib/optimizer';
-import type { DietType, Language, MealInput, ProfileId } from './types/nutrition';
+import { loadCustomFoods, saveCustomFoods } from './lib/customFoods';
+import type { DietType, FoodItem, Language, MealInput, ProfileId } from './types/nutrition';
+
+// Load user-added foods once at startup so search and lookups see them immediately.
+const initialCustomFoods = loadCustomFoods();
+registerCustomFoods(initialCustomFoods);
 
 function createInitialMeal(): MealInput {
   const before = BEFORE_AFTER_PRESETS[0].meal;
@@ -48,6 +53,7 @@ export default function App() {
   const [diet, setDiet] = useState<DietType>('vegetarian');
   const [profileId, setProfileId] = useState<ProfileId>('adolescent_girl');
   const [evidenceOpen, setEvidenceOpen] = useState(false);
+  const [customFoods, setCustomFoods] = useState<FoodItem[]>(initialCustomFoods);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -65,13 +71,59 @@ export default function App() {
   const closeEvidence = useCallback(() => setEvidenceOpen(false), []);
 
   const handleOpenPlanMeal = useCallback((next: MealInput) => {
-    setMeal((prev) => ({
-      foodIds: [...next.foodIds],
-      beverage: next.beverage,
-      prepMethod: next.prepMethod,
-      ...(prev.priceOverrides ? { priceOverrides: { ...prev.priceOverrides } } : {}),
-    }));
+    setMeal((prev) => {
+      const nextMeal: MealInput = {
+        foodIds: [...next.foodIds],
+        beverage: next.beverage,
+        prepMethod: next.prepMethod,
+      };
+      if (prev.priceOverrides) nextMeal.priceOverrides = { ...prev.priceOverrides };
+      if (next.servings && Object.keys(next.servings).length > 0) {
+        nextMeal.servings = { ...next.servings };
+      }
+      return nextMeal;
+    });
     scrollToPlate();
+  }, []);
+
+  const handleAddCustomFood = useCallback((food: FoodItem) => {
+    setCustomFoods((prev) => {
+      const next = [...prev, food];
+      registerCustomFoods(next);
+      saveCustomFoods(next);
+      return next;
+    });
+  }, []);
+
+  const handleRemoveCustomFood = useCallback((id: string) => {
+    setCustomFoods((prev) => {
+      const next = prev.filter((food) => food.id !== id);
+      registerCustomFoods(next);
+      saveCustomFoods(next);
+      return next;
+    });
+    setMeal((prev) => {
+      if (!prev.foodIds.includes(id) && !(prev.servings && id in prev.servings)) {
+        if (!(prev.priceOverrides && id in prev.priceOverrides)) return prev;
+      }
+      const nextMeal: MealInput = {
+        ...prev,
+        foodIds: prev.foodIds.filter((foodId) => foodId !== id),
+      };
+      if (prev.servings) {
+        const nextServings = { ...prev.servings };
+        delete nextServings[id];
+        if (Object.keys(nextServings).length > 0) nextMeal.servings = nextServings;
+        else delete nextMeal.servings;
+      }
+      if (prev.priceOverrides) {
+        const nextOverrides = { ...prev.priceOverrides };
+        delete nextOverrides[id];
+        if (Object.keys(nextOverrides).length > 0) nextMeal.priceOverrides = nextOverrides;
+        else delete nextMeal.priceOverrides;
+      }
+      return nextMeal;
+    });
   }, []);
 
   const handleTrySwap = useCallback((foodId: string) => {
@@ -98,7 +150,14 @@ export default function App() {
         <Header lang={lang} onChangeLang={setLang} onOpenEvidence={openEvidence} />
 
         <main>
-          <MealLab lang={lang} meal={meal} onChange={setMeal} />
+          <MealLab
+            lang={lang}
+            meal={meal}
+            onChange={setMeal}
+            customFoods={customFoods}
+            onAddCustomFood={handleAddCustomFood}
+            onRemoveCustomFood={handleRemoveCustomFood}
+          />
           <BudgetOptimizer
             lang={lang}
             budget={budget}

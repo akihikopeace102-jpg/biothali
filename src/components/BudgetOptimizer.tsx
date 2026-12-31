@@ -202,6 +202,45 @@ export function BudgetOptimizer({
               </div>
             </dl>
 
+            <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 border-b border-black/[0.08] pb-4 min-[430px]:grid-cols-4">
+              <div>
+                <dt className="text-xs leading-snug text-ink-muted break-anywhere">
+                  {t(lang, 'resultEnergyLabel')}
+                </dt>
+                <dd className="mt-0.5 text-base font-semibold tracking-tight text-ink tabular-nums">
+                  {formatG(plan.totalEnergyKcal, 0)}{' '}
+                  <span className="text-[11px] font-medium text-ink-muted">{t(lang, 'resultEnergyUnit')}</span>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs leading-snug text-ink-muted break-anywhere">
+                  {t(lang, 'resultCalciumLabel')}
+                </dt>
+                <dd className="mt-0.5 text-base font-semibold tracking-tight text-ink tabular-nums">
+                  {formatG(plan.totalCalciumMg, 0)}{' '}
+                  <span className="text-[11px] font-medium text-ink-muted">{t(lang, 'resultMgUnit')}</span>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs leading-snug text-ink-muted break-anywhere">
+                  {t(lang, 'resultVitCLabel')}
+                </dt>
+                <dd className="mt-0.5 text-base font-semibold tracking-tight text-ink tabular-nums">
+                  {formatMg(plan.totalVitaminCMg, 1)}{' '}
+                  <span className="text-[11px] font-medium text-ink-muted">{t(lang, 'resultMgUnit')}</span>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs leading-snug text-ink-muted break-anywhere">
+                  {t(lang, 'resultFiberLabel')}
+                </dt>
+                <dd className="mt-0.5 text-base font-semibold tracking-tight text-ink tabular-nums">
+                  {formatG(plan.totalFiberG, 1)}{' '}
+                  <span className="text-[11px] font-medium text-ink-muted">{t(lang, 'resultGUnit')}</span>
+                </dd>
+              </div>
+            </dl>
+
             <p className="mt-3 text-xs leading-relaxed text-ink-muted tabular-nums break-anywhere">
               {t(lang, 'budgetBenchmark', {
                 profile: profile.label[lang],
@@ -229,6 +268,9 @@ export function BudgetOptimizer({
             ) : null}
 
             <h3 className="mt-8 text-sm font-semibold text-ink">{t(lang, 'budgetMealsTitle')}</h3>
+            <p className="mt-1.5 max-w-[62ch] text-xs leading-relaxed text-ink-muted break-anywhere">
+              {t(lang, 'budgetFlexNote')}
+            </p>
             <ul className="mt-3 space-y-3">
               {plan.meals.map((planMeal) => {
                 const foodNames = planMeal.foodIds
@@ -254,6 +296,7 @@ export function BudgetOptimizer({
                                 <FoodVisual
                                   id={foodId}
                                   name={food.name[lang]}
+                                  category={food.category}
                                   decorative
                                   className="block h-full w-full rounded-xl"
                                 />
